@@ -1147,7 +1147,7 @@ function heroHtml(nombre, extra) {
 }
 function splashHtml(j) {
   const t = todayISO(); let seen = st.splashOff === t;
-  try { seen = seen || localStorage.getItem("la-splash") === t + "|" + j.id; } catch (e) { }
+  /* Sale cada vez que se abre la app, como en BSA */
   if (seen) return "";
   const [f, a] = fraseDe(t);
   return `<div class="splash" role="dialog" aria-label="${tx("Frase del día")}"><div class="photo"></div><div class="shade"></div>
@@ -1815,7 +1815,7 @@ document.addEventListener("click", async ev => {
       const r = clone(regOf(st.yo, st.pday || todayISO())); const w = { ...f }; if (!w.molestia) { delete w.molestia; delete w.zona; } if (!w.horas) delete w.horas;
       r.wellness = w; saveReg(r); st.wf = null; st.wEdit = false; st.wErr = ""; render(); break;
     }
-    case "splash": try { localStorage.setItem("la-splash", todayISO() + "|" + (st.yo || "")); } catch (e) { } st.splashOff = todayISO(); render(); window.scrollTo({ top: 0 }); break;
+    case "splash": st.splashOff = todayISO(); render(); window.scrollTo({ top: 0 }); break;
     case "ptab": st.pTab = el.dataset.v; st.pRut = ""; st.pWeek = 0; st.ptErr = ""; render(); window.scrollTo({ top: 0 }); break;
     case "prut": st.pRut = el.dataset.id; render(); window.scrollTo({ top: 0 }); break;
     case "pweek": st.pWeek = (st.pWeek || 0) + Number(el.dataset.v); render(); break;
