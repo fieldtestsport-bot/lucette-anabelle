@@ -124,7 +124,8 @@ input[type=text],input[type=date],input[type=number],select,textarea{border:1px 
 .blk.drop-before{box-shadow:0 -4px 0 0 var(--accent)}
 .blk.drop-after{box-shadow:0 4px 0 0 var(--accent)}
 .blk-head input[type=text]{max-width:280px;font-weight:600}
-.exh,.ex{display:grid;grid-template-columns:minmax(0,2.2fr) 64px 84px 96px 74px 140px 64px 34px;gap:6px;align-items:center}
+.exh,.ex{display:grid;grid-template-columns:minmax(0,2.2fr) 64px 84px 96px 74px 140px 64px 104px;gap:6px;align-items:center}
+.exmv{display:flex;gap:4px;align-items:center;justify-content:flex-end}
 .exh{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .x{border:0;background:none;color:var(--muted);font-size:20px;line-height:1;padding:4px}
 .check{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
@@ -253,6 +254,7 @@ td.n{white-space:nowrap;font-weight:600}
   .ex > :nth-child(4){grid-column:3 / 5}
   .ex > :nth-child(5){grid-column:1 / 3}
   .ex > :nth-child(6){grid-column:3 / 5}
+  .ex > .exmv{grid-column:1 / -1}
   .ex > :nth-child(7){grid-column:1 / 3}
   .strip button{font-size:0}
 }
@@ -1811,7 +1813,7 @@ function vCrear() {
       <input type="text" id="${id}-desc" ${a} data-k="desc" placeholder="min" aria-label="Minutos de descanso" inputmode="decimal" value="${esc(e.desc || "")}">
       <select id="${id}-pt" ${a} data-k="pt" aria-label="Qué sube cada semana">${[["", "Nada"], ["series", "Series"], ["reps", "Repeticiones"], ["carga", "Carga"]].map(o => `<option value="${o[0]}"${e.pt === o[0] ? " selected" : ""}>${o[1]}</option>`).join("")}</select>
       <input type="text" id="${id}-pc" ${a} data-k="pc" placeholder="+" aria-label="Cuánto sube cada semana" inputmode="decimal" value="${esc(e.pc)}">
-      <button class="x" data-act="delex" ${a} aria-label="Quitar ejercicio">×</button></div>`; }).join("")}
+      <div class="exmv"><button class="mv" data-act="mvex" ${a} data-v="-1"${ei === 0 ? " disabled" : ""} aria-label="Subir ejercicio" title="Subir">↑</button><button class="mv" data-act="mvex" ${a} data-v="1"${ei === b.ejercicios.length - 1 ? " disabled" : ""} aria-label="Bajar ejercicio" title="Bajar">↓</button><button class="x" data-act="delex" ${a} aria-label="Quitar ejercicio">×</button></div></div>`; }).join("")}
     <div><button class="btn sm" data-act="addex" data-b="${bi}">+ Ejercicio</button></div></section>`).join("");
   return `<h2 style="font-size:30px">${d.id ? "Editar sesión" : "Crear sesión"}</h2>
     <section class="card blk">
@@ -2063,6 +2065,7 @@ document.addEventListener("click", async ev => {
     case "sfase": { const v = el.dataset.v; d.fases = d.fases.includes(v) ? d.fases.filter(x => x !== v) : [...d.fases, v]; render(); break; }
     case "addex": d.bloques[Number(el.dataset.b)].ejercicios.push(emptyEx()); render(); break;
     case "delex": d.bloques[Number(el.dataset.b)].ejercicios.splice(Number(el.dataset.e), 1); render(); break;
+    case "mvex": { const xs = d.bloques[Number(el.dataset.b)].ejercicios, i = Number(el.dataset.e), k = i + Number(el.dataset.v); if (k >= 0 && k < xs.length) { [xs[i], xs[k]] = [xs[k], xs[i]]; } render(); const nb = document.querySelector(`[data-act="mvex"][data-b="${el.dataset.b}"][data-e="${k}"][data-v="${el.dataset.v}"]`); if (nb && !nb.disabled) nb.focus(); break; }
     case "addblk": d.bloques.push({ nombre: "Bloque nuevo", ajusta: false, rojo: false, ejercicios: [emptyEx()] }); render(); break;
     case "mvblk": { const b = Number(el.dataset.b), t = b + Number(el.dataset.v); if (t >= 0 && t < d.bloques.length) { const [x] = d.bloques.splice(b, 1); d.bloques.splice(t, 0, x); render(); } break; }
     case "delblk": d.bloques.splice(Number(el.dataset.b), 1); render(); break;
