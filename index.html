@@ -83,7 +83,7 @@ main{max-width:1080px;margin:0 auto;padding:20px 16px 64px;display:flex;flex-dir
 .pill{border:0;background:var(--f);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px}
 .pill::after{content:" ✎";opacity:.8}
 .wk-note{font-size:14px;color:var(--muted)}
-.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .day{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;gap:2px;min-height:56px}
 .day .dl{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .day .dn{font-size:14px;line-height:1.25;overflow-wrap:anywhere}
@@ -414,7 +414,9 @@ function daySessions(sesiones, cambios, date, dow, fase, label) {
 
 
 function esRojo(b) { if (typeof b.rojo === "boolean") return b.rojo; return /calentamiento|preventiv|calma|core|movilidad/i.test(b.nombre || ""); }
-function isWork(iso) { const d = D(iso).getUTCDay(); return d >= 1 && d <= 5; }
+/* Días de físico de Lucette y Anabelle: de martes a viernes */
+const DIAS_FIS = [2, 3, 4, 5];
+function isWork(iso) { return DIAS_FIS.includes(D(iso).getUTCDay()); }
 function nextWork(iso) { let d = addDays(iso, 1); while (!isWork(d)) d = addDays(d, 1); return d; }
 function prevWork(iso) { let d = addDays(iso, -1); while (!isWork(d)) d = addDays(d, -1); return d; }
 /* Nivel del día de un jugador: ajuste manual > torneo > día después de torneo > vuelta tras torneo largo/principal > víspera de torneo > verde */
@@ -976,7 +978,7 @@ const EN = {
   "Contesta nada más levantarte, antes de entrenar. 1 = lo peor, 5 = lo mejor.": "Answer as soon as you wake up, before training. 1 = worst, 5 = best.",
   "Horas de sueño": "Hours of sleep", "¿Tienes alguna molestia o dolor?": "Any pain or discomfort?", "No": "No", "Sí": "Yes",
   "¿Dónde? (ej. hombro derecho)": "Where? (e.g. right shoulder)", "Guardar wellness": "Save wellness", "Cancelar": "Cancel", "Contesta las cuatro preguntas.": "Answer all four questions.",
-  "No hay físico planificado este día.": "No training planned for this day.", "Fin de semana: sin físico.": "Weekend: no training.",
+  "No hay físico planificado este día.": "No training planned for this day.", "Hoy no hay físico.": "No training today.",
   "¿Cuál es tu situación hoy?": "How are you today?", "Hoy no tienes sesión de fuerza en el gimnasio.": "No gym strength session for you today.",
   "Mañana": "Morning", "Tarde": "Afternoon", "Hoy no haces esta sesión.": "You don't do this session today.", "Céntrate en el partido.": "Focus on your match.",
   "Sesión de grupo": "Group session", "Tu sesión": "Your session",
@@ -1159,7 +1161,7 @@ function semanaJugador(j) {
   if (!st.pday && (dw === 0 || dw === 6)) base = addDays(base, dw === 6 ? 2 : 1);
   const mon = addDays(mondayOf(base), 7 * (st.pWeek || 0)), c = ctxFor(mon);
   let days = "";
-  for (let d = 1; d <= 5; d++) {
+  for (const d of DIAS_FIS) {
     const date = addDays(mon, d - 1), cd = ctxFor(date), nv = nivelDe(j, date, st.niveles);
     let inner = "";
     if (nv.n === "torneo") inner = `<div class="small"><strong>${tx("Torneo")}</strong>${nv.why && nv.why !== "torneo" ? " · " + esc(nv.why) : ""}</div>`;
@@ -1169,7 +1171,7 @@ function semanaJugador(j) {
     } else inner = `<div class="small muted">${tx("Fuera de la temporada")}</div>`;
     days += `<div class="wday${date === today ? " today" : ""}"><div class="wdh"><strong>${diaL(d)}</strong><span class="muted small">${fdL(date)}</span></div>${inner}</div>`;
   }
-  return `<section class="card blk"><div class="daynav"><button class="btn" data-act="pweek" data-v="-1" aria-label="${tx("Semana anterior")}">‹</button><div><h2>${tx("Plan de la semana")}</h2><div class="muted small">${fdL(mon)} – ${fdL(addDays(mon, 4))}${c ? " · " + esc(ctxTxt(c)) : ""}</div></div><button class="btn" data-act="pweek" data-v="1" aria-label="${tx("Semana siguiente")}">›</button></div>
+  return `<section class="card blk"><div class="daynav"><button class="btn" data-act="pweek" data-v="-1" aria-label="${tx("Semana anterior")}">‹</button><div><h2>${tx("Plan de la semana")}</h2><div class="muted small">${fdL(addDays(mon, 1))} – ${fdL(addDays(mon, 4))}${c ? " · " + esc(ctxTxt(c)) : ""}</div></div><button class="btn" data-act="pweek" data-v="1" aria-label="${tx("Semana siguiente")}">›</button></div>
     <p class="muted small" style="margin:0">${tx("Tus series, repeticiones y cargas salen en el propio día, en Hoy.")}</p>${days}</section>${torneosJugador(j)}`;
 }
 function torneosJugador(j) {
@@ -1203,8 +1205,8 @@ function vJugador() {
   if (tab === "rut") return `<div class="pj">${head}${archivoRutinas(j, date)}</div>`;
   if (tab === "sem") return `<div class="pj">${head}${semanaJugador(j)}</div>`;
   let body = wellnessCard(j, date);
-  if (!c || dow === 0 || dow === 6) {
-    body += `<section class="card"><strong>${tx(!c ? "No hay físico planificado este día." : "Fin de semana: sin físico.")}</strong></section>`;
+  if (!c || !DIAS_FIS.includes(dow)) {
+    body += `<section class="card"><strong>${tx(!c ? "No hay físico planificado este día." : "Hoy no hay físico.")}</strong></section>`;
   } else {
     const all = daySessions(st.sesiones, st.cambios, date, dow, c.w.f, c.label).filter(x => x.s);
     const its = all.filter(x => esFuerzaGym(x.s)), otras = all.filter(x => !esFuerzaGym(x.s));
@@ -1350,7 +1352,7 @@ function mbEditor(j) {
     ${ms.map((m, mi) => `<div class="mb">
       <div class="row"><input type="text" id="mb-${j.id}-${mi}-n" ${at(mi, "nombre")} aria-label="Nombre de la rutina" placeholder="Nombre (ej. Rutina de hombro)" value="${esc(m.nombre || "")}" style="max-width:320px;font-weight:600">
         <button class="btn sm danger" data-act="mbdel" data-id="${j.id}" data-mi="${mi}" style="margin-left:auto">Quitar rutina</button></div>
-      <div class="row">${[1, 2, 3, 4, 5].map(d => `<button class="chip${(m.dias || []).includes(d) ? " on" : ""}" data-act="mbdia" data-id="${j.id}" data-mi="${mi}" data-v="${d}">${DIAC[d]}</button>`).join("")}<span class="small muted">${(m.dias || []).length ? "" : "Todos los días"}</span></div>
+      <div class="row">${DIAS_FIS.map(d => `<button class="chip${(m.dias || []).includes(d) ? " on" : ""}" data-act="mbdia" data-id="${j.id}" data-mi="${mi}" data-v="${d}">${DIAC[d]}</button>`).join("")}<span class="small muted">${(m.dias || []).length ? "" : "Todos los días"}</span></div>
       <input type="text" id="mb-${j.id}-${mi}-o" ${at(mi, "nota")} aria-label="Objetivo o nota" placeholder="Objetivo o nota (opcional)" value="${esc(m.nota || "")}">
       ${(m.ejercicios || []).map((e, ei) => `<div class="mbrow">
         <input type="text" id="mb-${j.id}-${mi}-${ei}-n" ${at(mi, "nombre", ei)} list="lib" placeholder="Ejercicio" aria-label="Ejercicio" value="${esc(e.nombre || "")}">
@@ -1494,7 +1496,7 @@ function vCalendario() {
     hoy = `<div><div class="eyebrow">Hoy</div><h2>La temporada ha terminado</h2></div>`;
   } else {
     const c = { ...info[ti], w: P.semanas[ti] }, dow = D(today).getUTCDay();
-    if (dow === 0 || dow === 6) hoy = `<div><div class="eyebrow">Hoy · semana ${ti + 1}</div><h2>Fin de semana, sin físico</h2><div class="muted">${esc(ctxLine(c))}</div></div>`;
+    if (!DIAS_FIS.includes(dow)) hoy = `<div><div class="eyebrow">Hoy · semana ${ti + 1}</div><h2>Hoy no hay físico</h2><div class="muted">${esc(ctxLine(c))}</div></div>`;
     else {
       const its = daySessions(st.sesiones, st.cambios, today, dow, c.w.f, c.label), dbl = its.length > 1;
       const ref = its.find(x => x.s && x.s.individual !== false) || its.find(x => x.s) || its[0];
@@ -1510,7 +1512,7 @@ function vCalendario() {
     const mon = addDays(P.inicio, i * 7), m = D(mon).getUTCMonth();
     if (m !== lastM) { weeks += `<h3 class="month">${MESL[m]} ${D(mon).getUTCFullYear()}</h3>`; lastM = m; }
     let days = "";
-    for (let d = 1; d <= 5; d++) {
+    for (const d of DIAS_FIS) {
       const date = addDays(mon, d - 1), its = daySessions(st.sesiones, st.cambios, date, d, w.f, info[i].label), dbl = its.length > 1;
       const nom = dbl ? its.map(x => `<span class="dn"><b class="tn">${x.turno === "T" ? "T" : "M"}</b>${x.s ? esc(x.s.nombre) : "Sin sesión"}</span>`).join("")
         : `<span class="dn">${its[0].s ? esc(its[0].s.nombre) : (its[0].manual ? "Sin sesión" : "—")}</span>`;
@@ -1551,7 +1553,7 @@ function vSesiones() {
   else for (let d = 0; d <= 5; d++) {
     const ss = d === 0 ? list.filter(esRutina) : list.filter(s => s.dia === d && !esRutina(s)).sort((a, b) => sesTurno(a).localeCompare(sesTurno(b)) || String(a.nombre).localeCompare(String(b.nombre), "es"));
     if (!ss.length) continue;
-    body += `<h3 class="dayhead">${d === 0 ? "Rutinas (no salen en el calendario)" : DIA[d]}</h3><div class="grid">` + ss.map(s => `<article class="card ses">
+    body += `<h3 class="dayhead">${d === 0 ? "Rutinas (no salen en el calendario)" : DIAS_FIS.includes(d) ? DIA[d] : DIA[d] + " · no sale en el calendario: edítala y pásala a otro día"}</h3><div class="grid">` + ss.map(s => `<article class="card ses">
       <h3>${esc(s.nombre)}</h3>
       <div class="row">${(s.fases || []).map(f => `<span class="tag f-${f}">${FASES[f] || f}</span>`).join("")}${s.ejemplo ? `<span class="tag plain">Ejemplo</span>` : ""}${s.borrador ? `<span class="tag plain">Borrador</span>` : ""}<span class="tag plain">${s.individual === false ? "Conjunta" : "Individual"}</span>${sesTurno(s) === "T" ? `<span class="tag plain">Tarde</span>` : ""}${(s.mesos || []).length ? `<span class="tag plain">Solo ${esc(s.mesos.join(", "))}</span>` : ""}</div>
       <div class="muted small">${nEx(s)} ejercicios</div>
@@ -1602,7 +1604,7 @@ function slug(t) { return norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, 
 function emptyEx() { return { nombre: "", series: "", reps: "", carga: "", desc: "", pt: "", pc: "" }; }
 function descTxt(v) { v = String(v ?? "").trim(); if (!v) return ""; return /^\d+(?:[.,]\d+)?$/.test(v) ? v.replace(".", ",") + " min" : v; }
 function newDraft(dia, fase) {
-  return { id: "", nombre: "", dia: dia || 1, fases: [fase || "A"], bloques: [
+  return { id: "", nombre: "", dia: dia || 2, fases: [fase || "A"], bloques: [
     { nombre: "Calentamiento", ajusta: false, rojo: true, ejercicios: [emptyEx()] },
     { nombre: "Parte principal", ajusta: true, rojo: false, ejercicios: [emptyEx(), emptyEx(), emptyEx()] },
     { nombre: "Vuelta a la calma", ajusta: false, rojo: true, ejercicios: [emptyEx()] }] };
@@ -1633,7 +1635,7 @@ function vCrear() {
       <div class="field"><label for="s-nombre">Nombre</label><input type="text" id="s-nombre" data-k="nombre" placeholder="Por ejemplo: Fuerza general A" value="${esc(d.nombre)}"></div>
       <div><div class="eyebrow" style="margin-bottom:5px">Tipo</div><div class="row"><button class="chip${esRutina(d) ? "" : " on"}" data-act="stipo" data-v="">Sesión del calendario</button><button class="chip${d.rutinaArchivo || d.rutinaEstiramientos ? " on" : ""}" data-act="stipo" data-v="rut">Rutina (apartado Rutinas de la app)</button><button class="chip${d.rutinaRojo ? " on" : ""}" data-act="stipo" data-v="rojo">Rutina de Rojo</button></div></div>
       ${esRutina(d) ? `<p class="hint" style="margin:0">${d.rutinaRojo ? "Rutina que ve la jugadora cuando su semáforo está en Rojo, en lugar de su sesión de fuerza." : "Rutina que la jugadora consulta cuando quiera en «Rutinas» de su app, con el vídeo de cada ejercicio (warm up, movilidad, estiramientos…)."} No sale en el calendario. Aquí puedes cambiar ejercicios, series, repeticiones o tiempo y descanso.</p>` : `
-      <div><div class="eyebrow" style="margin-bottom:5px">Día de la semana</div><div class="row">${[1, 2, 3, 4, 5].map(n => `<button class="chip${d.dia === n ? " on" : ""}" data-act="sdia" data-v="${n}">${DIA[n]}</button>`).join("")}</div></div>
+      <div><div class="eyebrow" style="margin-bottom:5px">Día de la semana</div><div class="row">${(DIAS_FIS.includes(d.dia) ? DIAS_FIS : [d.dia, ...DIAS_FIS]).map(n => `<button class="chip${d.dia === n ? " on" : ""}" data-act="sdia" data-v="${n}">${DIA[n]}</button>`).join("")}</div></div>
       <div><div class="eyebrow" style="margin-bottom:5px">Turno</div><div class="row"><button class="chip${d.turno !== "T" ? " on" : ""}" data-act="sturno" data-v="M">Mañana</button><button class="chip${d.turno === "T" ? " on" : ""}" data-act="sturno" data-v="T">Tarde (doble sesión)</button></div></div>
       <div><div class="eyebrow" style="margin-bottom:5px">Fases en las que se usa</div><div class="row">${Object.keys(FASES).map(k => `<button class="chip${d.fases.includes(k) ? " on" : ""}" data-act="sfase" data-v="${k}">${FASES[k]}</button>`).join("")}</div></div>
       ${labs.length ? `<div><div class="eyebrow" style="margin-bottom:5px">Solo en estos bloques (opcional)</div><div class="row">${labs.map(l => `<button class="chip${(d.mesos || []).includes(l) ? " on" : ""}" data-act="smeso" data-v="${l}">${l}</button>`).join("")}</div><p class="muted small" style="margin:5px 0 0">Sin marcar, se usa en todos los bloques de las fases elegidas. Sirve, por ejemplo, para las dobles sesiones de la pretemporada (A1).</p></div>` : ""}
