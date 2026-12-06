@@ -1,0 +1,5 @@
+s = s.replace('cabecera-v.jpg?v=3', 'cabecera-v.jpg?v=4')
+rep('.hero{min-height:min(177.7vw,853px);background:#020b33}', '.hero{min-height:min(177.7vw,853px);background:#3a1409}')
+rep('body .hero .shade{background:linear-gradient(180deg,rgba(2,8,40,.25) 0%,rgba(2,8,40,0) 45%)}', 'body .hero .shade{background:linear-gradient(180deg,rgba(25,8,3,.72) 0%,rgba(25,8,3,.35) 38%,rgba(25,8,3,0) 60%,rgba(25,8,3,.25) 100%)}')
+rep('.splash{background:#020b33}', '.splash{background:#3a1409}')
+rep('.splash .shade{background:linear-gradient(180deg,rgba(2,8,40,.15) 0%,rgba(2,8,40,0) 50%,rgba(2,8,40,.35) 100%)}', '.splash .shade{background:linear-gradient(180deg,rgba(25,8,3,.75) 0%,rgba(25,8,3,.4) 40%,rgba(25,8,3,0) 62%,rgba(25,8,3,.45) 100%)}')

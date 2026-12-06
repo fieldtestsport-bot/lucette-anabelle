@@ -1,0 +1,13 @@
+# ---- Entrenan de martes a viernes ----
+rep('.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}', '.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}')
+rep('function isWork(iso) { const d = D(iso).getUTCDay(); return d >= 1 && d <= 5; }', '/* Días de físico de Lucette y Anabelle: de martes a viernes */\nconst DIAS_FIS = [2, 3, 4, 5];\nfunction isWork(iso) { return DIAS_FIS.includes(D(iso).getUTCDay()); }')
+rep('"Fin de semana: sin físico.": "Weekend: no training."', '"Hoy no hay físico.": "No training today."')
+rep('  if (!c || dow === 0 || dow === 6) {\n    body += `<section class="card"><strong>${tx(!c ? "No hay físico planificado este día." : "Fin de semana: sin físico.")}', '  if (!c || !DIAS_FIS.includes(dow)) {\n    body += `<section class="card"><strong>${tx(!c ? "No hay físico planificado este día." : "Hoy no hay físico.")}')
+rep('${[1, 2, 3, 4, 5].map(d => `<button class="chip${(m.dias || []).includes(d)', '${DIAS_FIS.map(d => `<button class="chip${(m.dias || []).includes(d)')
+rep('    if (dow === 0 || dow === 6) hoy = `<div><div class="eyebrow">Hoy · semana ${ti + 1}</div><h2>Fin de semana, sin físico</h2>', '    if (!DIAS_FIS.includes(dow)) hoy = `<div><div class="eyebrow">Hoy · semana ${ti + 1}</div><h2>Hoy no hay físico</h2>')
+rep('    for (let d = 1; d <= 5; d++) {\n      const date = addDays(mon, d - 1), its', '    for (const d of DIAS_FIS) {\n      const date = addDays(mon, d - 1), its')
+rep('dia: dia || 1, fases:', 'dia: dia || 2, fases:')
+rep('<div class="row">${[1, 2, 3, 4, 5].map(n => `<button class="chip${d.dia === n ? " on" : ""}"', '<div class="row">${(DIAS_FIS.includes(d.dia) ? DIAS_FIS : [d.dia, ...DIAS_FIS]).map(n => `<button class="chip${d.dia === n ? " on" : ""}"')
+rep('  for (let d = 1; d <= 5; d++) {\n    const date = addDays(mon, d - 1), cd = ctxFor(date)', '  for (const d of DIAS_FIS) {\n    const date = addDays(mon, d - 1), cd = ctxFor(date)')
+rep('${fdL(mon)} – ${fdL(addDays(mon, 4))}', '${fdL(addDays(mon, 1))} – ${fdL(addDays(mon, 4))}')
+rep('${d === 0 ? "Rutinas (no salen en el calendario)" : DIA[d]}</h3>', '${d === 0 ? "Rutinas (no salen en el calendario)" : DIAS_FIS.includes(d) ? DIA[d] : DIA[d] + " · no sale en el calendario: edítala y pásala a otro día"}</h3>')
