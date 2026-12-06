@@ -1,0 +1,2010 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lucette &amp; Anabelle · Preparación física</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Idea: una sola columna de trabajo; la temporada es una tira de color por fase y debajo las semanas con sus cinco días */
+:root{
+  --bg:#f3f5f2; --surface:#ffffff; --ink:#15231e; --muted:#5c6b64; --line:#d9e0da;
+  --accent:#17624f; --accent-ink:#ffffff; --soft:#e7efe9;
+  --fA:#2b6cb0; --fT:#c2681f; --fR:#b0304a; --fX:#7b8794;
+  --warn:#9a5b00; --nvV:#2e7d4f; --nvA:#8a6100; --nvR:#b3261e; --nvT:#6b7885; --nvink:#ffffff;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#101815; --surface:#18221e; --ink:#e8efea; --muted:#9aaba3; --line:#2b3a34;
+    --accent:#4fb596; --accent-ink:#0c1512; --soft:#1f2d27;
+    --fA:#4f8fd6; --fT:#dc8a44; --fR:#d7566f; --fX:#8f9ba6; --warn:#e2a54a; --nvV:#4cae77; --nvA:#e0b13a; --nvR:#e0645a; --nvT:#94a0ab; --nvink:#0c1512;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#101815; --surface:#18221e; --ink:#e8efea; --muted:#9aaba3; --line:#2b3a34;
+  --accent:#4fb596; --accent-ink:#0c1512; --soft:#1f2d27;
+  --fA:#4f8fd6; --fT:#dc8a44; --fR:#d7566f; --fX:#8f9ba6; --warn:#e2a54a; --nvV:#4cae77; --nvA:#e0b13a; --nvR:#e0645a; --nvT:#94a0ab; --nvink:#0c1512;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body);font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:.01em}
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.brand{font-family:var(--display);font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.04em}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:7px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:500}
+nav a.on{background:var(--accent);color:var(--accent-ink)}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 64px;display:flex;flex-direction:column;gap:18px}
+.note{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--warn);padding:10px 14px;border-radius:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:8px;font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.danger{color:var(--fR);border-color:var(--fR)}
+.btn.sm{padding:5px 10px;font-size:14px}
+.chip{border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:999px;font-size:15px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;color:#fff}
+.tag.plain{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.f-A{--f:var(--fA)} .f-T{--f:var(--fT)} .f-R{--f:var(--fR)} .f-X{--f:var(--fX)}
+.tag.f-A,.tag.f-T,.tag.f-R,.tag.f-X{background:var(--f)}
+
+/* Hoy */
+.hoy{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;border-left:6px solid var(--accent)}
+.hoy h2{font-size:26px}
+.eyebrow{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+
+/* Tira de temporada */
+.strip{display:flex;gap:2px}
+.strip button{flex:1 1 0;min-width:0;height:34px;border:0;padding:0;background:var(--f);color:#fff;font:600 12px var(--body);border-radius:3px;overflow:hidden}
+.strip button.now{box-shadow:inset 0 0 0 3px var(--ink)}
+.strip button.low{opacity:.55}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--f);margin-right:5px}
+
+/* Semanas */
+.month{font-size:20px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:8px}
+.wk{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--f);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:110px}
+.wk.now{box-shadow:0 0 0 2px var(--ink)}
+.wk-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.wk-n{font:700 20px var(--display);min-width:34px}
+.wk-d{color:var(--muted);min-width:118px}
+.pill{border:0;background:var(--f);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px}
+.pill::after{content:" ✎";opacity:.8}
+.wk-note{font-size:14px;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.day{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;gap:2px;min-height:56px}
+.day .dl{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.day .dn{font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.day.empty .dn{color:var(--muted)}
+.day.has{background:var(--surface);border-color:var(--f)}
+.day.manual .dl::after{content:" · cambiada";text-transform:none;letter-spacing:0;color:var(--warn)}
+.day .dn + .dn{margin-top:3px}
+.tn{font-size:11px;font-weight:700;color:var(--muted);margin-right:3px}
+.turno{font-size:17px;margin:8px 0 0;border-top:1px dashed var(--line);padding-top:10px}
+.day.today{box-shadow:inset 0 0 0 2px var(--ink)}
+.editor{border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.editor label,.field label{font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+input[type=text],input[type=date],input[type=number],select,textarea{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 10px;width:100%;min-width:0}
+.field{display:flex;flex-direction:column;gap:5px}
+
+/* Sesiones */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.ses{display:flex;flex-direction:column;gap:8px}
+.ses h3{font-size:20px}
+.dayhead{font-size:20px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* Formulario */
+.blk{display:flex;flex-direction:column;gap:10px}
+.blk-head{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.grip{cursor:grab;border:1px solid var(--line);background:var(--soft);color:var(--muted);border-radius:8px;padding:6px 9px;font-size:18px;line-height:1;user-select:none;touch-action:none}
+.grip:active{cursor:grabbing}
+.mv{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:4px 9px;font-size:15px;line-height:1.2}
+.mv:disabled{opacity:.35}
+.blk.dragging{opacity:.45}
+.blk.drop-before{box-shadow:0 -4px 0 0 var(--accent)}
+.blk.drop-after{box-shadow:0 4px 0 0 var(--accent)}
+.blk-head input[type=text]{max-width:280px;font-weight:600}
+.exh,.ex{display:grid;grid-template-columns:minmax(0,2.2fr) 64px 84px 96px 74px 140px 64px 34px;gap:6px;align-items:center}
+.exh{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.x{border:0;background:none;color:var(--muted);font-size:20px;line-height:1;padding:4px}
+.check{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+.err{color:var(--fR);font-weight:500}
+
+/* Niveles y jugadores */
+.nv{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--c);color:var(--nvink);white-space:nowrap}
+.nv.v{--c:var(--nvV)} .nv.a{--c:var(--nvA)} .nv.r{--c:var(--nvR)} .nv.t{--c:var(--nvT)}
+.lv{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.prow{display:grid;grid-template-columns:110px 92px minmax(0,1fr) 150px;gap:8px;align-items:center}
+.pn{font-weight:600}
+.trow{display:grid;grid-template-columns:150px 150px minmax(0,1fr) 130px auto;gap:8px;align-items:center}
+.irow{display:grid;grid-template-columns:minmax(0,1.2fr) 150px 130px minmax(0,1.6fr) auto;gap:8px;align-items:center}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.fwide{grid-column:1 / -1}
+textarea{font:inherit;resize:vertical;min-height:56px}
+.psum{font-size:14px;color:var(--muted)}
+/* Biblioteca */
+.libform{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,2fr);gap:10px}
+.llist{display:flex;flex-direction:column;gap:6px}
+.lrow{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.lrow[hidden]{display:none}
+.lname{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+a.btn{text-decoration:none;display:inline-block;color:var(--ink)}
+a.btn.primary{color:var(--accent-ink)}
+.vid{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;white-space:nowrap;margin-left:6px}
+/* Detalle de sesión */
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);padding:0;width:min(680px,calc(100% - 24px));max-height:calc(100% - 24px)}
+dialog::backdrop{background:rgba(10,20,16,.55)}
+.dlg{padding:18px;display:flex;flex-direction:column;gap:14px}
+.dlg-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.dlg h2{font-size:28px;line-height:1.1}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);text-align:left;font-weight:600}
+th,td{padding:6px 8px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{white-space:nowrap;font-weight:600}
+.bname{font:700 18px var(--display);text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin:4px 0 0}
+
+/* Editor de mesociclos */
+.mlist{display:flex;flex-direction:column;gap:8px}
+.mrow{border:1px solid var(--line);border-left:6px solid var(--f);border-radius:10px;padding:10px 12px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.mrow.dragging{opacity:.45}
+.mrow.drop-before{box-shadow:0 -4px 0 0 var(--accent)}
+.mrow.drop-after{box-shadow:0 4px 0 0 var(--accent)}
+.mhead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.mhead .ml{font:700 22px var(--display);min-width:44px}
+.mwks{display:flex;flex-wrap:wrap;gap:6px}
+.mwks select{width:auto;padding:5px 8px;font-size:14px}
+/* App jugador */
+.pj{max-width:640px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.pj-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-left:6px solid var(--accent)}
+.pj-head h2{font-size:28px}
+.daynav{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.daynav > div{text-align:center;flex:1}
+.daynav .btn{font-size:20px;line-height:1;padding:8px 16px}
+.who{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.who .btn{padding:14px;font-weight:600;font-size:17px}
+.wq{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.wq:last-of-type{border-bottom:0}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale button,.rpe button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 0;font-weight:600}
+.scale button.on,.rpe button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.rpe{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.rpe button{padding:9px 0;font-size:14px}
+.sit{display:flex;flex-direction:column;gap:6px}
+.sit button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;display:flex;flex-direction:column;gap:1px}
+.sit button b{font-weight:600}
+.sit button span{font-size:13px;color:var(--muted)}
+.sit button:disabled{opacity:.4;cursor:not-allowed}
+.sit button.on{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);background:var(--surface)}
+.sit button,.sit button.on{border-left:6px solid var(--line)}
+.sit button.verde{border-left-color:#3a9d5d}.sit button.amarillo{border-left-color:#e0a82e}.sit button.rojo{border-left-color:#d1495b}
+.pex{display:flex;flex-direction:column;gap:4px;padding:9px 0;border-bottom:1px solid var(--line)}
+.pex:last-child{border-bottom:0}
+.pex-n{font-weight:600}
+.pex-d b{font-size:17px}
+.kg{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kg input{width:92px}
+.hint{font-size:14px;border-left:4px solid var(--warn);padding:6px 10px;background:var(--soft);border-radius:6px}
+.ok{color:var(--nvV);font-weight:600}
+.warn{color:var(--nvR);font-weight:600}
+.cgt input{width:100%;min-width:60px}
+.cgt input.pers{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--soft);font-weight:600}
+.cgt td{padding-right:6px}
+.mb{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.mbrow{display:grid;grid-template-columns:minmax(0,2fr) 70px 110px minmax(0,1.4fr) 34px;gap:6px;align-items:center}
+@media (max-width:640px){
+  .top{position:static}
+  .mbrow{grid-template-columns:1fr 1fr 34px}
+  .mbrow > :first-child{grid-column:1 / -1}
+  .mbrow > :nth-child(4){grid-column:1 / 3}
+  .rpe{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .days{grid-template-columns:1fr}
+  .day{flex-direction:row;gap:10px;min-height:0;align-items:baseline}
+  .day .dl{min-width:52px}
+  .libform{grid-template-columns:1fr}
+  .prow{grid-template-columns:1fr auto}
+  .prow select{grid-column:1 / -1}
+  .pw{grid-column:1 / -1}
+  .trow,.irow{grid-template-columns:1fr 1fr}
+  .irow input[type=text]{grid-column:1 / -1}
+  .trow input[type=text]{grid-column:1 / -1}
+  .exh{display:none}
+  .ex{grid-template-columns:repeat(4,minmax(0,1fr)) 34px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+  .ex > :first-child{grid-column:1 / -1}
+  .ex > :nth-child(4){grid-column:3 / 5}
+  .ex > :nth-child(5){grid-column:1 / 3}
+  .ex > :nth-child(6){grid-column:3 / 5}
+  .ex > :nth-child(7){grid-column:1 / 3}
+  .strip button{font-size:0}
+}
+/* ---------- App del jugador (#app): pista rápida ----------
+   VOICE everyday, sobrio y deportivo
+   IDEA una pista rápida azul vista desde la línea de fondo, como al entrar a entrenar
+   PICTURE la pista en perspectiva (superficie, líneas, red y luz) a sangre detrás del saludo
+   COLOUR fondo #f3f6fa, tinta #0f1c2e, azul pista #2f62a8, azul profundo #17335a, amarillo pelota solo como detalle
+   TYPE Barlow Condensed + Barlow, sin mayúsculas forzadas
+   LAYOUT una columna de 640px; la pista ocupa la cabecera a todo el ancho */
+body.papp{--bg:#f3f6fa;--surface:#ffffff;--ink:#0f1c2e;--muted:#5a6678;--line:#dbe2eb;--accent:#2f62a8;--accent-ink:#ffffff;--soft:#eaf0f8;--clay:#2f62a8;--clay2:#17335a;--ball:#cfe03a;--warn:#2f62a8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body.papp{--bg:#0c1522;--surface:#132034;--ink:#e8eef6;--muted:#9fb0c6;--line:#24354e;--accent:#6c9ee0;--accent-ink:#0c1522;--soft:#182a43;--clay:#6c9ee0;--warn:#6c9ee0}}
+:root[data-theme="dark"] body.papp{--bg:#0c1522;--surface:#132034;--ink:#e8eef6;--muted:#9fb0c6;--line:#24354e;--accent:#6c9ee0;--accent-ink:#0c1522;--soft:#182a43;--clay:#6c9ee0;--warn:#6c9ee0}
+body.papp .top{display:none}
+body.papp main{padding:0 0 32px;max-width:480px;margin-inline:auto}
+@media (min-width:520px){body.papp{background:#0a1430}body.papp main{background:var(--bg);min-height:100vh;box-shadow:0 0 40px rgba(0,0,0,.35)}}
+body.papp .pj{gap:14px;max-width:none}
+body.papp .pj > section,body.papp .pj > .coachbar,body.papp .pj > p{width:calc(100% - 32px);max-width:640px;margin-inline:auto}
+body.papp .card{border-radius:12px;border-color:var(--line);box-shadow:0 1px 2px rgba(15,28,46,.05)}
+body.papp .card h2{font-size:24px;letter-spacing:.01em}
+body.papp .eyebrow{text-transform:none;letter-spacing:0;font-size:14px;color:var(--accent)}
+body.papp .btn.primary{background:var(--accent);border-color:var(--accent)}
+body.papp .scale button.on,body.papp .rpe button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+body.papp .bname{color:var(--accent)}
+body.papp .vid{color:var(--accent)}
+body:not(.coach) .top{display:none}
+.login{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding:16px}
+.wday{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-direction:column;gap:6px}
+.wday.today{box-shadow:inset 4px 0 0 var(--accent);padding-left:10px}
+.wdh{display:flex;gap:8px;align-items:baseline}
+.wsx{display:flex;flex-direction:column;gap:1px}
+.coachbar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;padding:8px 0}
+.hero{position:relative;overflow:hidden;background:#0c234d;color:#fff;padding:22px max(16px,calc((100% - 640px)/2)) 20px;min-height:460px;display:flex;flex-direction:column}
+.hero .photo,.splash .photo{position:absolute;inset:0;background:#020b33 url(cabecera-v.jpg?v=3) no-repeat 50% 100%/cover;pointer-events:none}
+.hero .photo{background-position:100% 0%}
+.hero{min-height:min(177.7vw,853px);background:#020b33}.hero .photo{background-image:url(cabecera-v.jpg?v=3);background-position:50% 100%}body .hero .shade{background:linear-gradient(180deg,rgba(2,8,40,.25) 0%,rgba(2,8,40,0) 45%)}.hero .hero-in h1{margin-top:28px;padding-top:0}.hero .hero-in .hq{margin-top:6px}
+
+.splash .photo{background-position:76% 50%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,20,38,.5) 0%,rgba(9,20,38,.05) 28%,rgba(9,20,38,.45) 55%,rgba(9,20,38,.92) 100%)}
+.hero-in{position:relative;display:flex;flex-direction:column;gap:12px;flex:1}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.acad{font:700 20px/1 var(--display);letter-spacing:.08em}
+.acad small{display:block;font:500 13px var(--body);letter-spacing:.01em;opacity:.85;margin-top:4px}
+.hero h1{font:600 clamp(32px,8vw,44px)/1.05 var(--display);letter-spacing:-.005em;margin-top:auto;padding-top:24px}
+.hero .hq{margin:2px 0 0;border-left:3px solid var(--ball);padding:2px 0 2px 12px;max-width:560px}
+.hero .hq p{margin:0;font:500 17px/1.35 var(--body);color:#fff}
+.hero .hq cite{display:block;font-style:normal;font-size:13px;color:rgba(255,255,255,.78);margin-top:4px}
+.hero .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45);color:#fff}
+.hero .btn[aria-pressed="true"]{background:#fff;color:#17335a}
+.hero .daynav{background:rgba(9,20,38,.45);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:8px}
+.hero .daynav .muted{color:rgba(255,255,255,.8)}
+.hero .daynav .btn.sm{font-size:14px;padding:4px 10px}
+.quote{border-left:4px solid var(--ball)!important}
+.quote p{margin:0;font:500 19px/1.35 var(--body)}
+.quote cite{display:block;font-style:normal;color:var(--muted);font-size:14px;margin-top:6px}
+.splash{position:fixed;inset:0;z-index:50;background:#17335a;color:#fff;display:flex;flex-direction:column;justify-content:flex-start;padding:max(28px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom));overflow:auto}
+.splash .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,20,38,.55) 0%,rgba(9,20,38,0) 30%,rgba(9,20,38,.1) 50%,rgba(9,20,38,.85) 80%)}
+.splash > *:not(.photo):not(.shade){position:relative;max-width:560px;width:100%;margin-inline:auto}
+.splash .acad{font-size:22px}
+.splash .q{margin-top:auto;margin-bottom:22px}
+.splash{background:#020b33}.splash .photo{background-image:url(cabecera-v.jpg?v=3);background-position:50% 100%}.splash .shade{background:linear-gradient(180deg,rgba(2,8,40,.15) 0%,rgba(2,8,40,0) 50%,rgba(2,8,40,.35) 100%)}.splash .q{margin-top:5vh;margin-bottom:auto}
+@media (min-width:520px){.splash{left:50%;right:auto;width:480px;transform:translateX(-50%);box-shadow:0 0 0 100vmax rgba(5,10,30,.85)}}
+.splash .hi{font:500 17px var(--body);margin:0 0 10px;opacity:.9}
+.splash blockquote{margin:0;font:600 clamp(26px,7vw,38px)/1.18 var(--display);letter-spacing:0}
+.splash cite{display:block;font:500 16px var(--body);font-style:normal;margin-top:14px;opacity:.85}
+.splash .go{background:#fff;color:#17335a;border:0;border-radius:10px;padding:14px 26px;font:600 18px var(--body);align-self:flex-start;width:auto}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand">Lucette &amp; Anabelle <span>Preparación física</span></div>
+  <nav aria-label="Apartados">
+    <a href="#calendario" data-v="calendario">Calendario</a>
+    <a href="#sesiones" data-v="sesiones">Mis sesiones</a>
+    <a href="#crear" data-v="crear">Crear sesión</a>
+    <a href="#jugadores" data-v="jugadores">Jugadores</a>
+    <a href="#biblioteca" data-v="biblioteca">Biblioteca</a>
+    <a href="#cargas" data-v="cargas">Cargas</a>
+    <a href="#app" data-v="app">App jugador</a>
+  </nav>
+</div></header>
+<main id="main"><p class="muted">Cargando…</p></main>
+<dialog id="dlg"><div class="dlg" id="dlg-in"></div></dialog>
+
+<script>
+const TIPOS = { "Ajuste": 0.75, "Carga": 1, "Choque": 1.25, "Recuperación": 0.6, "Aproximación": 0.7, "Competición": 0.5, "Transición": 0.5 };
+const TIPOS_CARGA = ["Ajuste", "Carga", "Choque"];
+const FASES = { A: "Acumulación", T: "Transformación", R: "Realización", X: "Transición" };
+
+function D(iso) { return new Date(iso + "T00:00:00Z"); }
+function addDays(iso, n) { const d = D(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function weekIndex(inicio, iso) { return Math.floor((D(iso) - D(inicio)) / 6048e5); }
+function mondayOf(iso) { const dow = (D(iso).getUTCDay() + 6) % 7; return addDays(iso, -dow); }
+
+/* Por cada semana: bloque (A1, T2…), semana dentro del bloque, k = semanas de carga ya hechas en el bloque, factor de series */
+function derive(semanas) {
+  const cnt = {}; const out = []; let bw = 0, lw = 0, label = "";
+  semanas.forEach((w, i) => {
+    if (i === 0 || semanas[i - 1].f !== w.f || w.b) {
+      cnt[w.f] = (cnt[w.f] || 0) + 1; bw = 0; lw = 0;
+      label = w.f === "X" ? "Transición" : w.f + cnt[w.f];
+    }
+    bw++;
+    const carga = TIPOS_CARGA.includes(w.t);
+    if (carga) lw++;
+    out.push({ label, bw, k: Math.max(0, lw - 1), factor: TIPOS[w.t] ?? 1, carga });
+  });
+  return out;
+}
+
+function fmtNum(v) { return String(Math.round(v * 100) / 100).replace(".", ","); }
+function shiftNums(str, delta, all) {
+  str = String(str ?? "");
+  if (!delta) return str;
+  const re = all ? /\d+(?:[.,]\d+)?/g : /\d+(?:[.,]\d+)?/;
+  return str.replace(re, m => fmtNum(Math.max(0, parseFloat(m.replace(",", ".")) + delta)));
+}
+
+/* Devuelve la sesión con la progresión de la semana aplicada. ctx = {k, factor} */
+/* Modo del bloque según el tipo de semana: "series" (true), "reps" o nada */
+function modoBloque(b) { return b.ajusta === "reps" ? "reps" : b.ajusta ? "series" : ""; }
+function scaleNums(str, f) { return String(str ?? "").replace(/\d+(?:[.,]\d+)?/g, m => fmtNum(Math.max(1, Math.round(parseFloat(m.replace(",", ".")) * f)))); }
+function applyProg(s, ctx) {
+  const k = ctx.k || 0, factor = ctx.factor ?? 1;
+  return {
+    ...s,
+    bloques: (s.bloques || []).map(b => {
+      const modo = modoBloque(b);
+      return {
+      ...b,
+      ejercicios: (b.ejercicios || []).map(ex => {
+        const pc = parseFloat(String(ex.pc ?? "").replace(",", ".")) || 0;
+        const d = pc * k;
+        let series = parseFloat(String(ex.series ?? "").replace(",", ".")) || 0;
+        if (series && ex.pt === "series") series += d;
+        if (series) series = Math.max(1, Math.round(series));
+        let reps = ex.pt === "reps" ? shiftNums(ex.reps, d, true) : String(ex.reps ?? "");
+        const base = [series ? String(series) : "", reps].filter(Boolean).join(" × ");
+        if (factor !== 1) {
+          const mm = reps.match(/^(\d+(?:[.,]\d+)?)(\s*min.*)$/i);
+          if (modo === "reps") reps = scaleNums(reps, factor);
+          else if (modo === "series") {
+            if (mm && series <= 1) reps = fmtNum(Math.max(1, Math.round(parseFloat(mm[1].replace(",", ".")) * factor))) + mm[2];
+            else if (series) series = Math.max(1, Math.round(series * factor));
+          }
+        }
+        return {
+          ...ex, base, modo,
+          series: series ? String(series) : "",
+          reps,
+          carga: ex.pt === "carga" ? shiftNums(ex.carga, d, false) : String(ex.carga ?? "")
+        };
+      })
+    }; })
+  };
+}
+
+/* Turno de una sesión: "T" (tarde) o "M" (mañana, por defecto). `mesos` opcional: solo se usa en esos bloques (A1, T2…) */
+function sesTurno(x) { return x.turno === "T" ? "T" : "M"; }
+function aplicaMeso(x, label) { return !(x.mesos && x.mesos.length) || !label || x.mesos.includes(label); }
+/* Sesión de un día y turno: cambio manual si lo hay; si no, la que coincide en día, turno, fase y bloque (la específica de un bloque gana a la general) */
+/* Rutinas fijas (Rojo, estiramientos): no salen en el calendario */
+function esRutina(x) { return !!(x && (x.rutinaRojo || x.rutinaEstiramientos || x.rutinaArchivo)); }
+function pickSession(sesiones, cambios, date, dow, fase, label, turno) {
+  turno = turno === "T" ? "T" : "M";
+  const key = turno === "T" ? date + "|T" : date;
+  const c = cambios && cambios[key];
+  if (c === "none") return { s: null, manual: true };
+  if (c) { const s = sesiones.find(x => x.id === c); if (s) return { s, manual: true }; }
+  const spec = x => (x.mesos && x.mesos.length ? 0 : 1);
+  const auto = sesiones.filter(x => !esRutina(x) && x.dia === dow && sesTurno(x) === turno && (x.fases || []).includes(fase) && aplicaMeso(x, label))
+    .sort((a, b) => spec(a) - spec(b) || String(a.nombre).localeCompare(String(b.nombre), "es"));
+  return { s: auto[0] || null, manual: false };
+}
+/* Sesiones del día: siempre la de la mañana; la de la tarde solo si existe o se ha puesto a mano */
+function daySessions(sesiones, cambios, date, dow, fase, label) {
+  const out = [{ turno: "M", ...pickSession(sesiones, cambios, date, dow, fase, label, "M") }];
+  const t = pickSession(sesiones, cambios, date, dow, fase, label, "T");
+  if (t.s || t.manual) out.push({ turno: "T", ...t });
+  return out;
+}
+
+
+function esRojo(b) { if (typeof b.rojo === "boolean") return b.rojo; return /calentamiento|preventiv|calma|core|movilidad/i.test(b.nombre || ""); }
+function isWork(iso) { const d = D(iso).getUTCDay(); return d >= 1 && d <= 5; }
+function nextWork(iso) { let d = addDays(iso, 1); while (!isWork(d)) d = addDays(d, 1); return d; }
+function prevWork(iso) { let d = addDays(iso, -1); while (!isWork(d)) d = addDays(d, -1); return d; }
+/* Nivel del día de un jugador: ajuste manual > torneo > día después de torneo > vuelta tras torneo largo/principal > víspera de torneo > verde */
+function diasTorneo(t) { return Math.round((D(t.fin) - D(t.ini)) / 864e5) + 1; }
+function nivelDe(j, date, niveles) {
+  const m = niveles && niveles[date + "_" + j.id];
+  if (m) return { n: m, why: "ajuste manual" };
+  const ts = (j.torneos || []).filter(t => t.ini && t.fin && t.ini <= t.fin);
+  for (const t of ts) if (t.ini <= date && date <= t.fin) return { n: "torneo", why: t.nombre || "torneo" };
+  for (const t of ts) if (t.fin < date && nextWork(t.fin) === date) return { n: "rojo", why: "día después del torneo" };
+  for (const t of ts) if (t.fin < date && (diasTorneo(t) >= 5 || t.importancia === "principal")) {
+    let d = nextWork(t.fin);
+    for (let i = 0; i < 3; i++) { d = nextWork(d); if (d === date) return { n: "amarillo", why: "vuelta tras torneo " + (t.importancia === "principal" ? "principal" : "largo") }; }
+  }
+  for (const t of ts) if (t.ini > date) {
+    let d = prevWork(t.ini); const n = 1;
+    for (let i = 0; i < n; i++) { if (d === date) return { n: "amarillo", why: "víspera de torneo" + (t.importancia === "principal" ? " principal" : "") }; d = prevWork(d); }
+  }
+  return { n: "verde", why: "" };
+}
+function scaleEx(e, pct) {
+  if (e.modo === "reps") return { ...e, reps: scaleNums(e.reps, pct) };
+  const x = parseFloat(String(e.series ?? "").replace(",", "."));
+  const mm = String(e.reps ?? "").match(/^(\d+(?:[.,]\d+)?)(\s*min.*)$/i);
+  if (mm && (!x || x <= 1)) return { ...e, reps: fmtNum(Math.max(1, Math.round(parseFloat(mm[1].replace(",", ".")) * pct))) + mm[2] };
+  return x ? { ...e, series: String(Math.max(1, Math.round(x * pct))) } : e;
+}
+function applyLevel(s, n, pct) {
+  pct = pct ?? 0.6;
+  if (n === "rojo") return { ...s, bloques: (s.bloques || []).filter(esRojo) };
+  if (n === "amarillo") return { ...s, bloques: (s.bloques || []).map(b => esRojo(b) ? b : { ...b, ejercicios: (b.ejercicios || []).map(e => scaleEx(e, pct)) }) };
+  return s;
+}
+
+/* ---------- App de jugador: prescripción de fuerza por mesociclo, tipo de semana y situación ---------- */
+/* Grupo de la tabla de cargas: A1 (base de pretemporada), A (A2-A4), T, R, X */
+function grupoDe(label) { if (label === "A1") return "A1"; if (!label || label === "Transición") return "X"; return String(label)[0]; }
+const DEF_CARGAS = {
+  tabla: {
+    A1: { "Ajuste": { reps: "10-12", rir: "4", pct: "55-65" }, "Carga": { reps: "8-10", rir: "3", pct: "65-75" }, "Choque": { reps: "8-10", rir: "2", pct: "70-75" }, "Recuperación": { reps: "8-10", rir: "4-5", pct: "55-60" } },
+    A: { "Ajuste": { reps: "8-10", rir: "3", pct: "65-70" }, "Carga": { reps: "6-8", rir: "2-3", pct: "75-80" }, "Choque": { reps: "6-8", rir: "2", pct: "78-82" }, "Recuperación": { reps: "6-8", rir: "4", pct: "60-65" } },
+    T: { "Ajuste": { reps: "5-6", rir: "3", pct: "75-80" }, "Carga": { reps: "4-6", rir: "2-3", pct: "80-85" }, "Choque": { reps: "3-5", rir: "2", pct: "82-87" }, "Recuperación": { reps: "4-5", rir: "4", pct: "70" } },
+    R: { "Carga": { reps: "4-5", rir: "3", pct: "80" }, "Aproximación": { reps: "3-5", rir: "3", pct: "80-85" }, "Competición": { reps: "3", rir: "4", pct: "75-80" } },
+    X: { "Transición": { reps: "10-12", rir: "4-5", pct: "50-60" } }
+  },
+  core: { A1: "10-12 o 30 s", A: "10-12 o 30-40 s", T: "8-10 o 30 s", R: "8 o 20-30 s", X: "10 o 30 s" },
+  pot: {
+    A1: { reps: "5-6", rir: "lejos del fallo", pct: "30-50" }, A: { reps: "4-6", rir: "lejos del fallo", pct: "30-50" },
+    T: { reps: "3-5", rir: "máxima velocidad", pct: "30-60" }, R: { reps: "3", rir: "máxima velocidad", pct: "30-50" }, X: { reps: "5", rir: "lejos del fallo", pct: "30-40" }
+  }
+};
+/* Tabla efectiva: propuesta < tabla general del entrenador < personalización del jugador (solo las casillas rellenadas) */
+function cargasCfg(cfg, over) {
+  const out = JSON.parse(JSON.stringify(DEF_CARGAS));
+  [cfg, over].forEach(c => {
+    if (!c) return;
+    const keep = v => v !== undefined && v !== null && String(v).trim() !== "";
+    Object.keys(c.tabla || {}).forEach(g => { out.tabla[g] = out.tabla[g] || {}; Object.keys(c.tabla[g] || {}).forEach(t => { const r = c.tabla[g][t] || {}; out.tabla[g][t] = { ...(out.tabla[g][t] || {}) }; Object.keys(r).forEach(k => { if (keep(r[k])) out.tabla[g][t][k] = r[k]; }); }); });
+    Object.keys(c.core || {}).forEach(g => { if (keep(c.core[g])) out.core[g] = c.core[g]; });
+    Object.keys(c.pot || {}).forEach(g => { const r = c.pot[g] || {}; out.pot[g] = { ...(out.pot[g] || {}) }; Object.keys(r).forEach(k => { if (keep(r[k])) out.pot[g][k] = r[k]; }); });
+  });
+  return out;
+}
+function tienePersonal(over) { if (!over) return false; return JSON.stringify(over).replace(/"[^"]*":/g, "").replace(/[{}\[\],"\s]/g, "") !== ""; }
+function filaCarga(cfg, g, tipo) {
+  const t = (cfg.tabla[g] || cfg.tabla.A || {});
+  return t[tipo] || t["Carga"] || t[Object.keys(t)[0]] || { reps: "", rir: "", pct: "" };
+}
+const RE_CORE = /dead ?bug|plancha|wood ?chop|pallof|elevaci[oó]n(es)? de tronco|bird ?dog|nadador|abdominal|crunch|hollow|antirrot|rotaci[oó]n tor|\bcore\b/i;
+const RE_POT = /salto|lanzamiento|slam|pase de pecho|bal[oó]n medicinal|jump|pliom|potencia|kettlebell swing|clean|snatch/i;
+const RE_UNI = /unilateral|una pierna|una mano|un brazo|b[uú]lgara|zancada|lunge|step ?up|a una |single/i;
+function tipoEj(e, b) {
+  const n = (e && e.nombre) || "";
+  if (RE_POT.test(n) || RE_POT.test((b && b.nombre) || "")) return "pot";
+  if (RE_CORE.test(n)) return "core";
+  if (RE_UNI.test(n) || String((e && e.series) || "").trim() === "3") return "uni";
+  return "bi";
+}
+function lowOf(r) { const m = String(r ?? "").match(/\d+/); return m ? m[0] : String(r ?? ""); }
+function bumpNums(str, n) { return /\d/.test(String(str ?? "")) ? String(str).replace(/\d+/g, m => String(+m + n)) : String(str ?? ""); }
+function serMenos(series, min) { const x = parseFloat(String(series ?? "").replace(",", ".")); return x ? String(Math.max(min, Math.round(x) - 1)) : String(series ?? ""); }
+const SITS = [
+  { id: "verde", c: "verde", t: "Verde · Normal", d: "No tengo partido mañana y me encuentro bien. Sesión completa." },
+  { id: "amarillo", c: "amarillo", t: "Amarillo · Carga reducida", d: "Partido mañana, día libre en un torneo, o voy cansado. Una serie menos, mismas cargas, más lejos del fallo." },
+  { id: "rojo", c: "rojo", t: "Rojo · Solo recuperación", d: "Ayer jugué un partido o tengo dolor o molestia. Solo movilidad, core y prevención." }
+];
+/* Situaciones antiguas (guardadas en registros anteriores) -> semáforo. "md0" = torneo hoy (lo propone la app, sin sesión) */
+function sitNorm(id) { return ({ normal: "verde", md2: "amarillo", md1: "amarillo", libre: "amarillo", cansado: "amarillo", post: "rojo", molestia: "rojo" })[id] || id || "verde"; }
+/* Sesión que ve el jugador. ctx = {k, factor, label, tipo}. Devuelve null si ese día no hace la sesión */
+function exKey(n) { return String(n ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "ej"; }
+/* ej = personalización por ejercicio del jugador para este mesociclo: {clave del ejercicio original: {sust, reps, rir, kg}} */
+function prescribe(s, ctx, cfgRaw, sit, over, ej) {
+  sit = sitNorm(sit);
+  if (sit === "md0") return null;
+  const cfg = cargasCfg(cfgRaw, over), g = grupoDe(ctx.label), row = filaCarga(cfg, g, ctx.tipo), pot = cfg.pot[g] || cfg.pot.A, core = cfg.core[g] || cfg.core.A;
+  const prog = applyProg(s, ctx);
+  let bloques = (s.bloques || []).map((b, bi) => {
+    if (modoBloque(b) !== "reps") return { ...prog.bloques[bi], kind: esRojo(b) ? "rojo" : (modoBloque(b) === "series" ? "trabajo" : "otro") };
+    return { ...b, kind: "fuerza", ejercicios: (b.ejercicios || []).map(e => {
+      const t = tipoEj(e, b), x = { ...e, tipo: t, rir: "", pct: "" };
+      if (t === "core") x.reps = e.reps || core;
+      else if (t === "pot") { x.reps = e.reps || pot.reps; x.rir = pot.rir; x.pct = pot.pct; }
+      else { x.reps = (e.reps || row.reps) + (!e.reps && RE_UNI.test(e.nombre || "") ? " /lado" : ""); x.rir = row.rir; x.pct = row.pct; }
+      /* Si el entrenador escribió las repeticiones en la sesión, manda lo suyo: sin RIR ni % de la tabla */
+      if (String(e.reps || "").trim()) { x.rir = ""; x.pct = ""; }
+      return x;
+    }) };
+  });
+  const indiv = s.individual !== false;
+  /* Personalización del jugador por ejercicio: cambiar el ejercicio (sust), repeticiones, RIR y kg */
+  if (indiv && ej) bloques = bloques.map(b => ({ ...b, ejercicios: (b.ejercicios || []).map(e => {
+    const p = ej[exKey(e.nombre)]; if (!p) return e;
+    const x = { ...e, pers: true };
+    if (p.sust) { x.orig = e.nombre; x.nombre = p.sust; if (!p.reps && / \/lado$/.test(x.reps || "") && !RE_UNI.test(p.sust)) x.reps = x.reps.replace(/ \/lado$/, ""); }
+    if (p.reps) x.reps = p.reps; if (p.rir) x.rir = p.rir; if (p.desc) x.desc = p.desc;
+    if (p.kg) { x.kgObj = p.kg; x.pct = ""; }
+    return x;
+  }) }));
+  if (!indiv) return { bloques, nota: ["amarillo", "rojo"].includes(sit) ? "Sesión de grupo. Con tu situación de hoy, pregunta a tu preparador si la haces entera." : "Sesión de grupo: todos hacen lo mismo." };
+  let nota = "";
+  const fuerzaMap = (f) => bloques.map(b => b.kind === "fuerza" ? { ...b, ejercicios: b.ejercicios.map(f) } : b);
+  const trabajo60 = () => { bloques = bloques.map(b => b.kind === "trabajo" ? { ...b, ejercicios: b.ejercicios.map(e => scaleEx(e, 0.6)) } : b); };
+  if (sit === "amarillo") {
+    bloques = fuerzaMap(e => e.tipo === "core" ? e : { ...e, series: serMenos(e.series, 2), reps: e.tipo === "pot" || !e.rir ? e.reps : lowOf(e.reps) + (/\/lado/.test(e.reps) ? " /lado" : ""), rir: e.tipo === "pot" ? e.rir : bumpNums(e.rir, 1) });
+    trabajo60(); nota = "Carga reducida: una serie menos y las repeticiones más bajas del rango, con la misma carga que la última vez. Termina cada serie con margen. Si notas que la carga pesa más de lo normal, bájala un 5-10 %.";
+  } else if (sit === "rojo") {
+    bloques = bloques.map(b => {
+      if (b.kind === "fuerza") { const ej = b.ejercicios.filter(e => e.tipo === "core"); return ej.length ? { ...b, nombre: "Core", ejercicios: ej } : null; }
+      return esRojo(b) || /preven|core|movilidad|calma|calentamiento/i.test(b.nombre || "") ? b : null;
+    }).filter(Boolean);
+    nota = NOTA_ROJO;
+  }
+  return { bloques: bloques.filter(b => (b.ejercicios || []).length), nota };
+}
+/* Wellness (escala 1-5, 5 = mejor) */
+const WITEMS = [["sueno", "Calidad del sueño", "Muy mala", "Muy buena"], ["fatiga", "Energía", "Muy cansado", "Muy fresco"], ["dolor", "Fatiga muscular", "Mucha fatiga", "Nada de fatiga"], ["animo", "Estado de ánimo", "Muy bajo", "Muy bueno"]];
+function wTotal(w) { if (!w) return null; let t = 0; for (const [k] of WITEMS) { if (!w[k]) return null; t += +w[k]; } return t; }
+/* Semáforo según wellness. Con >=7 registros de los 14 días anteriores se compara con su propia media; si no, umbrales fijos.
+   molestia -> rojo. Devuelve {id, rel, tot, base, pct, why} o null si hoy no ha contestado. */
+const NOTA_ROJO = "Hoy solo movilidad, core y prevención. Si tienes dolor o molestia, haz solo lo que no duela (máximo 3 de 10) y avísame.";
+const SIT_RANK = { verde: 0, amarillo: 1, rojo: 2 };
+function sitPeor(a, b) { if (!a) return b; if (!b) return a; return (SIT_RANK[a] ?? -1) >= (SIT_RANK[b] ?? -1) ? a : b; }
+function wNivel(regs, jid, date) {
+  const r = regs.find(x => x.jugador === jid && x.fecha === date), w = r && r.wellness, tot = wTotal(w);
+  if (tot === null) return null;
+  const prev = regs.filter(x => x.jugador === jid && x.fecha < date && x.fecha >= addDays(date, -14) && x.wellness && wTotal(x.wellness) !== null).map(x => wTotal(x.wellness));
+  if (w.molestia) return { id: "rojo", tot, rel: false, why: "has marcado una molestia" };
+  if (prev.length >= 7) {
+    const base = prev.reduce((a, b) => a + b, 0) / prev.length, pct = Math.round((base - tot) / base * 100);
+    return { id: pct > 30 ? "rojo" : pct >= 15 ? "amarillo" : "verde", tot, base, pct, rel: true, why: pct >= 15 ? "tu wellness está un " + pct + " % por debajo de tu media habitual" : "" };
+  }
+  let id = tot <= 9 ? "rojo" : tot <= 14 ? "amarillo" : "verde";
+  if (id === "verde" && WITEMS.some(([k]) => +w[k] <= 1)) id = "amarillo";
+  return { id, tot, rel: false, why: id === "verde" ? "" : "tu wellness de hoy es bajo (" + tot + "/" + WITEMS.length * 5 + ")" };
+}
+function wBajo(w) { const t = wTotal(w); return t !== null && (t <= 10 || WITEMS.some(([k]) => +w[k] <= 1)); }
+
+/* ---------- Editor de mesociclos ---------- */
+const DEF_TIPOS_FASE = { A: ["Carga", "Choque", "Recuperación"], T: ["Carga", "Choque"], R: ["Aproximación", "Competición"], X: ["Transición"] };
+/* Bloques (mesociclos) a partir de las semanas: [{f, label, ini, semanas:[{t}]}] */
+function bloquesDe(semanas) {
+  const info = derive(semanas), out = [];
+  semanas.forEach((w, i) => { if (info[i].bw === 1) out.push({ f: w.f, label: info[i].label, ini: i, semanas: [] }); out[out.length - 1].semanas.push({ t: w.t }); });
+  return out;
+}
+/* De bloques a semanas. Las notas se quedan en su fecha (posición), no se mueven con el bloque */
+function aplanar(bloques, viejas) {
+  const out = [];
+  bloques.forEach(b => b.semanas.forEach((w, k) => { const x = { f: b.f, t: b.f === "X" ? "Transición" : w.t, n: "" }; if (k === 0 && out.length) x.b = 1; out.push(x); }));
+  out.forEach((w, i) => { w.n = (viejas && viejas[i] && viejas[i].n) || ""; });
+  return out;
+}
+function tipoNuevo(f, len) { const d = DEF_TIPOS_FASE[f] || ["Carga"]; return d[len % d.length]; }
+function nuevoBloque(f, n) { const d = DEF_TIPOS_FASE[f] || ["Carga"]; n = n || d.length; return { f, semanas: Array.from({ length: n }, (_, i) => ({ t: d[i % d.length] })) }; }
+function moverBloque(bl, from, to) { const a = bl.slice(); const [x] = a.splice(from, 1); a.splice(to, 0, x); return a; }
+
+if (typeof module !== "undefined" && module.exports) module.exports = { esRutina, wNivel, sitPeor, SIT_RANK, sitNorm, exKey, tienePersonal, bloquesDe, aplanar, nuevoBloque, moverBloque, tipoNuevo, grupoDe, DEF_CARGAS, cargasCfg, filaCarga, tipoEj, prescribe, SITS, wTotal, wBajo, lowOf, bumpNums, modoBloque, scaleNums, daySessions, sesTurno, aplicaMeso, diasTorneo, esRojo, nivelDe, applyLevel, nextWork, prevWork, TIPOS, derive, shiftNums, applyProg, pickSession, addDays, weekIndex, mondayOf };
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+/* Conexión con la base de datos (Supabase). El preparador entra con su correo; cada jugadora entra con su enlace (?j=…) */
+(function () {
+  const URL_SB = "https://oajlqhmixwzdgqbdwlps.supabase.co";
+  const KEY_SB = "sb_publishable_Ep_A6CKwZKUAkQcTkBXfHg_YN6OV2Ko";
+  const params = new URLSearchParams(location.search);
+  const tok = params.get("j") || "";
+  const B = window.LA_BACKEND = { player: !!tok, jugador: "", email: "", error: "" };
+  if (!window.supabase) { B.error = "sin conexión"; return; }
+  const sb = window.supabase.createClient(URL_SB, KEY_SB, { auth: { persistSession: !tok, autoRefreshToken: !tok } });
+  const cache = {}; /* path -> data */
+  const docL = {}, colL = {};
+  let pending = 0;
+  const cl = o => JSON.parse(JSON.stringify(o));
+  const snapDoc = p => ({ exists: p in cache, data: () => cl(cache[p]) });
+  const snapCol = c => ({ docs: Object.keys(cache).filter(p => p.startsWith(c + "/")).sort().map(p => ({ id: p.slice(c.length + 1), data: () => cl(cache[p]) })) });
+  function notify(paths) {
+    const cols = new Set(paths.map(p => p.split("/")[0]));
+    paths.forEach(p => (docL[p] || []).forEach(f => f(snapDoc(p))));
+    cols.forEach(c => (colL[c] || []).forEach(f => f(snapCol(c))));
+  }
+  function replaceAll(rows) {
+    const nuevo = {}; rows.forEach(r => { nuevo[r.path] = r.data; });
+    const changed = [];
+    new Set([...Object.keys(cache), ...Object.keys(nuevo)]).forEach(p => {
+      if (JSON.stringify(cache[p]) !== JSON.stringify(nuevo[p])) { changed.push(p); if (p in nuevo) cache[p] = nuevo[p]; else delete cache[p]; }
+    });
+    return changed;
+  }
+  async function loadCoach() {
+    let rows = [], from = 0;
+    for (;;) {
+      const { data, error } = await sb.from("docs").select("path,data").order("path").range(from, from + 999);
+      if (error) throw error;
+      rows = rows.concat(data); if (data.length < 1000) break; from += 1000;
+    }
+    return rows;
+  }
+  async function loadPlayer() {
+    const { data, error } = await sb.rpc("player_data", { tok });
+    if (error) throw error;
+    B.jugador = data.jugador;
+    return data.docs || [];
+  }
+  let loaded = false, loadErr = null, waiters = [];
+  async function refresh() {
+    if (pending) return;
+    try {
+      const rows = B.player ? await loadPlayer() : await loadCoach();
+      if (pending) return;
+      const ch = replaceAll(rows);
+      const first = !loaded; loaded = true;
+      if (first) waiters.forEach(w => w()); else if (ch.length) notify(ch);
+    } catch (e) {
+      if (!loaded) { loadErr = e; B.error = /enlace no valido/.test(e && e.message || "") ? "enlace no valido" : (e && e.message || "error"); waiters.forEach(w => w()); }
+    }
+  }
+  const whenLoaded = () => loaded || loadErr ? Promise.resolve() : new Promise(r => waiters.push(r));
+  async function write(p, body) {
+    pending++;
+    try {
+      if (B.player) {
+        if (!p.startsWith("registros/")) throw new Error("solo lectura");
+        const { error } = await sb.rpc("player_save", { tok, p, d: body }); if (error) throw error;
+      } else {
+        const { error } = await sb.from("docs").upsert({ path: p, data: body, updated_at: new Date().toISOString() }); if (error) throw error;
+      }
+    } finally { pending--; }
+  }
+  async function remove(p) {
+    pending++;
+    try { const { error } = await sb.from("docs").delete().eq("path", p); if (error) throw error; } finally { pending--; }
+  }
+  const db = {
+    doc: p => ({
+      set: async body => { cache[p] = cl(body); await write(p, body); },
+      delete: async () => { delete cache[p]; await remove(p); },
+      onSnapshot: (ok, err) => { (docL[p] = docL[p] || []).push(ok); whenLoaded().then(() => loadErr ? err && err(loadErr) : ok(snapDoc(p))); }
+    }),
+    collection: c => ({
+      onSnapshot: (ok, err) => { (colL[c] = colL[c] || []).push(ok); whenLoaded().then(() => loadErr ? err && err(loadErr) : ok(snapCol(c))); }
+    })
+  };
+  /* Pantalla de entrada del preparador */
+  function loginScreen() {
+    return new Promise(resolve => {
+      const box = document.createElement("div");
+      box.className = "login";
+      box.innerHTML = `<form class="card blk" style="max-width:380px;margin:12vh auto 0">
+        <div class="brand" style="font-size:24px">Lucette &amp; Anabelle <span>Preparación física</span></div>
+        <p class="muted small" style="margin:0">Entra con tu correo y tu contraseña. La primera vez pulsa «Crear mi cuenta».</p>
+        <div class="field"><label for="lg-e">Correo</label><input type="email" id="lg-e" autocomplete="username" required></div>
+        <div class="field"><label for="lg-p">Contraseña</label><input type="password" id="lg-p" autocomplete="current-password" minlength="8" required></div>
+        <p class="err small" id="lg-m" role="status" style="margin:0"></p>
+        <div class="row"><button class="btn primary" type="submit">Entrar</button><button class="btn" type="button" id="lg-new">Crear mi cuenta</button><button class="btn sm" type="button" id="lg-fg" style="margin-left:auto">He olvidado la contraseña</button></div></form>`;
+      document.body.appendChild(box);
+      const m = box.querySelector("#lg-m"), e = box.querySelector("#lg-e"), pw = box.querySelector("#lg-p");
+      const say = (t, ok) => { m.textContent = t; m.className = (ok ? "ok" : "err") + " small"; };
+      box.querySelector("form").addEventListener("submit", async ev => {
+        ev.preventDefault(); say("Entrando…", true);
+        const { data, error } = await sb.auth.signInWithPassword({ email: e.value.trim(), password: pw.value });
+        if (error) { say(/confirm/i.test(error.message) ? "Confirma primero tu correo con el enlace que te hemos enviado." : "Correo o contraseña incorrectos."); return; }
+        box.remove(); resolve(data.session);
+      });
+      box.querySelector("#lg-new").addEventListener("click", async () => {
+        if (!e.value.trim() || pw.value.length < 8) { say("Escribe tu correo y una contraseña de al menos 8 caracteres."); return; }
+        const { data, error } = await sb.auth.signUp({ email: e.value.trim(), password: pw.value, options: { emailRedirectTo: location.origin + location.pathname } });
+        if (error) { say(/registered/i.test(error.message) ? "Esa cuenta ya existe: pulsa Entrar." : "No se ha podido crear la cuenta: " + error.message); return; }
+        if (data.session) { box.remove(); resolve(data.session); return; }
+        say("Te hemos enviado un correo. Pulsa el enlace para confirmarlo y vuelve aquí a entrar.", true);
+      });
+      box.querySelector("#lg-fg").addEventListener("click", async () => {
+        if (!e.value.trim()) { say("Escribe tu correo y vuelve a pulsar."); return; }
+        await sb.auth.resetPasswordForEmail(e.value.trim(), { redirectTo: location.origin + location.pathname });
+        say("Si el correo es correcto, te llegará un enlace para cambiar la contraseña.", true);
+      });
+    });
+  }
+  async function newPassword() {
+    return new Promise(resolve => {
+      const box = document.createElement("div");
+      box.className = "login";
+      box.innerHTML = `<form class="card blk" style="max-width:380px;margin:12vh auto 0"><h2>Nueva contraseña</h2>
+        <div class="field"><label for="np-p">Contraseña (mínimo 8 caracteres)</label><input type="password" id="np-p" autocomplete="new-password" minlength="8" required></div>
+        <p class="err small" id="np-m" style="margin:0"></p><div><button class="btn primary" type="submit">Guardar</button></div></form>`;
+      document.body.appendChild(box);
+      box.querySelector("form").addEventListener("submit", async ev => {
+        ev.preventDefault();
+        const { error } = await sb.auth.updateUser({ password: box.querySelector("#np-p").value });
+        if (error) { box.querySelector("#np-m").textContent = "No se ha podido guardar: " + error.message; return; }
+        box.remove(); resolve();
+      });
+    });
+  }
+  let ready;
+  if (B.player) {
+    ready = (async () => { await refresh(); setInterval(refresh, 60000); document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); }); })();
+  } else {
+    ready = (async () => {
+      let recovery = /type=recovery/.test(location.hash);
+      sb.auth.onAuthStateChange(ev => { if (ev === "PASSWORD_RECOVERY") recovery = true; });
+      let { data: { session } } = await sb.auth.getSession();
+      if (session && recovery) { await newPassword(); history.replaceState(null, "", location.pathname); }
+      if (!session) session = await loginScreen();
+      B.email = session.user.email || "";
+      await refresh();
+      setInterval(refresh, 30000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+    })();
+  }
+  B.use = async what => {
+    await ready;
+    if (what === "user") return { canEdit: async () => !B.player && !!B.email };
+    if (what === "db") return loadErr && B.player ? null : db;
+    return null;
+  };
+  B.tokens = async () => { const { data, error } = await sb.from("tokens").select("token,jugador"); if (error) throw error; return data; };
+  B.newToken = async jid => {
+    const a = new Uint8Array(18); crypto.getRandomValues(a);
+    const t = Array.from(a, x => "abcdefghijkmnpqrstuvwxyz23456789"[x % 32]).join("");
+    await sb.from("tokens").delete().eq("jugador", jid);
+    const { error } = await sb.from("tokens").insert({ token: t, jugador: jid }); if (error) throw error;
+    return t;
+  };
+  B.importDocs = async docs => {
+    for (let i = 0; i < docs.length; i += 200) {
+      const rows = docs.slice(i, i + 200).filter(d => d && typeof d.path === "string" && /^[a-z]+\/[^\s]+$/i.test(d.path)).map(d => ({ path: d.path, data: d.data, updated_at: new Date().toISOString() }));
+      const { error } = await sb.from("docs").upsert(rows); if (error) throw error;
+    }
+    await refresh();
+  };
+  /* Torneos que apunta la propia jugadora */
+  B.torneo = async (accion, t) => {
+    const { data, error } = await sb.rpc("player_torneo", { tok, accion, t });
+    if (error) throw error;
+    const p = "jugadores/" + B.jugador;
+    if (cache[p]) { cache[p].torneos = data; notify([p]); }
+    return data;
+  };
+  B.logout = async () => { await sb.auth.signOut(); location.reload(); };
+})();
+</script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const clone = o => JSON.parse(JSON.stringify(o));
+const MES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const MESL = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+const DIA = ["", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes"];
+const DIAC = ["", "Lun", "Mar", "Mié", "Jue", "Vie"];
+const VIEWS = ["calendario", "sesiones", "crear", "jugadores", "biblioteca", "cargas", "app"];
+const NVL = { verde: "Verde", amarillo: "Amarillo", rojo: "Rojo", torneo: "En torneo", descanso: "Descanso" };
+const NVC = { verde: "v", amarillo: "a", rojo: "r", torneo: "t", descanso: "t" };
+const CATS = ["Fuerza", "Core", "Preventivo", "Movilidad", "Footwork", "Pliometría", "Balón medicinal", "Resistencia", "Otros"];
+const norm = t => String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const okUrl = u => /^https:\/\/[^\s"<>]+$/.test(String(u || "").trim());
+const ytSearch = n => "https://www.youtube.com/results?search_query=" + encodeURIComponent(n + " ejercicio técnica");
+const fd = iso => { const d = D(iso); return d.getUTCDate() + " " + MES[d.getUTCMonth()]; };
+const todayISO = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const pct = f => Math.round(f * 100) + " %";
+
+const st = { coach: null, splashOff: "", db: null, loaded: { p: false, c: false, s: false, e: false, j: false, r: false, g: false }, cargas: null, registros: [], yo: "", pday: "", wf: null, wEdit: false, mbOpen: "", dirty: false, cgMeso: "", cgWho: "", cgClear: false, mesoEdit: false, mDel: -1, ejercicios: [], jugadores: [], niveles: {}, pjDel: "", pjOpen: "", libCat: "", libQ: "", exEdit: null, exDel: "", exErr: "", ready: false, note: "", plan: null, cambios: {}, sesiones: [],
+  view: "calendario", editWeek: -1, draft: null, err: "", modal: null, confirmDel: "", filtro: "", scrolled: false };
+
+/* ---------- datos ---------- */
+let q = Promise.resolve();
+function enqueue(fn) {
+  if (!st.db) return;
+  q = q.then(fn).catch(() => { st.note = "No se ha podido guardar el último cambio. Revisa la conexión y vuelve a intentarlo."; render(); });
+}
+function savePlan() { const body = clone(st.plan); enqueue(() => st.db.doc("plan/bsa").set(body)); render(); }
+function saveCambios() { const body = { cambios: clone(st.cambios), niveles: clone(st.niveles) }; enqueue(() => st.db.doc("plan/bsa-dias").set(body)); render(); }
+function saveSesion(s) {
+  const i = st.sesiones.findIndex(x => x.id === s.id);
+  if (i >= 0) st.sesiones[i] = s; else st.sesiones.push(s);
+  const body = clone(s); delete body.id;
+  enqueue(() => st.db.doc("sesiones/" + s.id).set(body));
+}
+function saveEjercicio(e) {
+  const i = st.ejercicios.findIndex(x => x.id === e.id);
+  if (i >= 0) st.ejercicios[i] = e; else st.ejercicios.push(e);
+  const body = clone(e); delete body.id;
+  enqueue(() => st.db.doc("ejercicios/" + e.id).set(body));
+}
+function delEjercicio(id) { st.ejercicios = st.ejercicios.filter(x => x.id !== id); enqueue(() => st.db.doc("ejercicios/" + id).delete()); render(); }
+function findEj(nombre) { const n = norm(nombre); return n ? st.ejercicios.find(x => norm(x.nombre) === n) : null; }
+function savePlayer(j) { const body = clone(j); delete body.id; enqueue(() => st.db.doc("jugadores/" + j.id).set(body)); }
+function delPlayer(id) { st.jugadores = st.jugadores.filter(x => x.id !== id); enqueue(() => st.db.doc("jugadores/" + id).delete()); render(); }
+function levelsSummary(date, s) {
+  if (!st.jugadores.length) return "";
+  const g = { verde: [], amarillo: [], rojo: [], torneo: [], descanso: [] };
+  st.jugadores.forEach(j => g[nivelDe(j, date, st.niveles).n].push(j.nombre));
+  if (s && s.individual === false) { const out = [...g.torneo, ...g.descanso]; return `<div class="small muted" style="margin-top:8px">Sesión conjunta: todos hacen lo mismo.${out.length ? " No vienen: " + esc(out.join(", ")) + "." : ""}</div>`; }
+  return `<div class="row" style="margin-top:8px">` + Object.keys(g).filter(k => g[k].length).map(k => `<span class="nv ${NVC[k]}">${NVL[k]}</span><span class="small" style="margin-right:8px">${esc(g[k].join(", "))}</span>`).join("") + `</div>`;
+}
+function levelsBlock(m, s) {
+  if (!st.jugadores.length) return "";
+  if (s && s.individual === false) {
+    const out = st.jugadores.filter(j => ["torneo", "descanso"].includes(nivelDe(j, m.date, st.niveles).n)).map(j => j.nombre);
+    return `<div class="lv"><div class="eyebrow">Sesión conjunta</div><div class="small">Todos hacen lo mismo, sin niveles.${out.length ? " No vienen este día: " + esc(out.join(", ")) + "." : ""}</div></div>`;
+  }
+  const rows = st.jugadores.slice().sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0)).map(j => {
+    const r = nivelDe(j, m.date, st.niveles), man = st.niveles[m.date + "_" + j.id] || "auto";
+    return `<div class="prow"><span class="pn">${esc(j.nombre)}</span><span class="nv ${NVC[r.n]}">${NVL[r.n]}</span><span class="muted small pw">${esc(r.why)}${injActive(j).length ? (r.why ? " · " : "") + "Lesión activa: " + esc(injActive(j).map(l => l.zona || "sin zona").join(", ")) : ""}</span>
+      <select id="nv-${j.id}" data-chg="nv" data-id="${j.id}" aria-label="Nivel de ${esc(j.nombre)}">${[["auto", "Automático"], ["verde", "Verde"], ["amarillo", "Amarillo"], ["rojo", "Rojo"], ["descanso", "Descanso"]].map(o => `<option value="${o[0]}"${man === o[0] ? " selected" : ""}>${o[1]}</option>`).join("")}</select></div>`;
+  }).join("");
+  return `<div class="lv"><div class="eyebrow">Nivel de cada jugador este día</div>${rows}
+    <div class="field"><label for="who">Ver la sesión como</label><select id="who" data-chg="who"><option value="">Grupo (verde)</option>${st.jugadores.map(j => `<option value="${j.id}"${m.who === j.id ? " selected" : ""}>${esc(j.nombre)}</option>`).join("")}</select></div></div>`;
+}
+function viewLevel(m, s) { if (!m.who || (s && s.individual === false)) return "verde"; const j = st.jugadores.find(x => x.id === m.who); return j ? nivelDe(j, m.date, st.niveles).n : "verde"; }
+function ageOf(n) { if (!/^\d{4}-\d\d-\d\d$/.test(n || "")) return null; const t = todayISO(); let a = +t.slice(0, 4) - +n.slice(0, 4); if (t.slice(5) < n.slice(5)) a--; return a >= 0 && a < 100 ? a : null; }
+function injActive(j) { return (j.lesiones || []).filter(l => l.estado !== "Recuperada"); }
+function sumPlayer(j) {
+  const age = ageOf(j.nacimiento), p = [];
+  if (age !== null) p.push(age + " años");
+  if (j.genero) p.push(j.genero);
+  if (j.mano) p.push("mano " + j.mano.toLowerCase());
+  if (j.reves) p.push("revés " + j.reves.toLowerCase());
+  if (j.nivel) p.push(j.nivel);
+  const out = p.length ? esc(p.join(" · ")) : "Ficha sin rellenar";
+  const ia = injActive(j);
+  return out + (ia.length ? ` · <strong>Lesión activa: ${esc(ia.map(l => l.zona || "sin zona").join(", "))}</strong>` : "");
+}
+function opts(list, cur) { return list.map(o => `<option value="${esc(o)}"${cur === o ? " selected" : ""}>${o || "—"}</option>`).join(""); }
+function fichaHtml(j) {
+  const f = (label, k, inner) => `<div class="field"><label for="f-${j.id}-${k}">${label}</label>${inner}</div>`;
+  const at = k => `id="f-${j.id}-${k}" data-chg="pj" data-id="${j.id}" data-k="${k}" data-prof="1"`;
+  const ls = (j.lesiones || []);
+  return `<div class="fgrid">
+    ${f("Fecha de nacimiento", "nacimiento", `<input type="date" ${at("nacimiento")} value="${esc(j.nacimiento || "")}">`)}
+    ${f("Género", "genero", `<select ${at("genero")}>${opts(["", "Femenino", "Masculino", "Otro"], j.genero || "")}</select>`)}
+    ${f("Mano dominante", "mano", `<select ${at("mano")}>${opts(["", "Derecha", "Izquierda"], j.mano || "")}</select>`)}
+    ${f("Revés", "reves", `<select ${at("reves")}>${opts(["", "Una mano", "Dos manos"], j.reves || "")}</select>`)}
+    ${f("Altura (cm)", "altura", `<input type="number" inputmode="numeric" min="50" max="250" ${at("altura")} value="${esc(j.altura || "")}">`)}
+    ${f("Peso (kg)", "peso", `<input type="number" inputmode="decimal" min="20" max="200" ${at("peso")} value="${esc(j.peso || "")}">`)}
+    ${f("Categoría o nivel", "nivel", `<input type="text" placeholder="Ej. Sub-16, ITF J100" ${at("nivel")} value="${esc(j.nivel || "")}">`)}
+    <div class="field fwide"><label for="f-${j.id}-notas">Notas</label><textarea ${at("notas")} placeholder="Cualquier cosa útil para entrenarle">${esc(j.notas || "")}</textarea></div></div>
+    <div class="eyebrow" style="margin-top:6px">Historial de lesiones</div>
+    ${ls.length ? ls.map((l, li) => `<div class="irow">
+      <input type="text" id="l-${j.id}-${li}-z" aria-label="Zona de la lesión" placeholder="Zona (ej. hombro dcho.)" data-chg="pj" data-id="${j.id}" data-li="${li}" data-k="zona" value="${esc(l.zona || "")}">
+      <input type="date" id="l-${j.id}-${li}-f" aria-label="Fecha de la lesión" data-chg="pj" data-id="${j.id}" data-li="${li}" data-k="fecha" value="${esc(l.fecha || "")}">
+      <select id="l-${j.id}-${li}-e" aria-label="Estado de la lesión" data-chg="pj" data-id="${j.id}" data-li="${li}" data-k="estado">${opts(["Activa", "Recuperada"], l.estado || "Activa")}</select>
+      <input type="text" id="l-${j.id}-${li}-n" aria-label="Nota de la lesión" placeholder="Nota (opcional)" data-chg="pj" data-id="${j.id}" data-li="${li}" data-k="nota" value="${esc(l.nota || "")}">
+      <button class="x" data-act="dell" data-id="${j.id}" data-li="${li}" aria-label="Quitar lesión">×</button></div>`).join("") : `<p class="muted small" style="margin:0">Sin lesiones anotadas.</p>`}
+    <div><button class="btn sm" data-act="addl" data-id="${j.id}">+ Lesión</button></div>
+    <p class="muted small" style="margin:0">Son datos personales y de salud, incluso de menores: no compartas esta página con nadie que no deba verlos.</p>`;
+}
+function vJugadores() {
+  const cards = st.jugadores.slice().sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0)).map(j => {
+    const ts = (j.torneos || []).map((t, ti) => ({ t, ti })).sort((a, b) => String(a.t.ini).localeCompare(String(b.t.ini)));
+    const open = st.pjOpen === j.id;
+    return `<section class="card blk">
+      <div class="blk-head"><input type="text" id="pj-${j.id}" aria-label="Nombre del jugador" data-chg="pj" data-id="${j.id}" data-k="nombre" value="${esc(j.nombre)}">
+      <span class="row" style="gap:4px;margin-left:auto"><button class="chip${j.idioma === "en" ? " on" : ""}" data-act="pjlang" data-id="${j.id}" data-v="en">App en inglés</button><button class="chip${j.idioma === "en" ? "" : " on"}" data-act="pjlang" data-id="${j.id}" data-v="es">App en castellano</button></span>
+      <button class="btn sm" data-act="pjficha" data-id="${j.id}" aria-expanded="${open}">${open ? "Cerrar ficha" : "Ficha"}</button>
+      ${st.pjDel === j.id ? `<button class="btn sm danger" data-act="pjdel" data-id="${j.id}">Sí, borrar jugador</button><button class="btn sm" data-act="pjno">No</button>` : `<button class="btn sm" data-act="pjask" data-id="${j.id}">Borrar jugador</button>`}</div>
+      <div class="psum" id="sum-${j.id}">${sumPlayer(j)}</div>
+      <div class="psum">${regLine(j)}</div>
+      ${wNivelLine(j)}
+      <div class="row"><button class="btn sm" data-act="mbopen" data-id="${j.id}" aria-expanded="${st.mbOpen === j.id}">${st.mbOpen === j.id ? "Cerrar micro bloque" : "Micro bloque individual" + ((j.microbloques || []).length ? " (" + j.microbloques.length + ")" : "")}</button><button class="btn sm" data-act="cgfor" data-id="${j.id}">Sus cargas${tienePersonal(j.cargas) || j.cargasEj ? " ●" : ""}</button><button class="btn sm" data-act="verapp" data-id="${j.id}">Ver su app</button></div>
+      ${st.mbOpen === j.id ? mbEditor(j) : ""}
+      ${open ? fichaHtml(j) : ""}
+      <div class="eyebrow">Torneos</div>
+      ${ts.length ? ts.map(({ t, ti }) => `<div class="trow">
+        <input type="date" id="t-${j.id}-${ti}-i" aria-label="Primer día del torneo" data-chg="pj" data-id="${j.id}" data-ti="${ti}" data-k="ini" value="${esc(t.ini)}">
+        <input type="date" id="t-${j.id}-${ti}-f" aria-label="Último día del torneo" data-chg="pj" data-id="${j.id}" data-ti="${ti}" data-k="fin" value="${esc(t.fin)}">
+        <input type="text" id="t-${j.id}-${ti}-n" aria-label="Nombre del torneo" placeholder="${t.porJugador ? "Lo ha apuntado ella" : "Nombre (opcional)"}" title="${t.porJugador ? "Lo ha apuntado ella desde su app" : ""}" data-chg="pj" data-id="${j.id}" data-ti="${ti}" data-k="nombre" value="${esc(t.nombre || "")}">
+        <select id="t-${j.id}-${ti}-p" aria-label="Importancia del torneo" data-chg="pj" data-id="${j.id}" data-ti="${ti}" data-k="importancia"><option value="secundario"${t.importancia === "principal" ? "" : " selected"}>Secundario</option><option value="principal"${t.importancia === "principal" ? " selected" : ""}>Principal</option></select>
+        <button class="x" data-act="delt" data-id="${j.id}" data-ti="${ti}" aria-label="Quitar torneo">×</button></div>`).join("") : `<p class="muted small" style="margin:0">Sin torneos. Mientras no haya ninguno, todos los días son verdes.</p>`}
+      <div><button class="btn sm" data-act="addt" data-id="${j.id}">+ Torneo</button></div></section>`;
+  }).join("");
+  return `<h2 style="font-size:30px">Jugadores</h2>
+    <section class="card"><div class="eyebrow" style="margin-bottom:6px">Cómo se calcula el nivel de cada día</div>
+      <ul class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px">
+        <li>Días de torneo: no hace sesión.</li><li>Primer día laborable después del torneo: rojo.</li>
+        <li>Si el torneo es principal o dura 5 días o más: los 3 días laborables siguientes al rojo, amarillo.</li>
+        <li>El día laborable antes de un torneo: amarillo.</li><li>El resto: verde.</li>
+        <li>Puedes cambiar el nivel de un jugador en un día concreto desde el calendario.</li><li>Los niveles solo cambian las sesiones individualizables (fuerza y resistencia). En las conjuntas todos hacen lo mismo y solo se ve quién no viene.</li></ul>
+      <p class="muted small" style="margin:8px 0 0">Verde hace la sesión completa. Amarillo hace el 60 % de las series (o del tiempo, en carrera continua) en los bloques de trabajo. Rojo hace solo los bloques marcados «También lo hacen en rojo».</p></section>
+    ${cards || `<p class="muted">Todavía no hay jugadores.</p>`}
+    ${linksCard()}
+    <section class="card blk"><div class="eyebrow">Añadir jugador</div><div class="row"><input type="text" id="pj-new" aria-label="Nombre del nuevo jugador" placeholder="Nombre" style="max-width:260px"><button class="btn primary" data-act="addpj">Añadir</button></div></section>`;
+}
+function linksCard() {
+  const B = window.LA_BACKEND;
+  if (!B) return `<section class="card blk"><div class="eyebrow">Pasar los datos a la web nueva</div>
+    <p class="small muted" style="margin:0">Pulsa «Copiar datos» y pégalos en la web nueva (Jugadores → Importar datos). Aquí no se borra nada.</p>
+    <div class="row"><button class="btn" data-act="exportar">Copiar datos</button><span class="small muted" id="exp-ok" role="status"></span></div>
+    <textarea id="exp-t" readonly rows="3" style="width:100%;font-size:11px${st.expTxt ? "" : ";display:none"}" aria-label="Datos para copiar">${esc(st.expTxt || "")}</textarea></section>`;
+  if (st.tokens === undefined) { st.tokens = null; B.tokens().then(t => { st.tokens = t; render(); }).catch(() => { st.tokens = []; st.tokErr = true; render(); }); }
+  const base = location.origin + location.pathname;
+  const rows = st.jugadores.slice().sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0)).map(j => {
+    const t = (st.tokens || []).find(x => x.jugador === j.id), url = t ? base + "?j=" + t.token : "";
+    return `<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><strong style="min-width:90px">${esc(j.nombre)}</strong>
+      ${url ? `<input type="text" readonly value="${esc(url)}" aria-label="Enlace de ${esc(j.nombre)}" style="flex:1;min-width:180px;font-size:12px">
+        <button class="btn sm" data-act="cplink" data-v="${esc(url)}">Copiar</button>
+        <button class="btn sm" data-act="mklink" data-id="${j.id}" title="El enlace anterior dejará de funcionar">Cambiar enlace</button>`
+      : `<button class="btn sm primary" data-act="mklink" data-id="${j.id}">Crear enlace</button>`}</div>`;
+  }).join("");
+  return `<section class="card blk"><div class="eyebrow">Enlaces de la app para cada jugador</div>
+    <p class="small muted" style="margin:0">Envía a cada jugador su enlace. Entra sin cuenta, solo ve lo suyo y siempre es el mismo enlace aunque actualices la app. «Cambiar enlace» anula el anterior.</p>
+    ${st.tokens === null ? `<p class="muted small">Cargando…</p>` : st.tokErr ? `<p class="small warn">No se han podido cargar los enlaces.</p>` : rows}
+    <span class="small muted" id="lk-ok" role="status">${esc(st.lkMsg || "")}</span>
+    <details style="margin-top:6px"${st.impMsg ? " open" : ""}><summary class="small">Importar datos de la web antigua</summary>
+      <p class="small muted">Pega aquí lo que has copiado en la web antigua. Si un dato ya existe, se sustituye.</p>
+      <textarea id="imp-t" rows="4" style="width:100%;font-size:11px" aria-label="Datos para importar"></textarea>
+      <div class="row"><button class="btn" data-act="importar">Importar</button><span class="small" id="imp-ok" role="status">${esc(st.impMsg || "")}</span></div></details>
+    <div class="row" style="justify-content:space-between"><span class="small muted">Sesión: ${esc(B.email || "")}</span><button class="btn sm" data-act="logout">Cerrar sesión</button></div></section>`;
+}
+function confirmLink(el) {
+  if (st.lkAsk === el.dataset.id) { st.lkAsk = ""; return true; }
+  st.lkAsk = el.dataset.id; el.textContent = "Pulsa otra vez: el enlace actual dejará de funcionar"; return false;
+}
+/* ---------- App de jugador ---------- */
+const RPEL = ["Reposo", "Muy, muy fácil", "Fácil", "Moderado", "Algo duro", "Duro", "Duro", "Muy duro", "Muy duro", "Casi máximo", "Máximo"];
+const GRUPOS = { A1: "A1 · base de pretemporada", A: "A2 – A4 · acumulación", T: "Transformación", R: "Realización", X: "Transición" };
+/* Idioma de la app de cada jugadora: castellano (por defecto) o inglés. Solo se traducen los textos de la app, no las sesiones */
+let LANG = "es";
+const EN = {
+  "Verde · Normal": "Green · Normal", "No tengo partido mañana y me encuentro bien. Sesión completa.": "No match tomorrow and I feel good. Full session.",
+  "Amarillo · Carga reducida": "Yellow · Reduced load", "Partido mañana, día libre en un torneo, o voy cansado. Una serie menos, mismas cargas, más lejos del fallo.": "Match tomorrow, a day off during a tournament, or I'm tired. One set less, same loads, further from failure.",
+  "Rojo · Solo recuperación": "Red · Recovery only", "Ayer jugué un partido o tengo dolor o molestia. Solo movilidad, core y prevención.": "I played a match yesterday or I have pain or discomfort. Mobility, core and prevention only.",
+  "Calidad del sueño": "Sleep quality", "Muy mala": "Very poor", "Muy buena": "Very good", "Energía": "Energy", "Muy cansado": "Very tired", "Muy fresco": "Very fresh",
+  "Fatiga muscular": "Muscle fatigue", "Mucha fatiga": "Very fatigued", "Nada de fatiga": "Not fatigued", "Estado de ánimo": "Mood", "Muy bajo": "Very low", "Muy bueno": "Very good",
+  [NOTA_ROJO]: "Today, mobility, core and prevention only. If you have pain or discomfort, only do what doesn't hurt (3 out of 10 at most) and let me know.",
+  "Carga reducida: una serie menos y las repeticiones más bajas del rango, con la misma carga que la última vez. Termina cada serie con margen. Si notas que la carga pesa más de lo normal, bájala un 5-10 %.": "Reduced load: one set less and the reps at the low end of the range, with the same weight as last time. Finish every set with reps to spare. If the weight feels heavier than usual, drop it by 5-10 %.",
+  "Sesión de grupo. Con tu situación de hoy, pregunta a tu preparador si la haces entera.": "Group session. Given how you are today, ask your coach whether to do all of it.",
+  "Sesión de grupo: todos hacen lo mismo.": "Group session: everyone does the same.",
+  "Tu preparador tiene apuntado un torneo hoy.": "Your coach has a tournament down for you today.",
+  "Tu preparador tiene apuntado que ayer acabaste un torneo.": "Your coach has down that you finished a tournament yesterday.",
+  "Tu preparador tiene apuntado que empiezas un torneo el próximo día.": "Your coach has down that you start a tournament on the next day.",
+  "Tu preparador tiene apuntada la vuelta de un torneo: hoy, volumen reducido.": "Your coach has down that you are back from a tournament: reduced volume today.",
+  "Tu preparador ha marcado descanso para hoy.": "Your coach has marked today as a rest day.",
+  "Preparación física": "Strength & Conditioning", "Hoy": "Today", "Semana": "Week", "Rutinas": "Routines", "Cambiar": "Change",
+  "¿Quién eres?": "Who are you?", "Elige tu nombre. Este móvil lo recordará.": "Pick your name. This phone will remember it.",
+  "Todavía no hay jugadores.": "There are no players yet.", "Fuera de la temporada": "Outside the season", "Volver a hoy": "Back to today",
+  "Día anterior": "Previous day", "Día siguiente": "Next day", "Semana anterior": "Previous week", "Semana siguiente": "Next week",
+  "Wellness · al levantarte": "Wellness · when you wake up", "Editar": "Edit", "· hoy vas justo": "· you're running low today", "· hecho": "· done",
+  "Contesta nada más levantarte, antes de entrenar. 1 = lo peor, 5 = lo mejor.": "Answer as soon as you wake up, before training. 1 = worst, 5 = best.",
+  "Horas de sueño": "Hours of sleep", "¿Tienes alguna molestia o dolor?": "Any pain or discomfort?", "No": "No", "Sí": "Yes",
+  "¿Dónde? (ej. hombro derecho)": "Where? (e.g. right shoulder)", "Guardar wellness": "Save wellness", "Cancelar": "Cancel", "Contesta las cuatro preguntas.": "Answer all four questions.",
+  "No hay físico planificado este día.": "No training planned for this day.", "Fin de semana: sin físico.": "Weekend: no training.",
+  "¿Cuál es tu situación hoy?": "How are you today?", "Hoy no tienes sesión de fuerza en el gimnasio.": "No gym strength session for you today.",
+  "Mañana": "Morning", "Tarde": "Afternoon", "Hoy no haces esta sesión.": "You don't do this session today.", "Céntrate en el partido.": "Focus on your match.",
+  "Sesión de grupo": "Group session", "Tu sesión": "Your session",
+  "RIR = repeticiones que te quedarían en la recámara al acabar la serie. RIR 2 = podrías hacer 2 más.": "RIR = reps in reserve, the reps you could still do at the end of the set. RIR 2 = you could do 2 more.",
+  "Apunta los kilos que uses.": "Log the weight you use.", "Otras sesiones de físico de hoy": "Other training sessions today",
+  "Si hoy has hecho otra sesión de físico con el grupo, puntúala aquí.": "If you did another training session with the group today, rate it here.",
+  "Sesión de la tarde": "Afternoon session", "Sesión de la mañana": "Morning session", "Sesión de físico": "Training session",
+  "Después de la sesión · ¿cómo de dura ha sido?": "After the session · how hard was it?",
+  "Contesta unos 15-30 minutos después de acabar. 0 = reposo, 10 = esfuerzo máximo.": "Answer about 15-30 minutes after finishing. 0 = rest, 10 = maximal effort.",
+  "Minutos": "Minutes", "Carga de la sesión": "Session load", "Mi micro bloque individual": "My individual micro block", "Hecho": "Done",
+  "Hoy no te toca ninguna rutina personal.": "No personal routine for you today.", "Empezar": "Start", "Frase del día": "Quote of the day",
+  "Plan de la semana": "Weekly plan", "Tus series, repeticiones y cargas salen en el propio día, en Hoy.": "Your sets, reps and loads appear on the day itself, in Today.",
+  "Grupo": "Group", "Tuya": "Yours", "Sin sesión": "No session", "Torneo": "Tournament",
+  "Consúltalas cuando quieras.": "Check them whenever you like.", "Todavía no hay rutinas.": "There are no routines yet.", "ejercicios": "exercises",
+  "Mis torneos": "My tournaments", "Apunta tus torneos: tu preparador los ve y la app ajusta tus sesiones (víspera, días de torneo y vuelta).": "Add your tournaments: your coach sees them and the app adjusts your sessions (day before, tournament days and return).",
+  "Primer día": "First day", "Último día": "Last day", "Nombre (opcional)": "Name (optional)", "Secundario": "Secondary", "Principal": "Main",
+  "Añadir torneo": "Add tournament", "Quitar": "Remove", "Lo ha apuntado tu preparador": "Added by your coach", "No tienes torneos apuntados.": "You have no tournaments down.",
+  "No se ha podido guardar el torneo. Revisa las fechas.": "The tournament could not be saved. Check the dates.",
+  "Así lo ven tus jugadoras.": "Así lo ven tus jugadoras.", "Volver a la web": "Volver a la web", "kg": "kg"
+};
+const tx = s => (LANG === "en" && EN[s] !== undefined ? EN[s] : s);
+const DIAS_ES = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"], DIAS_EN = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const MES_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const fdL = iso => { if (LANG !== "en") return fd(iso); const d = D(iso); return d.getUTCDate() + " " + MES_EN[d.getUTCMonth()]; };
+const diaL = dow => (LANG === "en" ? DIAS_EN : DIAS_ES)[dow];
+const TIPO_EN = { "Ajuste": "Adjustment", "Carga": "Load", "Choque": "Shock", "Recuperación": "Recovery", "Aproximación": "Taper", "Competición": "Competition", "Transición": "Transition" };
+function ctxTxt(c) { return LANG === "en" ? (c.label === "Transición" ? "Transition" : c.label) + " · week " + c.bw + " of the block · " + (TIPO_EN[c.w.t] || c.w.t) : c.label + " · semana " + c.bw + " del bloque · " + c.w.t; }
+function txtEx(s) { s = String(s ?? ""); return LANG === "en" ? s.replace(/\/lado/g, "/side").replace(/cada lado/gi, "each side").replace(/por lado/gi, "per side") : s; }
+function getYo() { if (window.LA_BACKEND && window.LA_BACKEND.player) return window.LA_BACKEND.jugador; try { return localStorage.getItem("la-yo") || ""; } catch (e) { return st.yo || ""; } }
+function setYo(id) { st.yo = id; try { if (id) localStorage.setItem("la-yo", id); else localStorage.removeItem("la-yo"); } catch (e) { } }
+function regId(j, d) { return j + "_" + d; }
+function regOf(j, d) { return st.registros.find(x => x.id === regId(j, d)) || { id: regId(j, d), jugador: j, fecha: d }; }
+function saveReg(r) {
+  const i = st.registros.findIndex(x => x.id === r.id);
+  if (i >= 0) st.registros[i] = r; else st.registros.push(r);
+  const body = clone(r); delete body.id;
+  enqueue(() => st.db.doc("registros/" + r.id).set(body));
+}
+function kgKey(n) { return slug(n); }
+function lastKg(j, key, date) {
+  const r = st.registros.filter(x => x.jugador === j && x.fecha < date && x.kg && x.kg[key]).sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
+  return r ? { kg: r.kg[key], fecha: r.fecha } : null;
+}
+function ctxFor(date) {
+  if (!st.plan) return null;
+  const i = weekIndex(st.plan.inicio, date);
+  if (i < 0 || i >= st.plan.semanas.length) return null;
+  const c = weekCtx(i); return { ...c, i, tipo: c.w.t };
+}
+function sugSit(j, date) {
+  const r = nivelDe(j, date, st.niveles);
+  if (r.n === "torneo") return { id: "md0", why: "Tu preparador tiene apuntado un torneo hoy." };
+  if (r.n === "rojo") return { id: "rojo", why: "Tu preparador tiene apuntado que ayer acabaste un torneo." };
+  if (r.n === "amarillo" && /víspera/.test(r.why)) return { id: "amarillo", why: "Tu preparador tiene apuntado que empiezas un torneo el próximo día." };
+  if (r.n === "amarillo") return { id: "amarillo", why: "Tu preparador tiene apuntada la vuelta de un torneo: hoy, volumen reducido." };
+  if (r.n === "descanso") return { id: "md0", why: "Tu preparador ha marcado descanso para hoy." };
+  return { id: "verde", why: "" };
+}
+function wellnessCard(j, date) {
+  const r = regOf(j.id, date), w = r.wellness;
+  if (w && !st.wEdit) {
+    const t = wTotal(w), low = wBajo(w);
+    return `<section class="card blk"><div class="row" style="justify-content:space-between"><div class="eyebrow">${tx("Wellness · al levantarte")}</div><button class="btn sm" data-act="wedit">${tx("Editar")}</button></div>
+      <div><span class="${low ? "warn" : "ok"}" style="font-size:22px">${t} / ${WITEMS.length * 5}</span> <span class="muted">${tx(low ? "· hoy vas justo" : "· hecho")}</span></div>
+      <div class="small muted">${WITEMS.map(([k, l]) => esc(tx(l)) + " " + w[k]).join(" · ")}${w.horas ? " · " + esc(w.horas) + (LANG === "en" ? " h of sleep" : " h de sueño") : ""}${w.molestia ? (LANG === "en" ? " · Pain: " : " · Molestia: ") + esc(w.zona || tx("Sí")) : ""}</div></section>`;
+  }
+  const f = st.wf || (st.wf = w ? clone(w) : {});
+  return `<section class="card blk"><div class="eyebrow">${tx("Wellness · al levantarte")}</div>
+    <p class="muted small" style="margin:0">${tx("Contesta nada más levantarte, antes de entrenar. 1 = lo peor, 5 = lo mejor.")}</p>
+    ${WITEMS.map(([k, l, lo, hi]) => `<div class="wq"><strong>${esc(tx(l))}</strong><div class="scale" role="group" aria-label="${esc(tx(l))}">${[1, 2, 3, 4, 5].map(v => `<button class="${+f[k] === v ? "on" : ""}" data-act="wv" data-k="${k}" data-v="${v}" aria-pressed="${+f[k] === v}">${v}</button>`).join("")}</div><div class="ends"><span>${esc(tx(lo))}</span><span>${esc(tx(hi))}</span></div></div>`).join("")}
+    <div class="row"><div class="field" style="max-width:160px"><label for="w-horas">${tx("Horas de sueño")}</label><input type="number" id="w-horas" inputmode="decimal" min="0" max="14" step="0.5" value="${esc(f.horas || "")}"></div></div>
+    <div class="wq"><strong>${tx("¿Tienes alguna molestia o dolor?")}</strong><div class="row"><button class="chip${f.molestia ? "" : " on"}" data-act="wmol" data-v="0">${tx("No")}</button><button class="chip${f.molestia ? " on" : ""}" data-act="wmol" data-v="1">${tx("Sí")}</button></div>
+      ${f.molestia ? `<input type="text" id="w-zona" placeholder="${esc(tx("¿Dónde? (ej. hombro derecho)"))}" value="${esc(f.zona || "")}">` : ""}</div>
+    ${st.wErr ? `<p class="err" style="margin:0">${esc(tx(st.wErr))}</p>` : ""}
+    <div class="row"><button class="btn primary" data-act="wsave">${tx("Guardar wellness")}</button>${w ? `<button class="btn" data-act="wcancel">${tx("Cancelar")}</button>` : ""}</div></section>`;
+}
+function exLine(e) {
+  const sr = txtEx([e.series, e.reps].filter(Boolean).join(" × ")) || "—";
+  const it = [];
+  if (e.rir) it.push(/\d/.test(e.rir) ? "RIR " + e.rir : (LANG === "en" ? ({ "lejos del fallo": "far from failure", "máxima velocidad": "maximum speed" })[e.rir] || e.rir : e.rir));
+  if (e.kgObj) it.push(String(e.kgObj).replace(".", LANG === "en" ? "." : ",") + " kg");
+  if (e.carga) it.push(txtEx(e.carga));
+  if (e.desc) it.push((LANG === "en" ? "rest " : "descanso ") + descTxt(e.desc));
+  return `<b>${esc(sr)}</b>${it.length ? " · " + esc(it.join(" · ")) : ""}`;
+}
+function vidLink(nombre) { const le = findEj(nombre); return le && okUrl(le.video) ? ` <a class="vid" href="${esc(le.video.trim())}" target="_blank" rel="noopener" aria-label="${LANG === "en" ? "Watch video of " : "Ver vídeo de "}${esc(nombre)}">▶ ${LANG === "en" ? "video" : "vídeo"}</a>` : ""; }
+function presBlocks(pres, j, date, r) {
+  return pres.bloques.map(b => `<div>${b.nombre ? `<h3 class="bname">${esc(b.nombre)}</h3>` : ""}${b.ejercicios.map(e => {
+    let kg = "";
+    if (b.kind === "fuerza" && e.tipo !== "core") {
+      const key = kgKey(e.nombre), last = lastKg(j.id, key, date), cur = (r.kg || {})[key] || "";
+      kg = `<div class="kg"><input type="text" inputmode="decimal" id="kg-${key}" data-chg="kg" data-key="${key}" aria-label="${LANG === "en" ? "Weight in " : "Kilos en "}${esc(e.nombre)}" placeholder="${esc(e.kgObj || "kg")}" value="${esc(cur)}"><span class="small muted">kg${last ? (LANG === "en" ? " · last time " : " · la última vez ") + esc(last.kg) + " kg (" + fdL(last.fecha) + ")" : ""}</span></div>`;
+    }
+    return `<div class="pex"><div class="pex-n">${esc(e.nombre)}${vidLink(e.nombre)}</div>${e.orig ? `<div class="small muted">${LANG === "en" ? "Your exercise (instead of " : "Tu ejercicio (en lugar de "}${esc(e.orig)})</div>` : ""}<div class="pex-d">${exLine(e)}</div>${kg}</div>`;
+  }).join("")}</div>`).join("");
+}
+function rpeBlock(r, turno) {
+  const x = (r.rpe || {})[turno] || {}, v = x.rpe;
+  const min = x.min || 60, ua = v !== undefined && v !== "" ? Math.round(+v * +min) : null;
+  return `<div class="blk" style="border-top:1px dashed var(--line);padding-top:10px"><div class="eyebrow">${tx("Después de la sesión · ¿cómo de dura ha sido?")}</div>
+    <p class="muted small" style="margin:0">${tx("Contesta unos 15-30 minutos después de acabar. 0 = reposo, 10 = esfuerzo máximo.")}</p>
+    <div class="rpe" role="group" aria-label="RPE">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button class="${+v === n && v !== undefined && v !== "" ? "on" : ""}" data-act="rpe" data-t="${turno}" data-v="${n}" aria-pressed="${+v === n}">${n}</button>`).join("")}</div>
+    <div class="row"><div class="field" style="max-width:150px"><label for="min-${turno}">${tx("Minutos")}</label><input type="number" id="min-${turno}" data-chg="rmin" data-t="${turno}" inputmode="numeric" min="1" max="300" value="${esc(min)}"></div>
+    ${ua !== null ? `<div>${tx("Carga de la sesión")}: <strong>${ua} ${LANG === "en" ? "AU" : "UA"}</strong></div>` : ""}</div></div>`;
+}
+function microCard(j, date, r) {
+  const ms = j.microbloques || [];
+  if (!ms.length) return "";
+  const dow = D(date).getUTCDay();
+  const hoy = ms.map((m, mi) => ({ m, mi })).filter(({ m }) => !(m.dias || []).length || m.dias.includes(dow));
+  return `<section class="card blk"><div class="eyebrow">${tx("Mi micro bloque individual")}</div>
+    ${hoy.length ? hoy.map(({ m, mi }) => `<div class="mb"><div class="row" style="justify-content:space-between"><strong style="font-size:18px">${esc(m.nombre || (LANG === "en" ? "Routine" : "Rutina"))}</strong>
+      <label class="check"><input type="checkbox" data-chg="mdone" data-mi="${mi}"${(r.micro || {})[mi] ? " checked" : ""}>${tx("Hecho")}</label></div>
+      ${m.nota ? `<div class="small muted">${esc(m.nota)}</div>` : ""}
+      ${(m.ejercicios || []).map(e => `<div class="pex"><div class="pex-n">${esc(e.nombre)}${vidLink(e.nombre)}</div><div class="pex-d"><b>${esc(txtEx([e.series, e.reps].filter(Boolean).join(" × ")) || "—")}</b>${e.nota ? " · " + esc(e.nota) : ""}</div></div>`).join("")}</div>`).join("")
+    : `<p class="muted small" style="margin:0">${tx("Hoy no te toca ninguna rutina personal.")}</p>`}</section>`;
+}
+/* En la app de la jugadora solo se ven en detalle las sesiones de fuerza de gimnasio: individuales y con algún bloque «las repeticiones» */
+function esFuerzaGym(s) { return !!s && s.individual !== false && (s.bloques || []).some(b => modoBloque(b) === "reps"); }
+/* ---------- App de la jugadora: pista, frase del día y portada ---------- */
+const FRASES = [
+  ["Lograr aquello que has soñado te hace feliz, pero sobre todo te hace feliz recordar el esfuerzo empleado para lograrlo.", "Rafa Nadal", "Achieving what you dreamed of makes you happy, but above all, remembering the effort it took makes you happy."],
+  ["Tengo la suerte de que mi deseo de ganar siempre es más fuerte que cualquier miedo que tenga.", "Serena Williams", "I'm lucky that my desire to win is always stronger than any fear I have."],
+  ["Una clave del éxito es la confianza en uno mismo. Una clave de la confianza es la preparación.", "Arthur Ashe", "One important key to success is self-confidence. An important key to self-confidence is preparation."],
+  ["La presión es un privilegio.", "Billie Jean King", "Pressure is a privilege."],
+  ["El éxito no es la victoria, sino todo lo que has peleado por ganar.", "Rafa Nadal", "Success is not the victory, but everything you fought for to win."],
+  ["Las actuaciones espectaculares vienen precedidas de una preparación espectacular.", "Frank Giampaolo", "Spectacular achievements are preceded by spectacular preparation."],
+  ["No hay forma de evitar el trabajo duro. Acéptalo.", "Roger Federer", "There is no way around hard work. Embrace it."],
+  ["Perder no es mi enemigo; el miedo a perder es mi enemigo.", "Rafa Nadal", "Losing is not my enemy; fear of losing is my enemy."],
+  ["El éxito es un viaje, no un destino. El hacer suele ser más importante que el resultado.", "Arthur Ashe", "Success is a journey, not a destination. The doing is often more important than the outcome."],
+  ["Odio perder más de lo que me gusta ganar.", "Jimmy Connors", "I hate to lose more than I like to win."],
+  ["Donde más he crecido no es en las victorias, sino en los reveses.", "Serena Williams", "I've grown most not from victories, but from setbacks."],
+  ["Los campeones siguen jugando hasta que lo hacen bien.", "Billie Jean King", "Champions keep playing until they get it right."],
+  ["He aprendido a disfrutar sufriendo.", "Rafa Nadal", "I have learned to enjoy suffering."],
+  ["Empieza donde estás. Usa lo que tienes. Haz lo que puedas.", "Arthur Ashe", "Start where you are. Use what you have. Do what you can."],
+  ["No juego ningún torneo para quedar segundo.", "Andy Murray", "I don't play any tournament to come second."],
+  ["Mi lema es: estoy vivo, así que puedo hacer cualquier cosa.", "Venus Williams", "My motto is: I'm alive, so I can do anything."],
+  ["Te sientas como te sientas por dentro, intenta parecer siempre un ganador.", "Arthur Ashe", "Regardless of how you feel inside, always try to look like a winner."],
+  ["Un campeón no se define por sus victorias, sino por cómo se recupera cuando cae.", "Serena Williams", "A champion is defined not by their wins but by how they recover when they fall."],
+  ["No temo a nadie, pero respeto a todos.", "Roger Federer", "I fear no one, but I respect everyone."],
+  ["Tienes que llegar al punto en que intentarlo sea más importante que ganar o perder.", "Arthur Ashe", "You have to get to the point where trying matters more than winning or losing."],
+  ["El tenis me ha dado alma.", "Martina Navratilova", "Tennis has given me soul."]
+];
+function fraseDe(date) { const n = Math.floor(D(date) / 864e5), f = FRASES[((n % FRASES.length) + FRASES.length) % FRASES.length]; return LANG === "en" ? [f[2], f[1]] : [f[0], f[1]]; }
+function saludo(nombre) { const h = new Date().getHours(); return LANG === "en" ? (h < 12 ? "Good morning, " : h < 20 ? "Good afternoon, " : "Good evening, ") + nombre : (h < 13 ? "Buenos días, " : h < 21 ? "Buenas tardes, " : "Buenas noches, ") + nombre; }
+const ACAD = () => `<div class="acad">L&amp;A<small>${tx("Preparación física")}</small></div>`;
+function heroHtml(nombre, extra) {
+  return `<header class="hero"><div class="photo"></div><div class="shade"></div><div class="hero-in">
+    <div class="hero-top">${ACAD()}${extra && extra.btns ? extra.btns : ""}</div>
+    ${nombre ? `<h1>${esc(saludo(nombre))}</h1>` : ""}${extra && extra.nav ? extra.nav : ""}${extra && extra.quote ? extra.quote : ""}</div></header>`;
+}
+function splashHtml(j) {
+  const t = todayISO(); let seen = st.splashOff === t;
+  try { seen = seen || localStorage.getItem("la-splash") === t + "|" + j.id; } catch (e) { }
+  if (seen) return "";
+  const [f, a] = fraseDe(t);
+  return `<div class="splash" role="dialog" aria-label="${tx("Frase del día")}"><div class="photo"></div><div class="shade"></div>
+    ${ACAD()}
+    <div class="q"><p class="hi">${esc(saludo(j.nombre))}</p><blockquote>«${esc(f)}»</blockquote><cite>${esc(a)}</cite></div>
+    <button class="go" data-act="splash">${tx("Empezar")}</button></div>`;
+}
+function quoteHero(date) { const [f, a] = fraseDe(date); return `<blockquote class="hq"><p>«${esc(f)}»</p><cite>${esc(a)}</cite></blockquote>`; }
+/* Rutinas que la jugadora consulta cuando quiera (warm up, movilidad, estiramientos…) */
+function rutinasJugador() { return st.sesiones.filter(x => (x.rutinaArchivo || x.rutinaEstiramientos) && (x.bloques || []).length).sort((a, b) => (a.ordenArchivo ?? 99) - (b.ordenArchivo ?? 99) || String(a.nombre).localeCompare(String(b.nombre), "es")); }
+function archivoRutinas(j, date) {
+  const rs = rutinasJugador();
+  if (!rs.length) return `<section class="card"><p class="muted" style="margin:0">${tx("Todavía no hay rutinas.")}</p></section>`;
+  const r = st.pRut && rs.find(x => x.id === st.pRut);
+  if (r) {
+    const pe = prescribe(r, { k: 0, factor: 1, label: "A1", tipo: "Carga" }, st.cargas, "verde", j.cargas, null);
+    return `<section class="card blk"><div class="row" style="justify-content:space-between"><div class="eyebrow">${tx("Rutinas")}</div><button class="btn sm" data-act="prut" data-id="">‹ ${tx("Rutinas")}</button></div><h2>${esc(r.nombre)}</h2>
+      ${presBlocks({ bloques: pe.bloques }, j, date, regOf(j.id, date))}</section>`;
+  }
+  return `<section class="card blk"><h2>${tx("Rutinas")}</h2><p class="muted small" style="margin:0">${tx("Consúltalas cuando quieras.")}</p>
+    <div class="sit">${rs.map(x => { const bl = (x.bloques || []).map(b => b.nombre).filter(Boolean); return `<button data-act="prut" data-id="${esc(x.id)}"><b>${esc(x.nombre)} ›</b><span>${nEx(x)} ${tx("ejercicios")}${bl.length > 1 ? " · " + esc(bl.join(" · ")) : ""}</span></button>`; }).join("")}</div></section>`;
+}
+/* Semana de la jugadora: qué toca cada día, y sus torneos */
+function semanaJugador(j) {
+  const today = todayISO(); let base = st.pday || today; const dw = D(base).getUTCDay();
+  if (!st.pday && (dw === 0 || dw === 6)) base = addDays(base, dw === 6 ? 2 : 1);
+  const mon = addDays(mondayOf(base), 7 * (st.pWeek || 0)), c = ctxFor(mon);
+  let days = "";
+  for (let d = 1; d <= 5; d++) {
+    const date = addDays(mon, d - 1), cd = ctxFor(date), nv = nivelDe(j, date, st.niveles);
+    let inner = "";
+    if (nv.n === "torneo") inner = `<div class="small"><strong>${tx("Torneo")}</strong>${nv.why && nv.why !== "torneo" ? " · " + esc(nv.why) : ""}</div>`;
+    else if (cd) {
+      const its = daySessions(st.sesiones, st.cambios, date, d, cd.w.f, cd.label).filter(x => x.s);
+      inner = its.length ? its.map(it => `<div class="wsx"><div class="eyebrow">${tx(it.turno === "T" ? "Tarde" : "Mañana")} · ${tx(esFuerzaGym(it.s) ? "Tuya" : "Grupo")}</div><strong>${esc(it.s.nombre)}</strong>${(it.s.bloques || []).length > 1 ? `<div class="small muted">${esc(it.s.bloques.map(b => b.nombre).filter(Boolean).join(" · "))}</div>` : ""}</div>`).join("") : `<div class="small muted">${tx("Sin sesión")}</div>`;
+    } else inner = `<div class="small muted">${tx("Fuera de la temporada")}</div>`;
+    days += `<div class="wday${date === today ? " today" : ""}"><div class="wdh"><strong>${diaL(d)}</strong><span class="muted small">${fdL(date)}</span></div>${inner}</div>`;
+  }
+  return `<section class="card blk"><div class="daynav"><button class="btn" data-act="pweek" data-v="-1" aria-label="${tx("Semana anterior")}">‹</button><div><h2>${tx("Plan de la semana")}</h2><div class="muted small">${fdL(mon)} – ${fdL(addDays(mon, 4))}${c ? " · " + esc(ctxTxt(c)) : ""}</div></div><button class="btn" data-act="pweek" data-v="1" aria-label="${tx("Semana siguiente")}">›</button></div>
+    <p class="muted small" style="margin:0">${tx("Tus series, repeticiones y cargas salen en el propio día, en Hoy.")}</p>${days}</section>${torneosJugador(j)}`;
+}
+function torneosJugador(j) {
+  const t = todayISO(), ts = (j.torneos || []).filter(x => x.fin >= addDays(t, -1)).sort((a, b) => String(a.ini).localeCompare(String(b.ini)));
+  const f = st.ptf || { ini: t, fin: addDays(t, 6), nombre: "", importancia: "secundario" };
+  return `<section class="card blk"><div class="eyebrow">${tx("Mis torneos")}</div>
+    <p class="muted small" style="margin:0">${tx("Apunta tus torneos: tu preparador los ve y la app ajusta tus sesiones (víspera, días de torneo y vuelta).")}</p>
+    ${ts.length ? ts.map(x => `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><div><strong>${esc(x.nombre || tx("Torneo"))}</strong> <span class="muted small">${fdL(x.ini)} – ${fdL(x.fin)} · ${tx(x.importancia === "principal" ? "Principal" : "Secundario")}</span>${x.porJugador ? "" : `<div class="small muted">${tx("Lo ha apuntado tu preparador")}</div>`}</div>${x.porJugador ? `<button class="btn sm" data-act="ptdel" data-id="${esc(x.id || "")}">${tx("Quitar")}</button>` : ""}</div>`).join("") : `<p class="muted small" style="margin:0">${tx("No tienes torneos apuntados.")}</p>`}
+    <div class="fgrid"><div class="field"><label for="pt-i">${tx("Primer día")}</label><input type="date" id="pt-i" value="${esc(f.ini)}"></div><div class="field"><label for="pt-f">${tx("Último día")}</label><input type="date" id="pt-f" value="${esc(f.fin)}"></div>
+      <div class="field"><label for="pt-n">${tx("Nombre (opcional)")}</label><input type="text" id="pt-n" maxlength="80" value="${esc(f.nombre)}"></div>
+      <div class="field"><label for="pt-p">${tx("Principal")} / ${tx("Secundario")}</label><select id="pt-p"><option value="secundario"${f.importancia === "principal" ? "" : " selected"}>${tx("Secundario")}</option><option value="principal"${f.importancia === "principal" ? " selected" : ""}>${tx("Principal")}</option></select></div></div>
+    ${st.ptErr ? `<p class="err" style="margin:0">${esc(tx(st.ptErr))}</p>` : ""}
+    <div><button class="btn primary" data-act="ptadd">${tx("Añadir torneo")}</button></div></section>`;
+}
+function vJugador() {
+  const B = window.LA_BACKEND, esJug = !!(B && B.player);
+  const cb = st.coach ? `<div class="coachbar"><span class="muted">Así lo ven tus jugadoras.</span><a class="btn sm" href="#jugadores">Volver a la web</a></div>` : "";
+  st.yo = st.yo || getYo();
+  const j = st.jugadores.find(x => x.id === st.yo);
+  LANG = j && j.idioma === "en" ? "en" : "es";
+  document.documentElement.lang = LANG;
+  if (!st.jugadores.length) return `<div class="pj">${heroHtml("", "")}${cb}${esJug ? "" : `<section class="card"><p class="muted" style="margin:0">${tx("Todavía no hay jugadores.")}</p></section>`}</div>`;
+  if (!j) return `<div class="pj">${heroHtml("", "")}${cb}<section class="card blk"><h2>${tx("¿Quién eres?")}</h2><p class="muted" style="margin:0">${tx("Elige tu nombre. Este móvil lo recordará.")}</p>
+    <div class="who">${st.jugadores.slice().sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0)).map(x => `<button class="btn" data-act="yo" data-id="${x.id}">${esc(x.nombre)}</button>`).join("")}</div></section></div>`;
+  const today = todayISO(), date = st.pday || today, dow = D(date).getUTCDay(), c = ctxFor(date), r = regOf(j.id, date), tab = st.pTab || "";
+  const btns = `<div class="row" style="gap:6px">${[["", "Hoy"], ["sem", "Semana"], ["rut", "Rutinas"]].map(([v, l]) => `<button class="btn sm" data-act="ptab" data-v="${v}" aria-pressed="${tab === v}">${tx(l)}</button>`).join("")}${esJug ? "" : `<button class="btn sm" data-act="yo" data-id="">${tx("Cambiar")}</button>`}</div>`;
+  const nav = `<div class="daynav"><button class="btn" data-act="pday" data-v="-1" aria-label="${tx("Día anterior")}">‹</button><div><strong>${date === today ? tx("Hoy") + " · " : ""}${diaL(dow)} ${fdL(date)}</strong>
+      <div class="muted small">${c ? esc(ctxTxt(c)) : tx("Fuera de la temporada")}</div>${date !== today ? `<button class="btn sm" data-act="pday" data-v="0" style="margin-top:4px">${tx("Volver a hoy")}</button>` : ""}</div>
+      <button class="btn" data-act="pday" data-v="1" aria-label="${tx("Día siguiente")}">›</button></div>`;
+  const head = splashHtml(j) + heroHtml(j.nombre, { btns, nav: tab ? "" : nav, quote: tab ? "" : quoteHero(date) }) + cb;
+  if (tab === "rut") return `<div class="pj">${head}${archivoRutinas(j, date)}</div>`;
+  if (tab === "sem") return `<div class="pj">${head}${semanaJugador(j)}</div>`;
+  let body = wellnessCard(j, date);
+  if (!c || dow === 0 || dow === 6) {
+    body += `<section class="card"><strong>${tx(!c ? "No hay físico planificado este día." : "Fin de semana: sin físico.")}</strong></section>`;
+  } else {
+    const all = daySessions(st.sesiones, st.cambios, date, dow, c.w.f, c.label).filter(x => x.s);
+    const its = all.filter(x => esFuerzaGym(x.s)), otras = all.filter(x => !esFuerzaGym(x.s));
+    const sug = sugSit(j, date), wn = wNivel(st.registros, j.id, date), lock = !!wn && wn.id !== "verde" && !r.desbloq && sug.id !== "md0";
+    const elegida = r.situacion ? sitNorm(r.situacion) : "";
+    const sit = elegida ? (lock ? sitPeor(elegida, wn.id) : elegida) : (sug.id === "md0" ? "md0" : (lock ? sitPeor(sug.id, wn.id) : sug.id));
+    let minTxt = "";
+    if (wn && wn.id !== "verde") {
+      if (LANG === "en") {
+        const why = wn.why === "has marcado una molestia" ? "You have marked pain or discomfort" : wn.rel ? "Your wellness is " + wn.pct + " % below your usual average" : "Your wellness today is low (" + wn.tot + "/" + WITEMS.length * 5 + ")";
+        minTxt = `${why}: today, ${r.desbloq ? "we recommend" : "at least"} ${wn.id === "rojo" ? "Red" : "Yellow"}.`;
+      } else minTxt = `${wn.why[0].toUpperCase() + wn.why.slice(1)}: hoy, ${r.desbloq ? "te recomendamos" : "como mínimo"} ${wn.id === "rojo" ? "Rojo" : "Amarillo"}.`;
+    }
+    if (its.length) body += `<section class="card blk"><div class="eyebrow">${tx("¿Cuál es tu situación hoy?")}</div>
+      ${sug.why && !r.situacion ? `<div class="hint">${esc(tx(sug.why))}</div>` : ""}
+      ${minTxt ? `<div class="hint">${esc(minTxt)}</div>` : ""}
+      <div class="sit" role="radiogroup" aria-label="${tx("¿Cuál es tu situación hoy?")}">${SITS.map(x => { const bloq = lock && SIT_RANK[x.id] < SIT_RANK[wn.id]; return `<button class="${x.c}${sit === x.id ? " on" : ""}" role="radio" aria-checked="${sit === x.id}" ${bloq ? "disabled " : ""}data-act="sit" data-v="${x.id}"><b>${esc(tx(x.t))}</b><span>${esc(tx(x.d))}</span></button>`; }).join("")}</div></section>`;
+    if (!its.length) body += `<section class="card"><strong>${tx("Hoy no tienes sesión de fuerza en el gimnasio.")}</strong></section>`;
+    const rutinaRojo = sit === "rojo" ? st.sesiones.find(x => x.rutinaRojo && (x.bloques || []).length) : null;
+    (rutinaRojo ? its.slice(0, 1) : its).forEach(it => {
+      const pres = rutinaRojo ? { bloques: prescribe(rutinaRojo, c, st.cargas, "verde", j.cargas, null).bloques, nota: NOTA_ROJO } : prescribe(it.s, c, st.cargas, sit, j.cargas, (j.cargasEj || {})[c.label]);
+      if (rutinaRojo) it = { ...it, s: rutinaRojo };
+      const title = (all.length > 1 ? tx(it.turno === "T" ? "Tarde" : "Mañana") + " · " : "") + it.s.nombre;
+      if (!pres) { body += `<section class="card blk"><div class="eyebrow">${tx(it.turno === "T" ? "Tarde" : "Mañana")}</div><h2>${esc(it.s.nombre)}</h2><p style="margin:0"><strong>${tx("Hoy no haces esta sesión.")}</strong> ${tx("Céntrate en el partido.")}</p></section>`; return; }
+      body += `<section class="card blk"><div class="eyebrow">${tx(it.s.individual === false ? "Sesión de grupo" : "Tu sesión")}</div><h2>${esc(title)}</h2>
+        ${pres.nota ? `<div class="hint">${esc(tx(pres.nota))}</div>` : ""}
+        ${pres.bloques.some(b => (b.ejercicios || []).some(e => /\d/.test(e.rir || ""))) ? `<p class="muted small" style="margin:0">${tx("RIR = repeticiones que te quedarían en la recámara al acabar la serie. RIR 2 = podrías hacer 2 más.")}</p>` : ""}${pres.bloques.some(b => b.kind === "fuerza") ? `<p class="muted small" style="margin:0">${tx("Apunta los kilos que uses.")}</p>` : ""}
+        ${presBlocks(pres, j, date, r)}${rpeBlock(r, it.turno)}</section>`;
+    });
+    if (otras.length) body += `<section class="card blk"><div class="eyebrow">${tx("Otras sesiones de físico de hoy")}</div><p class="muted small" style="margin:0">${tx("Si hoy has hecho otra sesión de físico con el grupo, puntúala aquí.")}</p>
+      ${otras.map(it => `<div><strong>${tx(all.length > 1 ? (it.turno === "T" ? "Sesión de la tarde" : "Sesión de la mañana") : "Sesión de físico")}</strong>${rpeBlock(r, it.turno)}</div>`).join("")}</section>`;
+  }
+  body += microCard(j, date, r);
+  return `<div class="pj">${head}${body}</div>`;
+}
+/* ---------- Cargas de fuerza (entrenador) ---------- */
+function overVal(o, g, t, k) {
+  if (!o) return "";
+  if (t === "core") return (o.core || {})[g] || "";
+  if (t === "pot") return ((o.pot || {})[g] || {})[k] || "";
+  return (((o.tabla || {})[g] || {})[t] || {})[k] || "";
+}
+function mesoLabels() { return st.plan ? [...new Set(derive(st.plan.semanas).map(x => x.label))] : []; }
+function cargasEjCard(who) {
+  const labs = mesoLabels(); if (!labs.length) return "";
+  const today = todayISO(), cur = ctxFor(today);
+  const m = labs.includes(st.cgMeso) ? st.cgMeso : (cur && labs.includes(cur.label) ? cur.label : labs[0]);
+  const f = m === "Transición" ? "X" : m[0], tipos = st.plan.semanas.filter((w, i) => derive(st.plan.semanas)[i].label === m).map(w => w.t);
+  const tipoRef = tipos.includes("Carga") ? "Carga" : tipos[0];
+  const ses = st.sesiones.filter(x => (x.fases || []).includes(f) && aplicaMeso(x, m) && x.individual !== false && (x.bloques || []).some(b => modoBloque(b) === "reps"))
+    .sort((a, b) => a.dia - b.dia || sesTurno(a).localeCompare(sesTurno(b)));
+  const ej = ((who.cargasEj || {})[m]) || {};
+  const body = ses.map(x => {
+    const base = prescribe(x, { label: m, tipo: tipoRef, k: 0, factor: 1 }, st.cargas, "normal", who.cargas);
+    const seen = new Set();
+    const blocks = base.bloques.map(b => {
+      const rows = (b.ejercicios || []).filter(e => { const k = exKey(e.nombre); if (seen.has(k)) return false; seen.add(k); return true; }).map(e => {
+        const k = exKey(e.nombre), p = ej[k] || {}, at = fld => `id="ce-${esc(x.id)}-${k}-${fld}" data-chg="cge" data-m="${esc(m)}" data-key="${k}" data-k="${fld}"`;
+        const fz = b.kind === "fuerza";
+        return `<tr><td>${esc(e.nombre)}${p.sust ? `<div class="small" style="color:var(--accent);font-weight:600">→ ${esc(p.sust)}</div>` : ""}</td>
+          <td><input type="text" ${at("sust")} list="lib" class="${p.sust ? "pers" : ""}" placeholder="Igual" value="${esc(p.sust || "")}" aria-label="Cambiar ${esc(e.nombre)} por"></td>
+          <td><input type="text" ${at("reps")} class="${p.reps ? "pers" : ""}" placeholder="${esc(e.reps || "—")}" value="${esc(p.reps || "")}" aria-label="Repeticiones de ${esc(e.nombre)}"></td>
+          <td>${fz ? `<input type="text" ${at("rir")} class="${p.rir ? "pers" : ""}" placeholder="${esc(e.rir || "—")}" value="${esc(p.rir || "")}" aria-label="RIR de ${esc(e.nombre)}">` : ""}</td>
+          <td>${fz && e.tipo !== "core" ? `<input type="text" inputmode="decimal" ${at("kg")} class="${p.kg ? "pers" : ""}" placeholder="—" value="${esc(String(p.kg || "").replace(".", ","))}" aria-label="Kilos de ${esc(e.nombre)}">` : ""}</td>
+          <td><input type="text" inputmode="decimal" ${at("desc")} class="${p.desc ? "pers" : ""}" placeholder="${esc(e.desc || "min")}" value="${esc(p.desc || "")}" aria-label="Minutos de descanso de ${esc(e.nombre)}"></td></tr>`;
+      }).join("");
+      return rows ? `<tr><td colspan="6" class="small muted" style="padding-top:8px;font-weight:600">${esc(b.nombre)}</td></tr>${rows}` : "";
+    }).join("");
+    return blocks ? `<tr><td colspan="6" class="bname" style="padding-top:14px">${DIAC[x.dia]}${sesTurno(x) === "T" ? " tarde" : ""} · ${esc(x.nombre)}</td></tr>${blocks}` : "";
+  }).join("");
+  return `<section class="card blk"><div class="eyebrow">Su rutina de fuerza · ${esc(who.nombre)}</div>
+    <div class="row">${labs.map(l => `<button class="chip${l === m ? " on" : ""}" data-act="cgmeso" data-v="${esc(l)}">${esc(l)}${Object.keys(((who.cargasEj || {})[l]) || {}).length ? " ●" : ""}</button>`).join("")}</div>
+    <p class="small muted" style="margin:0">Cambios solo para ${esc(who.nombre)} en ${esc(m)}: puedes cambiarle un ejercicio por otro («Cambiar por», escribe o elige de la biblioteca), y sus repeticiones, RIR y kilos. En gris, lo que hace el grupo (semana de ${esc(tipoRef || "carga")}). Vale para todas las semanas de ${esc(m)}; las situaciones del día se aplican encima. Los demás jugadores no cambian.</p>
+    ${body ? `<div class="tw"><table class="cgt"><thead><tr><th>Ejercicio del grupo</th><th>Cambiar por</th><th>Repeticiones</th><th>RIR</th><th>Kg</th><th>Descanso</th></tr></thead><tbody>${body}</tbody></table></div>` : `<p class="muted small" style="margin:0">No hay sesiones individuales de fuerza en ${esc(m)}.</p>`}
+    <datalist id="lib">${st.ejercicios.map(e => `<option value="${esc(e.nombre)}"></option>`).join("")}</datalist>
+    <div class="row">${Object.keys(ej).length ? `<button class="btn sm" data-act="cgejall" data-v="${esc(m)}">Copiar estos cambios a todos los mesociclos</button><button class="btn sm" data-act="cgejclear" data-v="${esc(m)}">Quitar lo personalizado de ${esc(m)}</button>` : ""}</div></section>`;
+}
+function vCargas() {
+  const who = st.jugadores.find(x => x.id === st.cgWho) || null, gen = cargasCfg(st.cargas), cfg = who ? cargasCfg(st.cargas, who.cargas) : gen;
+  const genVal = (g, t, k) => t === "core" ? gen.core[g] : t === "pot" ? (gen.pot[g] || {})[k] : ((gen.tabla[g] || {})[t] || {})[k];
+  const inp = (g, t, k, v) => {
+    const id = `cg-${g}-${slug(t)}-${k}`, lab = `aria-label="${esc(GRUPOS[g] + " " + t + " " + k)}"`;
+    if (!who) return `<input type="text" id="${id}" data-chg="cg" data-g="${g}" data-t="${esc(t)}" data-k="${k}" value="${esc(v || "")}" ${lab}>`;
+    const ov = overVal(who.cargas, g, t, k);
+    return `<input type="text" id="${id}" class="${ov ? "pers" : ""}" data-chg="cg" data-g="${g}" data-t="${esc(t)}" data-k="${k}" value="${esc(ov)}" placeholder="${esc(genVal(g, t, k) || "")}" ${lab}>`;
+  };
+  const chips = `<button class="chip${who ? "" : " on"}" data-act="cgwho" data-id="">Tabla general (todos)</button>` + st.jugadores.slice().sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0)).map(j => `<button class="chip${who && who.id === j.id ? " on" : ""}" data-act="cgwho" data-id="${j.id}">${esc(j.nombre)}${tienePersonal(j.cargas) || j.cargasEj ? " ●" : ""}</button>`).join("");
+  const groups = Object.keys(GRUPOS).map(g => `<section class="card blk"><h3 style="font-size:22px">${esc(GRUPOS[g])}</h3><div class="tw"><table class="cgt">
+    <thead><tr><th>Tipo de semana</th><th>Repeticiones</th><th>RIR</th><th>% 1RM</th></tr></thead><tbody>
+    ${Object.keys(cfg.tabla[g] || {}).map(t => `<tr><td class="n">${esc(t)}</td><td>${inp(g, t, "reps", cfg.tabla[g][t].reps)}</td><td>${inp(g, t, "rir", cfg.tabla[g][t].rir)}</td><td>${inp(g, t, "pct", cfg.tabla[g][t].pct)}</td></tr>`).join("")}
+    <tr><td class="n">Potencia</td><td>${inp(g, "pot", "reps", (cfg.pot[g] || {}).reps)}</td><td>${inp(g, "pot", "rir", (cfg.pot[g] || {}).rir)}</td><td>${inp(g, "pot", "pct", (cfg.pot[g] || {}).pct)}</td></tr>
+    <tr><td class="n">Core</td><td colspan="3">${inp(g, "core", "reps", cfg.core[g])}</td></tr>
+    </tbody></table></div></section>`).join("");
+  const sel = `<section class="card blk"><div class="eyebrow">¿Para quién?</div><div class="row">${chips}</div>
+      ${who ? `<p class="small" style="margin:0">Estás editando las cargas de <strong>${esc(who.nombre)}</strong>. Las casillas vacías usan la tabla general (en gris). Rellena solo lo que quieras cambiarle; las casillas personalizadas se marcan en color.</p>
+      <div class="row">${tienePersonal(who.cargas) ? (st.cgClear ? `<button class="btn sm danger" data-act="cgclear">Sí, quitar todo lo personalizado de ${esc(who.nombre)}</button><button class="btn sm" data-act="cgclno">No</button>` : `<button class="btn sm" data-act="cgclask">Quitar su personalización</button>`) : ""}<button class="btn sm" data-act="verapp" data-id="${who.id}">Ver su app</button></div>` : `<p class="muted small" style="margin:0">● = jugador con cargas personalizadas. Elige un jugador para adaptarle repeticiones, RIR o % según su mesociclo.</p>`}</section>`;
+  return `<h2 style="font-size:30px">Cargas de fuerza</h2>${sel}${who ? cargasEjCard(who) : ""}
+    <section class="card blk"><div class="eyebrow">Cómo funciona</div>
+      <ul class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px">
+        <li>En las sesiones de fuerza las series son fijas (bilaterales 4, unilaterales 3, core 3). Las repeticiones y la intensidad salen de esta tabla según el mesociclo y el tipo de semana.</li>
+        <li>Se aplica a los bloques marcados «Según el tipo de semana cambian: las repeticiones». Si escribes repeticiones en un ejercicio de la sesión, mandan las tuyas y ese ejercicio sale sin RIR (salvo que se lo pongas a un jugador en «Su rutina de fuerza»).</li>
+        <li>La app clasifica cada ejercicio: potencia (saltos, lanzamientos, balón medicinal), core (dead bug, planchas, wood chop, Pallof…), unilateral (añade «/lado») y bilateral.</li>
+        <li>Cada jugador apunta sus kilos y ve los de la última vez. Regla para subir: si acaba todas las series con más RIR del pedido, sube un 2,5-5 % la próxima vez.</li>
+        <li>El % 1RM es solo para ti: el jugador no lo ve en su app. A él le guían el RIR y los kilos que le pongas.</li><li>Arriba puedes elegir un jugador y cambiarle solo las casillas que necesite (por nivel, edad, lesión o calendario). Lo que no cambies sigue la tabla general.</li></ul></section>
+    ${groups}
+    <section class="card blk"><div class="eyebrow">Semáforo que elige el jugador</div>
+      <ul class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px">${SITS.map(x => `<li><strong>${esc(x.t)}:</strong> ${esc(x.d)}</li>`).join("")}</ul>
+      <p class="muted small" style="margin:0">La app le propone una según los torneos que tienes apuntados en Jugadores, y el wellness de la mañana fija un mínimo: el jugador puede elegir un color más prudente, no uno más suave. Con 7 o más días de wellness se compara con su propia media (caída de menos del 15 %: Verde; 15-30 %: Amarillo; más del 30 %: Rojo); con menos días usa umbrales fijos (15-20 Verde, 10-14 Amarillo, 9 o menos Rojo; un 1 en cualquier pregunta = Amarillo). Una molestia marcada = Rojo. En Jugadores puedes pulsar «Dejarle elegir» para quitar el mínimo de hoy.</p></section>
+    <section class="card blk"><div class="eyebrow">En qué se basa</div>
+      <ul class="small" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px">
+        <li>Base y acumulación: 8-12 repeticiones al 50-75 % (Reid y col., tenistas junior de élite; ACSM 2009: 6-12 RM).</li>
+        <li>Transformación: 3-6 repeticiones pesadas (ACSM: 1-6 RM) y potencia con 30-60 % a máxima velocidad.</li>
+        <li>Realización y torneos: mantener la intensidad y bajar el volumen (Spiering y col. 2021; tapering).</li>
+        <li>No hace falta ir al fallo para ganar fuerza: rangos de RIR amplios dan ganancias parecidas (Robinson y col. 2024). Por eso nunca se pide menos de RIR 2.</li>
+        <li>Wellness tipo Hooper/McLean sin la pregunta de estrés (4 ítems, 1-5) y RPE de sesión de Foster (0-10 × minutos).</li></ul></section>
+    ${who ? "" : `<div class="row">${st.cgReset ? `<button class="btn danger" data-act="cgreset">Sí, volver a los valores propuestos</button><button class="btn" data-act="cgno">No</button>` : `<button class="btn" data-act="cgask">Volver a los valores propuestos</button>`}</div>`}`;
+}
+
+/* ---------- Micro bloque y registros en Jugadores (entrenador) ---------- */
+function wNivelLine(j) {
+  const t = todayISO(), wn = wNivel(st.registros, j.id, t); if (!wn) return "";
+  const r = regOf(j.id, t), nom = { verde: "Verde", amarillo: "Amarillo", rojo: "Rojo" }[wn.id];
+  const txt = wn.id === "verde" ? `Hoy: wellness ${wn.rel ? "dentro de su media" : "normal"} · semáforo Verde`
+    : `Hoy sale <strong class="${wn.id === "rojo" ? "warn" : ""}">${nom}</strong> por wellness ${wn.rel ? "−" + wn.pct + " % sobre su media" : wn.tot + "/" + WITEMS.length * 5 + (wn.why === "has marcado una molestia" ? " y molestia" : "")}${r.desbloq ? " · puede elegir libremente" : " · no puede elegir un color más suave"}`;
+  return `<div class="psum">${txt}${wn.id !== "verde" ? ` <button class="btn sm" data-act="wdesb" data-id="${j.id}">${r.desbloq ? "Volver a bloquear" : "Dejarle elegir"}</button>` : ""}</div>`;
+}
+function regLine(j) {
+  const t = todayISO(), rs = st.registros.filter(r => r.jugador === j.id);
+  const lw = rs.filter(r => r.wellness && wTotal(r.wellness) !== null).sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
+  let ua = 0, n = 0;
+  rs.filter(r => r.fecha > addDays(t, -7) && r.fecha <= t).forEach(r => Object.values(r.rpe || {}).forEach(x => { if (x && x.rpe !== undefined && x.rpe !== "") { ua += Math.round(+x.rpe * +(x.min || 0)); n++; } }));
+  const parts = [];
+  if (lw) { const w = lw.wellness; parts.push(`Wellness ${lw.fecha === t ? "hoy" : fd(lw.fecha)}: <span class="${wBajo(w) ? "warn" : "ok"}">${wTotal(w)}/${WITEMS.length * 5}</span>${w.horas ? " · " + esc(w.horas) + " h de sueño" : ""}${w.molestia ? ` · <strong>molestia: ${esc(w.zona || "sí")}</strong>` : ""}`); }
+  else parts.push("Sin wellness todavía");
+  parts.push(n ? `Carga últimos 7 días: ${ua} UA en ${n} sesión${n > 1 ? "es" : ""}` : "Sin RPE en los últimos 7 días");
+  return parts.join(" · ");
+}
+function mbEditor(j) {
+  const ms = j.microbloques || [];
+  const at = (mi, k, ei) => `data-chg="mb" data-id="${j.id}" data-mi="${mi}" data-k="${k}"${ei !== undefined ? ` data-ei="${ei}"` : ""}`;
+  return `<div class="eyebrow" style="margin-top:6px">Micro bloque individual</div>
+    <p class="muted small" style="margin:0">Rutinas personales según sus debilidades, fortalezas o lesiones. Las ve en su app los días que marques (sin marcar = todos los días).</p>
+    ${ms.map((m, mi) => `<div class="mb">
+      <div class="row"><input type="text" id="mb-${j.id}-${mi}-n" ${at(mi, "nombre")} aria-label="Nombre de la rutina" placeholder="Nombre (ej. Rutina de hombro)" value="${esc(m.nombre || "")}" style="max-width:320px;font-weight:600">
+        <button class="btn sm danger" data-act="mbdel" data-id="${j.id}" data-mi="${mi}" style="margin-left:auto">Quitar rutina</button></div>
+      <div class="row">${[1, 2, 3, 4, 5].map(d => `<button class="chip${(m.dias || []).includes(d) ? " on" : ""}" data-act="mbdia" data-id="${j.id}" data-mi="${mi}" data-v="${d}">${DIAC[d]}</button>`).join("")}<span class="small muted">${(m.dias || []).length ? "" : "Todos los días"}</span></div>
+      <input type="text" id="mb-${j.id}-${mi}-o" ${at(mi, "nota")} aria-label="Objetivo o nota" placeholder="Objetivo o nota (opcional)" value="${esc(m.nota || "")}">
+      ${(m.ejercicios || []).map((e, ei) => `<div class="mbrow">
+        <input type="text" id="mb-${j.id}-${mi}-${ei}-n" ${at(mi, "nombre", ei)} list="lib" placeholder="Ejercicio" aria-label="Ejercicio" value="${esc(e.nombre || "")}">
+        <input type="text" id="mb-${j.id}-${mi}-${ei}-s" ${at(mi, "series", ei)} placeholder="Series" aria-label="Series" value="${esc(e.series || "")}">
+        <input type="text" id="mb-${j.id}-${mi}-${ei}-r" ${at(mi, "reps", ei)} placeholder="Reps o tiempo" aria-label="Repeticiones" value="${esc(e.reps || "")}">
+        <input type="text" id="mb-${j.id}-${mi}-${ei}-o" ${at(mi, "nota", ei)} placeholder="Nota (goma, carga…)" aria-label="Nota" value="${esc(e.nota || "")}">
+        <button class="x" data-act="mbdelex" data-id="${j.id}" data-mi="${mi}" data-ei="${ei}" aria-label="Quitar ejercicio">×</button></div>`).join("")}
+      <div><button class="btn sm" data-act="mbaddex" data-id="${j.id}" data-mi="${mi}">+ Ejercicio</button></div></div>`).join("")}
+    <div><button class="btn sm" data-act="mbadd" data-id="${j.id}">+ Rutina</button></div>
+    <datalist id="lib">${st.ejercicios.map(e => `<option value="${esc(e.nombre)}"></option>`).join("")}</datalist>`;
+}
+
+function delSesion(id) { st.sesiones = st.sesiones.filter(x => x.id !== id); enqueue(() => st.db.doc("sesiones/" + id).delete()); render(); }
+
+async function init() {
+  const BK = window.LA_BACKEND || window.claude;
+  try { const u = BK ? await BK.use("user") : null; st.coach = !!(u && await u.canEdit()); } catch (e) { st.coach = false; }
+  route();
+  let db = null;
+  try { db = BK ? await BK.use("db") : null; } catch (e) { db = null; }
+  if (db) db = rawTap(db);
+  st.db = db;
+  if (!db) {
+    st.ready = true;
+    const ext = window.LA_BACKEND, err = ext && ext.error || "";
+    st.note = !ext ? "Esta vista no puede guardar cambios. Abre la plataforma desde tu cuenta de Claude para trabajar con tus datos."
+      : ext.player && /enlace no valido/.test(err) ? "Este enlace ya no es válido. Pide uno nuevo a tu preparador."
+      : "No se ha podido conectar. Revisa la conexión y vuelve a abrir la página.";
+    render(); return;
+  }
+  const timer = setTimeout(() => { if (!st.ready) { st.note = "Todavía no se puede conectar con tus datos. Aparecerán solos cuando haya conexión."; render(); } }, 10000);
+  const got = k => {
+    st.loaded[k] = true;
+    if (st.loaded.p && st.loaded.c && st.loaded.s && st.loaded.e && st.loaded.j && st.loaded.r && st.loaded.g && !st.ready) { st.ready = true; clearTimeout(timer); st.note = ""; }
+    render(true);
+  };
+  const fail = () => { clearTimeout(timer); st.ready = true; st.note = "No se han podido cargar tus datos. Vuelve a abrir la página más tarde."; render(); };
+  db.doc("plan/bsa").onSnapshot(s => { st.plan = s.exists ? clone(s.data()) : null; got("p"); }, fail);
+  db.doc("plan/bsa-dias").onSnapshot(s => { st.cambios = s.exists ? clone(s.data().cambios || {}) : {}; st.niveles = s.exists ? clone(s.data().niveles || {}) : {}; got("c"); }, fail);
+  db.collection("ejercicios").onSnapshot(s => { st.ejercicios = s.docs.map(d => ({ ...clone(d.data()), id: d.id })); got("e"); }, fail);
+  db.collection("jugadores").onSnapshot(s => { st.jugadores = s.docs.map(d => ({ ...clone(d.data()), id: d.id })); st.jugadores.forEach(j => { j.torneos = j.torneos || []; }); got("j"); }, fail);
+  db.collection("sesiones").onSnapshot(s => { st.sesiones = s.docs.map(d => ({ ...clone(d.data()), id: d.id })); got("s"); }, fail);
+  db.doc("config/fuerza").onSnapshot(s => { st.cargas = s.exists ? clone(s.data()) : null; got("g"); }, fail);
+  db.collection("registros").onSnapshot(s => { st.registros = s.docs.map(d => ({ ...clone(d.data()), id: d.id })); got("r"); }, fail);
+}
+
+/* copia de todos los datos tal cual (para pasarlos a la web nueva) */
+function rawTap(db) {
+  st.raw = {};
+  return {
+    doc: p => { const d = db.doc(p); return { set: b => d.set(b), delete: () => d.delete(), onSnapshot: (ok, err) => d.onSnapshot(s => { if (s.exists) st.raw[p] = clone(s.data()); else delete st.raw[p]; ok(s); }, err) }; },
+    collection: c => { const k = db.collection(c); return { onSnapshot: (ok, err) => k.onSnapshot(s => { Object.keys(st.raw).filter(x => x.startsWith(c + "/")).forEach(x => delete st.raw[x]); s.docs.forEach(d => { st.raw[c + "/" + d.id] = clone(d.data()); }); ok(s); }, err) }; }
+  };
+}
+/* ---------- vistas ---------- */
+function typing() { const a = document.activeElement; return !!(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && $("#main").contains(a)); }
+function route() {
+  let h = location.hash.replace("#", "");
+  if (h === "jugador") h = "app";
+  if (st.coach === false) h = "app"; /* los jugadores solo ven su app */
+  st.view = VIEWS.includes(h) ? h : (st.coach === false ? "app" : "calendario");
+  if (st.view === "crear" && !st.draft) st.draft = newDraft();
+  render();
+}
+function render(fromSnap) {
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.v === st.view));
+  document.body.classList.toggle("papp", st.view === "app");
+  document.body.classList.toggle("coach", st.coach === true);
+  if (fromSnap && (st.view === "crear" && $("#s-nombre") || st.view === "biblioteca" && $("#lib-q"))) { if (st.view === "biblioteca") refreshLib(); return; } /* no pisar lo que se está escribiendo */
+  if (fromSnap && typing()) { st.dirty = true; return; }
+  const note = st.note ? `<div class="note">${esc(st.note)}</div>` : "";
+  let html = "";
+  if (!st.ready) html = st.view === "app" ? `<div class="pj">${heroHtml("", "")}<p class="muted">Cargando…</p></div>` : `<p class="muted">Cargando tus datos…</p>`;
+  else if (st.view === "sesiones") html = vSesiones();
+  else if (st.view === "crear") html = vCrear();
+  else if (st.view === "biblioteca") html = vBiblioteca();
+  else if (st.view === "jugadores") html = vJugadores();
+  else if (st.view === "cargas") html = vCargas();
+  else if (st.view === "app") html = vJugador();
+  else html = vCalendario();
+  $("#main").innerHTML = note + html;
+  if (st.view === "biblioteca") filterLib();
+  if (st.modal) renderModal();
+  if (st.view === "calendario" && st.ready && st.plan && !st.scrolled) {
+    st.scrolled = true;
+    const i = weekIndex(st.plan.inicio, todayISO());
+    if (i > 0 && i < st.plan.semanas.length) { const el = document.getElementById("w" + i); if (el) el.scrollIntoView({ block: "start" }); }
+  }
+}
+
+function weekCtx(i) { const info = derive(st.plan.semanas)[i]; return { ...info, w: st.plan.semanas[i] }; }
+function ctxLine(c) {
+  return `${c.label} · semana ${c.bw} del bloque · ${c.w.t} · volumen de los bloques de trabajo al ${pct(c.factor)}`;
+}
+
+function vMesos() {
+  const P = st.plan, bl = bloquesDe(P.semanas), n = bl.length;
+  const rows = bl.map((b, mi) => {
+    const ini = addDays(P.inicio, b.ini * 7), fin = addDays(P.inicio, (b.ini + b.semanas.length) * 7 - 3);
+    const wks = b.semanas.map((w, wi) => `<select id="mt-${mi}-${wi}" data-chg="mt" data-mi="${mi}" data-wi="${wi}" aria-label="Tipo de la semana ${wi + 1} de ${esc(b.label)}"${b.f === "X" ? " disabled" : ""}>${Object.keys(TIPOS).map(t => `<option${w.t === t ? " selected" : ""}>${esc(t)}</option>`).join("")}</select>`).join("");
+    return `<div class="mrow f-${b.f}" data-mi="${mi}">
+      <div class="mhead"><span class="grip" draggable="true" data-mgrip="${mi}" title="Arrastra para mover el mesociclo" aria-hidden="true">⠿</span>
+        <button class="mv" data-act="mmv" data-mi="${mi}" data-v="-1"${mi === 0 ? " disabled" : ""} aria-label="Subir mesociclo">↑</button><button class="mv" data-act="mmv" data-mi="${mi}" data-v="1"${mi === n - 1 ? " disabled" : ""} aria-label="Bajar mesociclo">↓</button>
+        <span class="ml">${esc(b.label === "Transición" ? "X" : b.label)}</span>
+        <select id="mf-${mi}" data-chg="mf" data-mi="${mi}" aria-label="Fase de ${esc(b.label)}" style="width:auto">${Object.keys(FASES).map(k => `<option value="${k}"${b.f === k ? " selected" : ""}>${FASES[k]}</option>`).join("")}</select>
+        <span class="muted small">${fd(ini)} – ${fd(fin)} · ${b.semanas.length} semana${b.semanas.length > 1 ? "s" : ""}</span></div>
+      <div class="mwks">${wks}</div>
+      <div class="row"><button class="btn sm" data-act="mwk" data-mi="${mi}" data-v="-1"${b.semanas.length <= 1 ? " disabled" : ""}>− Semana</button><button class="btn sm" data-act="mwk" data-mi="${mi}" data-v="1">+ Semana</button>
+        <button class="btn sm" data-act="madd" data-mi="${mi}">+ Mesociclo después</button>
+        ${st.mDel === mi ? `<button class="btn sm danger" data-act="mdel" data-mi="${mi}">Sí, quitar ${esc(b.label)}</button><button class="btn sm" data-act="mno">No</button>` : `<button class="btn sm" data-act="mask" data-mi="${mi}"${n <= 1 ? " disabled" : ""} style="margin-left:auto">Quitar</button>`}</div></div>`;
+  }).join("");
+  const tot = P.semanas.length;
+  return `<section class="card blk"><div class="eyebrow">Mesociclos · ${tot} semanas · ${fd(P.inicio)} – ${fd(addDays(P.inicio, tot * 7 - 1))}</div>
+    <div class="row"><div class="field" style="max-width:200px"><label for="p-inicio">Primer lunes de la temporada</label><input type="date" id="p-inicio" data-chg="pinicio" value="${esc(P.inicio)}"></div></div>
+    <ul class="small muted" style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px">
+      <li>Arrastra un mesociclo por el asa ⠿ (o usa ↑ ↓) para cambiarlo de sitio. Los nombres (A1, A2, T1…) se recalculan solos por orden.</li>
+      <li>Al mover, alargar o quitar mesociclos, las semanas de después cambian de fecha. Las notas de semana (torneos, Navidad…) se quedan en su fecha.</li>
+      <li>Las sesiones marcadas «solo A1» (u otro bloque) siguen al mesociclo que se llame así después del cambio.</li></ul>
+    <div class="mlist">${rows}</div>
+    <div class="row"><span class="small muted">Añadir al final:</span>${Object.keys(FASES).map(k => `<button class="btn sm" data-act="maddend" data-v="${k}">+ ${FASES[k]}</button>`).join("")}</div></section>`;
+}
+function setBloques(bl) { st.plan.semanas = aplanar(bl, st.plan.semanas); st.mDel = -1; savePlan(); }
+function vCalendario() {
+  if (!st.plan) {
+    const seed = window.LA_BACKEND && !st.sesiones.length && !st.ejercicios.length ? `<section class="card blk"><h2>Empieza con lo que ya tienes en BSA</h2>
+      <p class="muted" style="margin:0">Copia aquí la biblioteca de ejercicios (con sus vídeos), las sesiones, las rutinas y la temporada ATR de BSA. Después lo cambias todo a tu gusto: en BSA no se toca nada.</p>
+      <div class="row"><button class="btn primary" data-act="seedbsa">Copiar desde BSA</button><span class="small muted" role="status">${esc(st.seedMsg || "")}</span></div></section>` : "";
+    return seed + `<section class="card blk"><h2>O crea tu temporada desde cero</h2>
+      <p class="muted">Indica cuándo empieza y cuántas semanas dura. Después podrás cambiar la fase de cada semana.</p>
+      <div class="row"><div class="field"><label for="ns-inicio">Primer lunes</label><input type="date" id="ns-inicio" value="${todayISO()}"></div>
+      <div class="field"><label for="ns-n">Semanas</label><input type="number" id="ns-n" min="1" max="60" value="31"></div></div>
+      <div><button class="btn primary" data-act="newseason">Crear temporada</button></div></section>`;
+  }
+  const P = st.plan, info = derive(P.semanas), today = todayISO(), ti = weekIndex(P.inicio, today);
+  let hoy = "";
+  if (ti < 0) {
+    const dias = Math.round((D(P.inicio) - D(today)) / 864e5);
+    hoy = `<div><div class="eyebrow">Hoy</div><h2>La temporada empieza el ${fd(P.inicio)}</h2><div class="muted">Faltan ${dias} días. Tienes tiempo para dejar preparadas las sesiones de la primera fase.</div></div>
+      <a class="btn primary" href="#crear" style="text-decoration:none">Crear sesión</a>`;
+  } else if (ti >= P.semanas.length) {
+    hoy = `<div><div class="eyebrow">Hoy</div><h2>La temporada ha terminado</h2></div>`;
+  } else {
+    const c = { ...info[ti], w: P.semanas[ti] }, dow = D(today).getUTCDay();
+    if (dow === 0 || dow === 6) hoy = `<div><div class="eyebrow">Hoy · semana ${ti + 1}</div><h2>Fin de semana, sin físico</h2><div class="muted">${esc(ctxLine(c))}</div></div>`;
+    else {
+      const its = daySessions(st.sesiones, st.cambios, today, dow, c.w.f, c.label), dbl = its.length > 1;
+      const ref = its.find(x => x.s && x.s.individual !== false) || its.find(x => x.s) || its[0];
+      const dobles = its.map(x => (x.turno === "T" ? "Tarde: " : "Mañana: ") + (x.s ? x.s.nombre : "sin sesión")).join(" · ");
+      hoy = `<div><div class="eyebrow">Hoy · ${DIA[dow]} ${fd(today)} · semana ${ti + 1}</div><h2>${dbl ? "Doble sesión" : (its[0].s ? esc(its[0].s.nombre) : "Sin sesión preparada")}</h2>${dbl ? `<div>${esc(dobles)}</div>` : ""}<div class="muted">${esc(ctxLine(c))}</div>${levelsSummary(today, ref.s)}</div>
+        <button class="btn primary" data-act="day" data-date="${today}">Ver sesión de hoy</button>`;
+    }
+  }
+  const strip = P.semanas.map((w, i) => `<button class="f-${w.f}${i === ti ? " now" : ""}${info[i].carga ? "" : " low"}" data-act="goto" data-i="${i}" title="Semana ${i + 1} · ${fd(addDays(P.inicio, i * 7))} · ${esc(info[i].label)} · ${esc(w.t)}" aria-label="Ir a la semana ${i + 1}: ${esc(info[i].label)}, ${esc(w.t)}">${info[i].bw === 1 && w.f !== "X" ? esc(info[i].label) : ""}</button>`).join("");
+  const legend = Object.keys(FASES).map(k => `<span class="f-${k}"><i></i>${FASES[k]}</span>`).join("") + `<span>Más claro: semana de recuperación o competición</span>`;
+  let weeks = "", lastM = -1;
+  P.semanas.forEach((w, i) => {
+    const mon = addDays(P.inicio, i * 7), m = D(mon).getUTCMonth();
+    if (m !== lastM) { weeks += `<h3 class="month">${MESL[m]} ${D(mon).getUTCFullYear()}</h3>`; lastM = m; }
+    let days = "";
+    for (let d = 1; d <= 5; d++) {
+      const date = addDays(mon, d - 1), its = daySessions(st.sesiones, st.cambios, date, d, w.f, info[i].label), dbl = its.length > 1;
+      const nom = dbl ? its.map(x => `<span class="dn"><b class="tn">${x.turno === "T" ? "T" : "M"}</b>${x.s ? esc(x.s.nombre) : "Sin sesión"}</span>`).join("")
+        : `<span class="dn">${its[0].s ? esc(its[0].s.nombre) : (its[0].manual ? "Sin sesión" : "—")}</span>`;
+      days += `<button class="day ${its.some(x => x.s) ? "has" : "empty"}${its.some(x => x.manual) ? " manual" : ""}${date === today ? " today" : ""}" data-act="day" data-date="${date}">
+        <span class="dl">${DIAC[d]} ${D(date).getUTCDate()}${dbl ? " · doble" : ""}</span>${nom}</button>`;
+    }
+    let ed = "";
+    if (st.editWeek === i) {
+      ed = `<div class="editor">
+        <div><label>Fase</label><div class="row" style="margin-top:5px">${Object.keys(FASES).map(k => `<button class="chip${w.f === k ? " on" : ""}" data-act="setf" data-i="${i}" data-v="${k}">${FASES[k]}</button>`).join("")}</div></div>
+        <div><label>Tipo de semana</label><div class="row" style="margin-top:5px">${Object.keys(TIPOS).map(k => `<button class="chip${w.t === k ? " on" : ""}" data-act="sett" data-i="${i}" data-v="${esc(k)}">${esc(k)} · ${pct(TIPOS[k])}</button>`).join("")}</div></div>
+        <div class="field"><label for="wn-${i}">Nota (torneo, tests, festivos…)</label><input type="text" id="wn-${i}" data-chg="wnote" data-i="${i}" value="${esc(w.n || "")}"></div>
+        <div><button class="btn sm" data-act="editw" data-i="${i}">Cerrar</button></div></div>`;
+    }
+    weeks += `<section class="wk f-${w.f}${i === ti ? " now" : ""}" id="w${i}">
+      <div class="wk-head"><span class="wk-n">S${i + 1}</span><span class="wk-d">${fd(mon)} – ${fd(addDays(mon, 6))}</span>
+      <button class="pill" data-act="editw" data-i="${i}" aria-label="Editar la semana ${i + 1}">${esc(info[i].label)} · ${esc(w.t)}</button>
+      ${w.n ? `<span class="wk-note">${esc(w.n)}</span>` : ""}</div>
+      <div class="days">${days}</div>${ed}</section>`;
+  });
+  return `<section class="card hoy">${hoy}</section>
+    <section class="card"><div class="eyebrow" style="margin-bottom:8px">Temporada · ${P.semanas.length} semanas · ${fd(P.inicio)} – ${fd(addDays(P.inicio, P.semanas.length * 7 - 1))}</div>
+      <div class="strip">${strip}</div><div class="legend">${legend}</div>
+      <div class="row" style="margin-top:10px"><button class="btn${st.mesoEdit ? " primary" : ""}" data-act="mesoedit" aria-expanded="${!!st.mesoEdit}">${st.mesoEdit ? "Cerrar editor de mesociclos" : "Editar mesociclos"}</button></div></section>
+    ${st.mesoEdit ? vMesos() : ""}
+    <p class="muted small" style="margin:0">Toca la etiqueta de color de una semana para cambiar su fase. Toca un día para ver la sesión o cambiarla.</p>
+    ${weeks}
+    <div class="row"><button class="btn" data-act="addweek">Añadir una semana al final</button><button class="btn" data-act="delweek">Quitar la última semana</button></div>`;
+}
+
+function nEx(s) { return (s.bloques || []).reduce((a, b) => a + (b.ejercicios || []).length, 0); }
+function vSesiones() {
+  const filt = ["", ...Object.keys(FASES)].map(k => `<button class="chip${st.filtro === k ? " on" : ""}" data-act="filtro" data-v="${k}">${k ? FASES[k] : "Todas"}</button>`).join("");
+  const list = st.sesiones.filter(s => !st.filtro || (s.fases || []).includes(st.filtro));
+  let body = "";
+  if (!st.sesiones.length) body = `<section class="card"><h2>Aún no tienes sesiones</h2><p class="muted">Prepara una sesión para cada día de la semana y cada fase. El calendario las colocará solo.</p><a class="btn primary" href="#crear" style="text-decoration:none">Crear la primera sesión</a></section>`;
+  else if (!list.length) body = `<p class="muted">No hay sesiones para esta fase.</p>`;
+  else for (let d = 0; d <= 5; d++) {
+    const ss = d === 0 ? list.filter(esRutina) : list.filter(s => s.dia === d && !esRutina(s)).sort((a, b) => sesTurno(a).localeCompare(sesTurno(b)) || String(a.nombre).localeCompare(String(b.nombre), "es"));
+    if (!ss.length) continue;
+    body += `<h3 class="dayhead">${d === 0 ? "Rutinas (no salen en el calendario)" : DIA[d]}</h3><div class="grid">` + ss.map(s => `<article class="card ses">
+      <h3>${esc(s.nombre)}</h3>
+      <div class="row">${(s.fases || []).map(f => `<span class="tag f-${f}">${FASES[f] || f}</span>`).join("")}${s.ejemplo ? `<span class="tag plain">Ejemplo</span>` : ""}${s.borrador ? `<span class="tag plain">Borrador</span>` : ""}<span class="tag plain">${s.individual === false ? "Conjunta" : "Individual"}</span>${sesTurno(s) === "T" ? `<span class="tag plain">Tarde</span>` : ""}${(s.mesos || []).length ? `<span class="tag plain">Solo ${esc(s.mesos.join(", "))}</span>` : ""}</div>
+      <div class="muted small">${nEx(s)} ejercicios</div>
+      <div class="row"><button class="btn sm" data-act="lib" data-id="${s.id}">Ver</button><button class="btn sm" data-act="edit" data-id="${s.id}">Editar</button><button class="btn sm" data-act="dup" data-id="${s.id}">Duplicar</button>
+      ${st.confirmDel === s.id ? `<button class="btn sm danger" data-act="del" data-id="${s.id}">Sí, borrar</button><button class="btn sm" data-act="nodel">No</button>` : `<button class="btn sm" data-act="askdel" data-id="${s.id}">Borrar</button>`}</div>
+    </article>`).join("") + `</div>`;
+  }
+  return `<div class="row" style="justify-content:space-between"><h2 style="font-size:30px">Mis sesiones</h2><a class="btn primary" href="#crear" data-act="new" style="text-decoration:none">Crear sesión</a></div>
+    <div class="row">${filt}</div>${body}`;
+}
+
+function libRows() {
+  const list = st.ejercicios.filter(e => !st.libCat || (e.cat || "Otros") === st.libCat).sort((a, b) => String(a.nombre).localeCompare(String(b.nombre), "es"));
+  if (!st.ejercicios.length) return `<p class="muted">La biblioteca está vacía. Añade tu primer ejercicio arriba.</p>`;
+  if (!list.length) return `<p class="muted">No hay ejercicios en esta categoría.</p>`;
+  return list.map(e => `<div class="lrow" data-name="${esc(norm(e.nombre))}">
+    <div class="lname"><strong>${esc(e.nombre)}</strong><span class="tag plain">${esc(e.cat || "Otros")}</span></div>
+    <div class="row">${okUrl(e.video) ? `<a class="btn sm primary" href="${esc(e.video.trim())}" target="_blank" rel="noopener">▶ Ver vídeo</a>` : `<a class="btn sm" href="${esc(ytSearch(e.nombre))}" target="_blank" rel="noopener">Buscar vídeo en YouTube</a>`}
+    <button class="btn sm" data-act="exedit" data-id="${e.id}">Editar</button>
+    ${st.exDel === e.id ? `<button class="btn sm danger" data-act="exdel" data-id="${e.id}">Sí, borrar</button><button class="btn sm" data-act="exnodel">No</button>` : `<button class="btn sm" data-act="exask" data-id="${e.id}">Borrar</button>`}</div></div>`).join("") + `<p class="muted" id="lib-none" hidden>Ningún ejercicio coincide con la búsqueda.</p>`;
+}
+function filterLib() {
+  const q = norm(st.libQ); let n = 0;
+  document.querySelectorAll(".lrow").forEach(r => { const hide = q && !r.dataset.name.includes(q); r.hidden = hide; if (!hide) n++; });
+  const none = $("#lib-none"); if (none) none.hidden = n > 0;
+}
+function refreshLib() { const el = $("#lib-list"); if (el) { el.innerHTML = libRows(); filterLib(); } }
+function vBiblioteca() {
+  const e = st.exEdit || { id: "", nombre: "", cat: "Fuerza", video: "" };
+  const cats = ["", ...CATS].map(c => `<button class="chip${st.libCat === c ? " on" : ""}" data-act="libcat" data-v="${esc(c)}">${c || "Todas"}</button>`).join("");
+  return `<h2 style="font-size:30px">Biblioteca de ejercicios</h2>
+    <section class="card blk">
+      <div class="eyebrow">${e.id ? "Editar ejercicio" : "Añadir ejercicio"}</div>
+      <div class="libform">
+        <div class="field"><label for="le-nombre">Nombre</label><input type="text" id="le-nombre" value="${esc(e.nombre)}"></div>
+        <div class="field"><label for="le-cat">Categoría</label><select id="le-cat">${CATS.map(c => `<option${(e.cat || "Otros") === c ? " selected" : ""}>${c}</option>`).join("")}</select></div>
+        <div class="field"><label for="le-video">Enlace del vídeo</label><input type="text" id="le-video" placeholder="https://www.youtube.com/shorts/…" value="${esc(e.video || "")}"></div>
+      </div>
+      ${st.exErr ? `<p class="err">${esc(st.exErr)}</p>` : ""}
+      <div class="row"><button class="btn primary" data-act="exsave">${e.id ? "Guardar cambios" : "Añadir a la biblioteca"}</button>${e.id ? `<button class="btn" data-act="excancel">Cancelar</button>` : ""}</div>
+    </section>
+    <div class="field"><label for="lib-q">Buscar</label><input type="text" id="lib-q" placeholder="Nombre del ejercicio" value="${esc(st.libQ)}"></div>
+    <div class="row">${cats}</div>
+    <p class="muted small" style="margin:0">Los vídeos se abren en YouTube. Los ejercicios que escribas al crear una sesión se añaden aquí solos.</p>
+    <div id="lib-list" class="llist">${libRows()}</div>`;
+}
+function slug(t) { return norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "ej"; }
+function emptyEx() { return { nombre: "", series: "", reps: "", carga: "", desc: "", pt: "", pc: "" }; }
+function descTxt(v) { v = String(v ?? "").trim(); if (!v) return ""; return /^\d+(?:[.,]\d+)?$/.test(v) ? v.replace(".", ",") + " min" : v; }
+function newDraft(dia, fase) {
+  return { id: "", nombre: "", dia: dia || 1, fases: [fase || "A"], bloques: [
+    { nombre: "Calentamiento", ajusta: false, rojo: true, ejercicios: [emptyEx()] },
+    { nombre: "Parte principal", ajusta: true, rojo: false, ejercicios: [emptyEx(), emptyEx(), emptyEx()] },
+    { nombre: "Vuelta a la calma", ajusta: false, rojo: true, ejercicios: [emptyEx()] }] };
+}
+function vCrear() {
+  const d = st.draft;
+  const labs = [...new Set(derive(st.plan ? st.plan.semanas : []).map(x => x.label))].filter(l => l !== "Transición" && d.fases.includes(l[0]));
+  const nb = d.bloques.length;
+  const blocks = d.bloques.map((b, bi) => `<section class="card blk" data-bi="${bi}">
+    <div class="blk-head"><span class="grip" draggable="true" data-grip="${bi}" title="Arrastra para mover el bloque" aria-hidden="true">⠿</span>
+      <button class="mv" data-act="mvblk" data-b="${bi}" data-v="-1"${bi === 0 ? " disabled" : ""} aria-label="Subir bloque">↑</button><button class="mv" data-act="mvblk" data-b="${bi}" data-v="1"${bi === nb - 1 ? " disabled" : ""} aria-label="Bajar bloque">↓</button><input type="text" id="b-${bi}-nombre" aria-label="Nombre del bloque" data-b="${bi}" data-k="nombre" value="${esc(b.nombre)}">
+      <label class="check"><input type="checkbox" id="b-${bi}-rj" data-b="${bi}" data-k="rojo"${esRojo(b) ? " checked" : ""}>También lo hacen en rojo</label>
+      <label class="check">Según el tipo de semana cambian <select id="b-${bi}-aj" data-b="${bi}" data-k="ajusta" style="width:auto">${[["", "nada"], ["series", "las series"], ["reps", "las repeticiones"]].map(o => `<option value="${o[0]}"${modoBloque(b) === o[0] ? " selected" : ""}>${o[1]}</option>`).join("")}</select></label>
+      <button class="btn sm" data-act="delblk" data-b="${bi}" style="margin-left:auto">Quitar bloque</button></div>
+    <div class="exh"><span>Ejercicio</span><span>Series</span><span>Reps</span><span>Carga</span><span>Descanso</span><span>Sube cada semana</span><span>Cuánto</span><span></span></div>
+    ${b.ejercicios.map((e, ei) => { const a = `data-b="${bi}" data-e="${ei}"`, id = `e-${bi}-${ei}`; return `<div class="ex">
+      <input type="text" id="${id}-nombre" ${a} data-k="nombre" list="lib" placeholder="Ejercicio" aria-label="Ejercicio" value="${esc(e.nombre)}">
+      <input type="text" id="${id}-series" ${a} data-k="series" placeholder="Series" aria-label="Series" inputmode="numeric" value="${esc(e.series)}">
+      <input type="text" id="${id}-reps" ${a} data-k="reps" placeholder="Reps" aria-label="Repeticiones o tiempo" value="${esc(e.reps)}">
+      <input type="text" id="${id}-carga" ${a} data-k="carga" placeholder="Carga" aria-label="Carga" value="${esc(e.carga)}">
+      <input type="text" id="${id}-desc" ${a} data-k="desc" placeholder="min" aria-label="Minutos de descanso" inputmode="decimal" value="${esc(e.desc || "")}">
+      <select id="${id}-pt" ${a} data-k="pt" aria-label="Qué sube cada semana">${[["", "Nada"], ["series", "Series"], ["reps", "Repeticiones"], ["carga", "Carga"]].map(o => `<option value="${o[0]}"${e.pt === o[0] ? " selected" : ""}>${o[1]}</option>`).join("")}</select>
+      <input type="text" id="${id}-pc" ${a} data-k="pc" placeholder="+" aria-label="Cuánto sube cada semana" inputmode="decimal" value="${esc(e.pc)}">
+      <button class="x" data-act="delex" ${a} aria-label="Quitar ejercicio">×</button></div>`; }).join("")}
+    <div><button class="btn sm" data-act="addex" data-b="${bi}">+ Ejercicio</button></div></section>`).join("");
+  return `<h2 style="font-size:30px">${d.id ? "Editar sesión" : "Crear sesión"}</h2>
+    <section class="card blk">
+      <div class="field"><label for="s-nombre">Nombre</label><input type="text" id="s-nombre" data-k="nombre" placeholder="Por ejemplo: Fuerza general A" value="${esc(d.nombre)}"></div>
+      <div><div class="eyebrow" style="margin-bottom:5px">Tipo</div><div class="row"><button class="chip${esRutina(d) ? "" : " on"}" data-act="stipo" data-v="">Sesión del calendario</button><button class="chip${d.rutinaArchivo || d.rutinaEstiramientos ? " on" : ""}" data-act="stipo" data-v="rut">Rutina (apartado Rutinas de la app)</button><button class="chip${d.rutinaRojo ? " on" : ""}" data-act="stipo" data-v="rojo">Rutina de Rojo</button></div></div>
+      ${esRutina(d) ? `<p class="hint" style="margin:0">${d.rutinaRojo ? "Rutina que ve la jugadora cuando su semáforo está en Rojo, en lugar de su sesión de fuerza." : "Rutina que la jugadora consulta cuando quiera en «Rutinas» de su app, con el vídeo de cada ejercicio (warm up, movilidad, estiramientos…)."} No sale en el calendario. Aquí puedes cambiar ejercicios, series, repeticiones o tiempo y descanso.</p>` : `
+      <div><div class="eyebrow" style="margin-bottom:5px">Día de la semana</div><div class="row">${[1, 2, 3, 4, 5].map(n => `<button class="chip${d.dia === n ? " on" : ""}" data-act="sdia" data-v="${n}">${DIA[n]}</button>`).join("")}</div></div>
+      <div><div class="eyebrow" style="margin-bottom:5px">Turno</div><div class="row"><button class="chip${d.turno !== "T" ? " on" : ""}" data-act="sturno" data-v="M">Mañana</button><button class="chip${d.turno === "T" ? " on" : ""}" data-act="sturno" data-v="T">Tarde (doble sesión)</button></div></div>
+      <div><div class="eyebrow" style="margin-bottom:5px">Fases en las que se usa</div><div class="row">${Object.keys(FASES).map(k => `<button class="chip${d.fases.includes(k) ? " on" : ""}" data-act="sfase" data-v="${k}">${FASES[k]}</button>`).join("")}</div></div>
+      ${labs.length ? `<div><div class="eyebrow" style="margin-bottom:5px">Solo en estos bloques (opcional)</div><div class="row">${labs.map(l => `<button class="chip${(d.mesos || []).includes(l) ? " on" : ""}" data-act="smeso" data-v="${l}">${l}</button>`).join("")}</div><p class="muted small" style="margin:5px 0 0">Sin marcar, se usa en todos los bloques de las fases elegidas. Sirve, por ejemplo, para las dobles sesiones de la pretemporada (A1).</p></div>` : ""}
+      <label class="check"><input type="checkbox" id="s-ind" data-k="individual"${d.individual !== false ? " checked" : ""}>Individualizable: cada jugador hace su nivel (verde, amarillo o rojo). Desmárcala en las sesiones conjuntas.</label>
+      <p class="muted small" style="margin:0">El calendario pondrá esta sesión todos los ${DIA[d.dia].toLowerCase()} de las fases marcadas. En «Sube cada semana» eliges qué aumenta en cada semana de carga del bloque y cuánto (por ejemplo, Carga y 2,5).</p>`}
+    </section>
+    ${blocks}
+    <datalist id="lib">${st.ejercicios.map(e => `<option value="${esc(e.nombre)}"></option>`).join("")}</datalist>
+    <div><button class="btn" data-act="addblk">+ Bloque</button></div>
+    ${st.err ? `<p class="err">${esc(st.err)}</p>` : ""}
+    <div class="row"><button class="btn primary" data-act="save">Guardar sesión</button><button class="btn" data-act="cancel">Cancelar</button></div>`;
+}
+
+function sesionHTML(s, ctx, lvl) {
+  lvl = lvl || "verde";
+  if (lvl === "torneo" || lvl === "descanso") return `<p class="muted">Este jugador no hace sesión este día (${NVL[lvl].toLowerCase()}).</p>`;
+  const v = applyLevel(applyProg(s, ctx), lvl);
+  const nota = lvl === "rojo" ? `<p class="muted small" style="margin:0">Nivel rojo: solo los bloques de movilidad, core y preventivo.</p>` : lvl === "amarillo" ? `<p class="muted small" style="margin:0">Nivel amarillo: volumen al 60 % en los bloques de trabajo (series o repeticiones, según el bloque).</p>` : "";
+  return nota + v.bloques.map(b => `<div><h3 class="bname">${esc(b.nombre)}</h3><div class="tw"><table>
+    <thead><tr><th>Ejercicio</th><th>Series × reps</th><th>Carga</th><th>Descanso</th></tr></thead><tbody>
+    ${b.ejercicios.map(e => { const le = findEj(e.nombre); return `<tr><td>${esc(e.nombre)}${le && okUrl(le.video) ? ` <a class="vid" href="${esc(le.video.trim())}" target="_blank" rel="noopener" aria-label="Ver vídeo de ${esc(e.nombre)}">▶ vídeo</a>` : ""}</td><td class="n">${esc([e.series, e.reps].filter(Boolean).join(" × ")) || "—"}${e.base && e.base !== [e.series, e.reps].filter(Boolean).join(" × ") ? ` <span class="muted small">(de ${esc(e.base)})</span>` : ""}</td><td class="n">${esc(e.carga) || "—"}</td><td class="n">${esc(descTxt(e.desc)) || "—"}</td></tr>`; }).join("")}
+    </tbody></table></div></div>`).join("");
+}
+function renderModal() {
+  const m = st.modal, dlg = $("#dlg"); let html = "";
+  const close = `<button class="btn sm" data-act="close">Cerrar</button>`;
+  if (m.kind === "day" && st.plan) {
+    const i = weekIndex(st.plan.inicio, m.date);
+    if (i < 0 || i >= st.plan.semanas.length) { closeModal(); return; }
+    const c = weekCtx(i), dow = D(m.date).getUTCDay();
+    const its = daySessions(st.sesiones, st.cambios, m.date, dow, c.w.f, c.label), dbl = its.length > 1;
+    const sorted = st.sesiones.filter(x => !esRutina(x)).slice().sort((a, b) => a.dia - b.dia || sesTurno(a).localeCompare(sesTurno(b)) || String(a.nombre).localeCompare(String(b.nombre), "es"));
+    const selFor = turno => {
+      const key = turno === "T" ? m.date + "|T" : m.date, cur = st.cambios[key] || "auto";
+      const auto = pickSession(st.sesiones, {}, m.date, dow, c.w.f, c.label, turno).s;
+      const opts = `<option value="auto"${cur === "auto" ? " selected" : ""}>Automática${auto ? " (" + esc(auto.nombre) + ")" : " (ninguna" + (turno === "T" ? "" : " preparada") + ")"}</option>` +
+        sorted.map(s => `<option value="${s.id}"${cur === s.id ? " selected" : ""}>${DIAC[s.dia]}${sesTurno(s) === "T" ? " tarde" : ""} · ${esc(s.nombre)}</option>`).join("") +
+        `<option value="none"${cur === "none" ? " selected" : ""}>Sin sesión ${turno === "T" ? "por la tarde" : "este día"}</option>`;
+      return `<div class="field"><label for="chg${turno === "T" ? "T" : ""}">${turno === "T" ? "Sesión de la tarde" : (dbl ? "Sesión de la mañana" : "Sesión de este día")}</label><select id="chg${turno === "T" ? "T" : ""}" data-chg="chg${turno === "T" ? "T" : ""}">${opts}</select></div>`;
+    };
+    let shownI = false, shownJ = false;
+    const secs = its.map(it => {
+      if (!it.s) return it.turno === "T" ? `<p class="muted">Has dejado la tarde sin sesión.</p><div class="row"><button class="btn sm" data-act="autoses" data-t="T">Deshacer</button></div>` : (it.manual ? `<p class="muted">Has dejado ${dbl ? "la mañana" : "este día"} sin sesión.</p><div class="row"><button class="btn sm" data-act="autoses" data-t="M">Deshacer</button></div>` : `<p class="muted">No hay ninguna sesión de ${DIA[dow].toLowerCase()} para ${FASES[c.w.f]}. Créala una vez y aparecerá en todas las semanas de esta fase.</p>`);
+      let lv = "";
+      if (it.s.individual === false) { if (!shownJ) { lv = levelsBlock(m, it.s); shownJ = true; } } else if (!shownI) { lv = levelsBlock(m, it.s); shownI = true; }
+      const tq = it.turno === "T" ? "de la tarde" : (dbl ? "de la mañana" : "de este día");
+      return (dbl ? `<h3 class="turno">${it.turno === "T" ? "Tarde" : "Mañana"} · ${esc(it.s.nombre)}</h3>` : "") + lv + sesionHTML(it.s, c, viewLevel(m, it.s)) + `<div class="row"><button class="btn" data-act="edit" data-id="${it.s.id}">Editar esta sesión</button><button class="btn danger" data-act="rmses" data-t="${it.turno}">Quitar la sesión ${tq}</button>${it.manual ? `<button class="btn" data-act="autoses" data-t="${it.turno}">Volver a la automática</button>` : ""}</div><p class="muted small" style="margin:0">Quitar solo afecta a este día. La sesión sigue en Mis sesiones.</p>`;
+    }).join("");
+    html = `<div class="dlg-top"><div><div class="eyebrow">${DIA[dow]} ${fd(m.date)} · semana ${i + 1}</div><h2>${dbl ? "Doble sesión" : (its[0].s ? esc(its[0].s.nombre) : "Sin sesión")}</h2><div class="muted small">${esc(ctxLine(c))}</div></div>${close}</div>
+      ${secs}
+      ${selFor("M")}
+      ${dbl || m.addT ? selFor("T") : `<div><button class="btn sm" data-act="addT">+ Sesión de tarde</button></div>`}
+      ${its[0].s ? "" : `<div class="row"><button class="btn primary" data-act="newfor" data-dia="${dow}" data-fase="${c.w.f}">Crear sesión para este día</button></div>`}`;
+  } else if (m.kind === "lib") {
+    const s = st.sesiones.find(x => x.id === m.id);
+    if (!s) { st.modal = null; if (dlg.open) dlg.close(); return; }
+    html = `<div class="dlg-top"><div><div class="eyebrow">${DIA[s.dia]} · ${(s.fases || []).map(f => FASES[f]).join(", ")}</div><h2>${esc(s.nombre)}</h2></div>${close}</div>
+      <div><div class="eyebrow" style="margin-bottom:5px">Ver como en la semana de carga</div><div class="row">${[0, 1, 2, 3].map(k => `<button class="chip${m.k === k ? " on" : ""}" data-act="libk" data-v="${k}">${k + 1}</button>`).join("")}</div></div>
+      ${sesionHTML(s, { k: m.k, factor: 1 })}
+      <div class="row"><button class="btn" data-act="edit" data-id="${s.id}">Editar</button></div>`;
+  }
+  $("#dlg-in").innerHTML = html;
+  if (!dlg.open) dlg.showModal();
+}
+function closeModal() { st.modal = null; const d = $("#dlg"); if (d.open) d.close(); }
+
+/* ---------- acciones ---------- */
+function newId() { return "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function go(v) { if (location.hash === "#" + v) route(); else location.hash = v; }
+
+document.addEventListener("click", async ev => {
+  if (ev.target === $("#dlg")) { closeModal(); return; }
+  const el = ev.target.closest("[data-act]"); if (!el) return;
+  const a = el.dataset.act, i = Number(el.dataset.i), P = st.plan, d = st.draft;
+  switch (a) {
+    case "goto": { const t = document.getElementById("w" + i); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); break; }
+    case "editw": st.editWeek = st.editWeek === i ? -1 : i; render(); break;
+    case "setf": P.semanas[i].f = el.dataset.v; if (el.dataset.v === "X") P.semanas[i].t = "Transición"; savePlan(); break;
+    case "sett": P.semanas[i].t = el.dataset.v; savePlan(); break;
+    case "addweek": { const l = P.semanas[P.semanas.length - 1]; P.semanas.push({ f: l ? l.f : "A", t: "Carga", n: "" }); savePlan(); break; }
+    case "delweek": if (P.semanas.length > 1) { P.semanas.pop(); savePlan(); } break;
+    case "newseason": {
+      const ini = $("#ns-inicio").value, n = Math.max(1, Math.min(60, parseInt($("#ns-n").value, 10) || 0));
+      if (!ini) break;
+      st.plan = { inicio: mondayOf(ini), semanas: Array.from({ length: n }, () => ({ f: "A", t: "Carga", n: "" })) }; savePlan(); break;
+    }
+    case "day": st.modal = { kind: "day", date: el.dataset.date }; renderModal(); break;
+    case "lib": st.modal = { kind: "lib", id: el.dataset.id, k: 0 }; renderModal(); break;
+    case "libk": st.modal.k = Number(el.dataset.v); renderModal(); break;
+    case "close": closeModal(); break;
+    case "libcat": st.libCat = el.dataset.v; render(); break;
+    case "exedit": { const e = st.ejercicios.find(x => x.id === el.dataset.id); if (e) { st.exEdit = clone(e); st.exErr = ""; render(); window.scrollTo({ top: 0 }); } break; }
+    case "excancel": st.exEdit = null; st.exErr = ""; render(); break;
+    case "exask": st.exDel = el.dataset.id; refreshLib(); break;
+    case "exnodel": st.exDel = ""; refreshLib(); break;
+    case "exdel": st.exDel = ""; delEjercicio(el.dataset.id); break;
+    case "exsave": {
+      const nombre = $("#le-nombre").value.trim(), cat = $("#le-cat").value, video = $("#le-video").value.trim();
+      const cur = st.exEdit || {};
+      st.exEdit = { ...cur, nombre, cat, video };
+      if (!nombre) { st.exErr = "Escribe el nombre del ejercicio."; render(); break; }
+      if (video && !okUrl(video)) { st.exErr = "El enlace del vídeo tiene que empezar por https://"; render(); break; }
+      const dup = findEj(nombre);
+      if (dup && dup.id !== cur.id) { st.exErr = "Ya hay un ejercicio con ese nombre."; render(); break; }
+      let id = cur.id; if (!id) { id = slug(nombre); while (st.ejercicios.some(x => x.id === id)) id += "-2"; }
+      saveEjercicio({ id, nombre, cat, video }); st.exEdit = null; st.exErr = ""; render(); break;
+    }
+    case "exportar": {
+      const docs = Object.keys(st.raw || {}).sort().map(p => ({ path: p, data: st.raw[p] }));
+      st.expTxt = JSON.stringify({ bsa: 1, docs }); render();
+      const t = $("#exp-t"); let ok = false;
+      try { await navigator.clipboard.writeText(st.expTxt); ok = true; } catch (e) { if (t) { t.focus(); t.select(); } }
+      const m = $("#exp-ok"); if (m) m.textContent = ok ? docs.length + " datos copiados. Pégalos en la web nueva." : "Copia el texto de abajo (ya está seleccionado).";
+      break;
+    }
+    case "importar": {
+      const m = $("#imp-ok"); let o;
+      try { o = JSON.parse($("#imp-t").value); if (!o || !Array.isArray(o.docs)) throw 0; } catch (e) { m.textContent = "Ese texto no son datos de la web antigua."; break; }
+      m.textContent = "Importando…";
+      try { await window.LA_BACKEND.importDocs(o.docs); st.impMsg = o.docs.length + " datos importados."; st.tokens = undefined; render(); }
+      catch (e) { st.impMsg = "No se ha podido importar. Inténtalo otra vez."; render(); }
+      break;
+    }
+    case "mklink": {
+      if ((st.tokens || []).some(x => x.jugador === el.dataset.id) && !confirmLink(el)) break;
+      try { const tok = await window.LA_BACKEND.newToken(el.dataset.id); st.tokens = (st.tokens || []).filter(x => x.jugador !== el.dataset.id).concat({ token: tok, jugador: el.dataset.id }); render(); }
+      catch (e) { st.lkMsg = "No se ha podido crear el enlace."; render(); }
+      break;
+    }
+    case "cplink": { const m = $("#lk-ok"); try { await navigator.clipboard.writeText(el.dataset.v); st.lkMsg = "Enlace copiado."; } catch (e) { st.lkMsg = "Selecciona el enlace y cópialo."; } if (m) m.textContent = st.lkMsg; break; }
+    case "logout": window.LA_BACKEND.logout(); break;
+    case "addpj": { const nombre = $("#pj-new").value.trim(); if (!nombre) break; let id = slug(nombre); while (st.jugadores.some(x => x.id === id)) id += "-2"; const j = { id, nombre, orden: st.jugadores.length, torneos: [] }; st.jugadores.push(j); savePlayer(j); render(); break; }
+    case "addt": { const j = st.jugadores.find(x => x.id === el.dataset.id); if (j) { j.torneos.push({ ini: todayISO(), fin: addDays(todayISO(), 6), nombre: "" }); savePlayer(j); render(); } break; }
+    case "delt": { const j = st.jugadores.find(x => x.id === el.dataset.id); if (j) { j.torneos.splice(Number(el.dataset.ti), 1); savePlayer(j); render(); } break; }
+    case "pjficha": st.pjOpen = st.pjOpen === el.dataset.id ? "" : el.dataset.id; render(); break;
+    case "addl": { const j = st.jugadores.find(x => x.id === el.dataset.id); if (j) { j.lesiones = j.lesiones || []; j.lesiones.push({ zona: "", fecha: "", estado: "Activa", nota: "" }); savePlayer(j); render(); } break; }
+    case "dell": { const j = st.jugadores.find(x => x.id === el.dataset.id); if (j && j.lesiones) { j.lesiones.splice(Number(el.dataset.li), 1); savePlayer(j); render(); } break; }
+    case "pjask": st.pjDel = el.dataset.id; render(); break;
+    case "pjno": st.pjDel = ""; render(); break;
+    case "pjdel": st.pjDel = ""; delPlayer(el.dataset.id); break;
+    case "yo": setYo(el.dataset.id); st.pday = ""; st.wf = null; st.wEdit = false; st.wErr = ""; render(); window.scrollTo({ top: 0 }); break;
+    case "verapp": setYo(el.dataset.id); st.pday = ""; st.wf = null; st.wEdit = false; st.pTab = ""; st.pRut = ""; st.pWeek = 0; go("app"); window.scrollTo({ top: 0 }); break;
+    case "pday": { const v = Number(el.dataset.v); st.pday = v === 0 ? "" : addDays(st.pday || todayISO(), v); if (st.pday === todayISO()) st.pday = ""; st.wf = null; st.wEdit = false; st.wErr = ""; render(); break; }
+    case "wv": st.wf = st.wf || {}; st.wf[el.dataset.k] = Number(el.dataset.v); keepW(); render(); break;
+    case "wmol": st.wf = st.wf || {}; keepW(); st.wf.molestia = el.dataset.v === "1"; if (!st.wf.molestia) delete st.wf.zona; render(); break;
+    case "wedit": { const r = regOf(st.yo, st.pday || todayISO()); st.wf = clone(r.wellness || {}); st.wEdit = true; render(); break; }
+    case "wcancel": st.wf = null; st.wEdit = false; st.wErr = ""; render(); break;
+    case "wsave": {
+      keepW(); const f = st.wf || {};
+      if (WITEMS.some(([k]) => !f[k])) { st.wErr = "Contesta las cuatro preguntas."; render(); break; }
+      const r = clone(regOf(st.yo, st.pday || todayISO())); const w = { ...f }; if (!w.molestia) { delete w.molestia; delete w.zona; } if (!w.horas) delete w.horas;
+      r.wellness = w; saveReg(r); st.wf = null; st.wEdit = false; st.wErr = ""; render(); break;
+    }
+    case "splash": try { localStorage.setItem("la-splash", todayISO() + "|" + (st.yo || "")); } catch (e) { } st.splashOff = todayISO(); render(); window.scrollTo({ top: 0 }); break;
+    case "ptab": st.pTab = el.dataset.v; st.pRut = ""; st.pWeek = 0; st.ptErr = ""; render(); window.scrollTo({ top: 0 }); break;
+    case "prut": st.pRut = el.dataset.id; render(); window.scrollTo({ top: 0 }); break;
+    case "pweek": st.pWeek = (st.pWeek || 0) + Number(el.dataset.v); render(); break;
+    case "ptdel": {
+      const j = st.jugadores.find(x => x.id === st.yo); if (!j) break;
+      if (window.LA_BACKEND && window.LA_BACKEND.player) { try { await window.LA_BACKEND.torneo("del", { id: el.dataset.id }); } catch (e) { st.note = "No se ha podido quitar el torneo."; } render(); break; }
+      j.torneos = (j.torneos || []).filter(x => !(x.porJugador && x.id === el.dataset.id)); savePlayer(j); render(); break;
+    }
+    case "ptadd": {
+      const j = st.jugadores.find(x => x.id === st.yo); if (!j) break;
+      const t = { ini: $("#pt-i").value, fin: $("#pt-f").value, nombre: $("#pt-n").value.trim().slice(0, 80), importancia: $("#pt-p").value === "principal" ? "principal" : "secundario" };
+      st.ptf = t;
+      if (!t.ini || !t.fin || t.fin < t.ini || (D(t.fin) - D(t.ini)) / 864e5 > 30 || t.fin < addDays(todayISO(), -1)) { st.ptErr = "No se ha podido guardar el torneo. Revisa las fechas."; render(); break; }
+      st.ptErr = "";
+      if (window.LA_BACKEND && window.LA_BACKEND.player) { try { await window.LA_BACKEND.torneo("add", t); st.ptf = null; } catch (e) { st.ptErr = "No se ha podido guardar el torneo. Revisa las fechas."; } render(); break; }
+      j.torneos = j.torneos || []; j.torneos.push({ ...t, id: "pj" + Date.now().toString(36), porJugador: true, creado: todayISO() }); st.ptf = null; savePlayer(j); render(); break;
+    }
+    case "seedbsa": {
+      st.seedMsg = "Copiando…"; render();
+      try { const o = await fetch("seed.json", { cache: "no-store" }).then(r => r.json()); await window.LA_BACKEND.importDocs(o.docs); st.seedMsg = ""; st.note = ""; }
+      catch (e) { st.seedMsg = "No se ha podido copiar. Inténtalo otra vez."; }
+      render(); break;
+    }
+    case "pjlang": { const j = st.jugadores.find(x => x.id === el.dataset.id); if (j) { if (el.dataset.v === "en") j.idioma = "en"; else delete j.idioma; savePlayer(j); render(); } break; }
+    case "stipo": { const v = el.dataset.v; delete d.rutinaRojo; delete d.rutinaArchivo; delete d.rutinaEstiramientos; if (v === "rut") d.rutinaArchivo = true; if (v === "rojo") d.rutinaRojo = true; render(); break; }
+    case "wdesb": { const t = todayISO(), r = clone(regOf(el.dataset.id, t)); if (r.desbloq) delete r.desbloq; else r.desbloq = true; saveReg(r); render(); break; }
+    case "sit": { const r = clone(regOf(st.yo, st.pday || todayISO())); r.situacion = el.dataset.v; saveReg(r); render(); break; }
+    case "rpe": { const r = clone(regOf(st.yo, st.pday || todayISO())); r.rpe = r.rpe || {}; const t = el.dataset.t; const inp = document.getElementById("min-" + t); r.rpe[t] = { ...(r.rpe[t] || {}), rpe: Number(el.dataset.v), min: Number(inp && inp.value) || (r.rpe[t] || {}).min || 60 }; saveReg(r); render(); break; }
+    case "cgask": st.cgReset = true; render(); break;
+    case "cgfor": st.cgWho = el.dataset.id; st.cgClear = false; go("cargas"); window.scrollTo({ top: 0 }); break;
+    case "cgwho": st.cgWho = el.dataset.id; st.cgClear = false; render(); break;
+    case "cgclask": st.cgClear = true; render(); break;
+    case "cgmeso": st.cgMeso = el.dataset.v; render(); break;
+    case "cgejall": { const j = st.jugadores.find(x => x.id === st.cgWho), src = j && (j.cargasEj || {})[el.dataset.v]; if (src) { mesoLabels().forEach(l => { if (l === el.dataset.v) return; j.cargasEj[l] = { ...(j.cargasEj[l] || {}) }; Object.keys(src).forEach(k => { j.cargasEj[l][k] = { ...(j.cargasEj[l][k] || {}), ...clone(src[k]) }; }); }); savePlayer(j); st.note = ""; } render(); break; }
+    case "cgejclear": { const j = st.jugadores.find(x => x.id === st.cgWho); if (j && j.cargasEj) { delete j.cargasEj[el.dataset.v]; if (!Object.keys(j.cargasEj).length) delete j.cargasEj; savePlayer(j); } render(); break; }
+    case "cgclno": st.cgClear = false; render(); break;
+    case "cgclear": { const j = st.jugadores.find(x => x.id === st.cgWho); st.cgClear = false; if (j) { delete j.cargas; savePlayer(j); } render(); break; }
+    case "cgno": st.cgReset = false; render(); break;
+    case "cgreset": st.cgReset = false; st.cargas = null; enqueue(() => st.db.doc("config/fuerza").delete()); render(); break;
+    case "mbopen": st.mbOpen = st.mbOpen === el.dataset.id ? "" : el.dataset.id; render(); break;
+    case "mbadd": { const j = st.jugadores.find(x => x.id === el.dataset.id); if (j) { j.microbloques = j.microbloques || []; j.microbloques.push({ nombre: "", dias: [], nota: "", ejercicios: [{ nombre: "", series: "", reps: "", nota: "" }] }); savePlayer(j); render(); } break; }
+    case "mbdel": { const j = st.jugadores.find(x => x.id === el.dataset.id); if (j && j.microbloques) { j.microbloques.splice(Number(el.dataset.mi), 1); savePlayer(j); render(); } break; }
+    case "mbaddex": { const j = st.jugadores.find(x => x.id === el.dataset.id), m = j && (j.microbloques || [])[Number(el.dataset.mi)]; if (m) { m.ejercicios = m.ejercicios || []; m.ejercicios.push({ nombre: "", series: "", reps: "", nota: "" }); savePlayer(j); render(); } break; }
+    case "mbdelex": { const j = st.jugadores.find(x => x.id === el.dataset.id), m = j && (j.microbloques || [])[Number(el.dataset.mi)]; if (m) { m.ejercicios.splice(Number(el.dataset.ei), 1); savePlayer(j); render(); } break; }
+    case "mbdia": { const j = st.jugadores.find(x => x.id === el.dataset.id), m = j && (j.microbloques || [])[Number(el.dataset.mi)]; if (m) { const v = Number(el.dataset.v), cur = m.dias || []; m.dias = (cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v]).sort(); savePlayer(j); render(); } break; }
+    case "mesoedit": st.mesoEdit = !st.mesoEdit; st.mDel = -1; render(); break;
+    case "mmv": { const mi = Number(el.dataset.mi), to = mi + Number(el.dataset.v), bl = bloquesDe(st.plan.semanas); if (to >= 0 && to < bl.length) setBloques(moverBloque(bl, mi, to)); break; }
+    case "mwk": { const mi = Number(el.dataset.mi), bl = bloquesDe(st.plan.semanas), b = bl[mi]; if (!b) break; if (el.dataset.v === "1") b.semanas.push({ t: tipoNuevo(b.f, b.semanas.length) }); else if (b.semanas.length > 1) b.semanas.pop(); setBloques(bl); break; }
+    case "madd": { const mi = Number(el.dataset.mi), bl = bloquesDe(st.plan.semanas), f = (bl[mi + 1] || {}).f === "A" ? "T" : "A"; bl.splice(mi + 1, 0, nuevoBloque(f)); setBloques(bl); break; }
+    case "maddend": { const bl = bloquesDe(st.plan.semanas); bl.push(nuevoBloque(el.dataset.v)); setBloques(bl); break; }
+    case "mask": st.mDel = Number(el.dataset.mi); render(); break;
+    case "mno": st.mDel = -1; render(); break;
+    case "mdel": { const bl = bloquesDe(st.plan.semanas); if (bl.length > 1) { bl.splice(Number(el.dataset.mi), 1); setBloques(bl); } break; }
+    case "filtro": st.filtro = el.dataset.v; render(); break;
+    case "askdel": st.confirmDel = el.dataset.id; render(); break;
+    case "nodel": st.confirmDel = ""; render(); break;
+    case "del": st.confirmDel = ""; delSesion(el.dataset.id); break;
+    case "dup": { const s = st.sesiones.find(x => x.id === el.dataset.id); if (s) { const c = clone(s); c.id = newId(); c.nombre = s.nombre + " (copia)"; delete c.ejemplo; saveSesion(c); render(); } break; }
+    case "new": st.draft = newDraft(); st.err = ""; break;
+    case "newfor": st.draft = newDraft(Number(el.dataset.dia), el.dataset.fase); st.err = ""; closeModal(); go("crear"); break;
+    case "edit": { const s = st.sesiones.find(x => x.id === el.dataset.id); if (s) { st.draft = clone(s); st.draft.bloques = st.draft.bloques || []; st.draft.fases = st.draft.fases || []; st.err = ""; closeModal(); go("crear"); } break; }
+    case "sdia": d.dia = Number(el.dataset.v); render(); break;
+    case "sturno": if (el.dataset.v === "T") d.turno = "T"; else delete d.turno; render(); break;
+    case "smeso": { const v = el.dataset.v, cur = d.mesos || []; d.mesos = cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v]; render(); break; }
+    case "addT": st.modal.addT = true; renderModal(); break;
+    case "rmses": case "autoses": {
+      if (!st.modal || !st.plan) break;
+      const t = el.dataset.t === "T" ? "T" : "M", date = st.modal.date, key = t === "T" ? date + "|T" : date;
+      const i = weekIndex(st.plan.inicio, date), c = weekCtx(i), dow = D(date).getUTCDay();
+      const auto = pickSession(st.sesiones, {}, date, dow, c.w.f, c.label, t).s;
+      if (a === "autoses" || !auto) delete st.cambios[key]; else st.cambios[key] = "none";
+      if (t === "T" && !auto) st.modal.addT = false;
+      saveCambios(); break;
+    }
+    case "sfase": { const v = el.dataset.v; d.fases = d.fases.includes(v) ? d.fases.filter(x => x !== v) : [...d.fases, v]; render(); break; }
+    case "addex": d.bloques[Number(el.dataset.b)].ejercicios.push(emptyEx()); render(); break;
+    case "delex": d.bloques[Number(el.dataset.b)].ejercicios.splice(Number(el.dataset.e), 1); render(); break;
+    case "addblk": d.bloques.push({ nombre: "Bloque nuevo", ajusta: false, rojo: false, ejercicios: [emptyEx()] }); render(); break;
+    case "mvblk": { const b = Number(el.dataset.b), t = b + Number(el.dataset.v); if (t >= 0 && t < d.bloques.length) { const [x] = d.bloques.splice(b, 1); d.bloques.splice(t, 0, x); render(); } break; }
+    case "delblk": d.bloques.splice(Number(el.dataset.b), 1); render(); break;
+    case "cancel": st.draft = null; st.err = ""; go("sesiones"); break;
+    case "save": {
+      const s = clone(d);
+      s.nombre = s.nombre.trim();
+      s.bloques = s.bloques.map(b => ({ ...b, ejercicios: b.ejercicios.filter(e => e.nombre.trim()) })).filter(b => b.ejercicios.length);
+      if (!s.nombre) { st.err = "Ponle un nombre a la sesión."; render(); break; }
+      if (!s.fases.length) { st.err = "Marca al menos una fase."; render(); break; }
+      if (!s.bloques.length) { st.err = "Añade al menos un ejercicio con nombre."; render(); break; }
+      if (!s.id) s.id = newId();
+      delete s.ejemplo; delete s.borrador;
+      if (s.turno !== "T") delete s.turno;
+      if (!s.mesos || !s.mesos.length) delete s.mesos;
+      const seen = new Set();
+      s.bloques.forEach(b => b.ejercicios.forEach(e => { e.nombre = e.nombre.trim(); const n = norm(e.nombre); if (!findEj(e.nombre) && !seen.has(n)) { seen.add(n); let id = slug(e.nombre); while (st.ejercicios.some(x => x.id === id)) id += "-2"; saveEjercicio({ id, nombre: e.nombre, cat: "Otros", video: "" }); } }));
+      saveSesion(s); st.draft = null; st.err = ""; go("sesiones"); break;
+    }
+  }
+});
+document.addEventListener("input", ev => {
+  if (ev.target.id === "lib-q") { st.libQ = ev.target.value; filterLib(); return; }
+  const el = ev.target, k = el.dataset.k; if (!k || !st.draft || st.view !== "crear") return;
+  const val = el.type === "checkbox" ? el.checked : el.value;
+  if (el.dataset.e !== undefined) st.draft.bloques[Number(el.dataset.b)].ejercicios[Number(el.dataset.e)][k] = val;
+  else if (el.dataset.b !== undefined) st.draft.bloques[Number(el.dataset.b)][k] = val;
+  else st.draft[k] = val;
+});
+document.addEventListener("change", ev => {
+  const el = ev.target, c = el.dataset.chg; if (!c) return;
+  if (c === "who" && st.modal) { st.modal.who = el.value; renderModal(); return; }
+  if (c === "nv" && st.modal) { const k = st.modal.date + "_" + el.dataset.id; if (el.value === "auto") delete st.niveles[k]; else st.niveles[k] = el.value; saveCambios(); return; }
+  if (c === "pj") {
+    const j = st.jugadores.find(x => x.id === el.dataset.id); if (!j) return;
+    const k = el.dataset.k, v = el.value.trim();
+    if (el.dataset.ti !== undefined) { const t = j.torneos[Number(el.dataset.ti)]; if (!t) return; t[k] = v; if (t.ini && t.fin && t.fin < t.ini) { if (k === "ini") t.fin = t.ini; else t.ini = t.fin; savePlayer(j); render(); return; } }
+    else if (el.dataset.li !== undefined) { const l = (j.lesiones || [])[Number(el.dataset.li)]; if (!l) return; l[k] = v; }
+    else if (el.dataset.prof) { if (!v) delete j[k]; else j[k] = v; }
+    else { if (!v) { render(); return; } j[k] = v; }
+    savePlayer(j); const sm = document.getElementById("sum-" + j.id); if (sm) sm.innerHTML = sumPlayer(j); return;
+  }
+  if (c === "mt") { const bl = bloquesDe(st.plan.semanas), b = bl[Number(el.dataset.mi)]; if (b) { b.semanas[Number(el.dataset.wi)].t = el.value; setBloques(bl); } return; }
+  if (c === "mf") { const bl = bloquesDe(st.plan.semanas), b = bl[Number(el.dataset.mi)]; if (b) { const old = b.f; b.f = el.value; if (b.f !== old) b.semanas = b.semanas.map((w, i) => ({ t: tipoNuevo(b.f, i) })); setBloques(bl); } return; }
+  if (c === "pinicio") { if (el.value) { st.plan.inicio = mondayOf(el.value); savePlan(); } return; }
+  if (c === "kg") { const r = clone(regOf(st.yo, st.pday || todayISO())); r.kg = r.kg || {}; const v = el.value.trim().replace(",", "."); if (v) r.kg[el.dataset.key] = v; else delete r.kg[el.dataset.key]; saveReg(r); return; }
+  if (c === "rmin") { const r = clone(regOf(st.yo, st.pday || todayISO())); r.rpe = r.rpe || {}; const t = el.dataset.t; r.rpe[t] = { ...(r.rpe[t] || {}), min: Number(el.value) || 60 }; saveReg(r); if (r.rpe[t].rpe !== undefined) render(); return; }
+  if (c === "mdone") { const r = clone(regOf(st.yo, st.pday || todayISO())); r.micro = r.micro || {}; if (el.checked) r.micro[el.dataset.mi] = true; else delete r.micro[el.dataset.mi]; saveReg(r); return; }
+  if (c === "cge" && st.cgWho) {
+    const j = st.jugadores.find(x => x.id === st.cgWho); if (!j) return;
+    const m = el.dataset.m, key = el.dataset.key, k = el.dataset.k, v = el.value.trim().replace(k === "kg" ? "," : "\u0000", k === "kg" ? "." : "\u0000");
+    const all = j.cargasEj = j.cargasEj || {}, mm = all[m] = all[m] || {}, p = mm[key] = mm[key] || {};
+    if (v) p[k] = v; else delete p[k];
+    if (k === "sust" && v && !findEj(v)) { let id = slug(v); while (st.ejercicios.some(x => x.id === id)) id += "-2"; saveEjercicio({ id, nombre: v, cat: "Fuerza", video: "" }); }
+    if (!Object.keys(p).length) delete mm[key];
+    if (!Object.keys(mm).length) delete all[m];
+    if (!Object.keys(all).length) delete j.cargasEj;
+    el.classList.toggle("pers", !!v); savePlayer(j); return;
+  }
+  if (c === "cg" && st.cgWho) {
+    const j = st.jugadores.find(x => x.id === st.cgWho); if (!j) return;
+    const o = j.cargas = j.cargas || {}, g = el.dataset.g, t = el.dataset.t, k = el.dataset.k, v = el.value.trim();
+    if (t === "core") { o.core = o.core || {}; if (v) o.core[g] = v; else delete o.core[g]; }
+    else if (t === "pot") { o.pot = o.pot || {}; o.pot[g] = o.pot[g] || {}; if (v) o.pot[g][k] = v; else delete o.pot[g][k]; }
+    else { o.tabla = o.tabla || {}; o.tabla[g] = o.tabla[g] || {}; o.tabla[g][t] = o.tabla[g][t] || {}; if (v) o.tabla[g][t][k] = v; else delete o.tabla[g][t][k]; }
+    if (!tienePersonal(o)) delete j.cargas;
+    el.classList.toggle("pers", !!v); savePlayer(j); return;
+  }
+  if (c === "cg") {
+    const cfg = cargasCfg(st.cargas), g = el.dataset.g, t = el.dataset.t, k = el.dataset.k, v = el.value.trim();
+    if (t === "core") cfg.core[g] = v; else if (t === "pot") { cfg.pot[g] = cfg.pot[g] || {}; cfg.pot[g][k] = v; } else cfg.tabla[g][t][k] = v;
+    st.cargas = cfg; const body = clone(cfg); enqueue(() => st.db.doc("config/fuerza").set(body)); return;
+  }
+  if (c === "mb") {
+    const j = st.jugadores.find(x => x.id === el.dataset.id), m = j && (j.microbloques || [])[Number(el.dataset.mi)]; if (!m) return;
+    if (el.dataset.ei !== undefined) { const e = (m.ejercicios || [])[Number(el.dataset.ei)]; if (!e) return; e[el.dataset.k] = el.value.trim(); }
+    else m[el.dataset.k] = el.value.trim();
+    savePlayer(j); return;
+  }
+  if (c === "wnote") { st.plan.semanas[Number(el.dataset.i)].n = el.value.trim(); savePlan(); }
+  if ((c === "chg" || c === "chgT") && st.modal) { const k = c === "chgT" ? st.modal.date + "|T" : st.modal.date; if (el.value === "auto") delete st.cambios[k]; else st.cambios[k] = el.value; saveCambios(); }
+});
+$("#dlg").addEventListener("close", () => { st.modal = null; });
+function keepW() { st.wf = st.wf || {}; const h = $("#w-horas"), z = $("#w-zona"); if (h) st.wf.horas = h.value.trim(); if (z) st.wf.zona = z.value.trim(); }
+document.addEventListener("focusout", () => { setTimeout(() => { if (st.dirty && !typing()) { st.dirty = false; render(); } }, 0); });
+/* Arrastrar bloques en el editor */
+let dragB = -1;
+function clearDrop() { document.querySelectorAll(".blk.drop-before,.blk.drop-after,.blk.dragging").forEach(x => x.classList.remove("drop-before", "drop-after", "dragging")); }
+function dropPos(sec, y) { const r = sec.getBoundingClientRect(); return y < r.top + r.height / 2 ? "before" : "after"; }
+document.addEventListener("dragstart", ev => {
+  const g = ev.target.closest && ev.target.closest("[data-grip]"); if (!g || !st.draft) return;
+  dragB = Number(g.dataset.grip); const sec = g.closest(".blk");
+  ev.dataTransfer.effectAllowed = "move"; ev.dataTransfer.setData("text/plain", String(dragB));
+  if (sec) { ev.dataTransfer.setDragImage(sec, 20, 20); setTimeout(() => sec.classList.add("dragging"), 0); }
+});
+document.addEventListener("dragover", ev => {
+  if (dragB < 0) return; const sec = ev.target.closest && ev.target.closest(".blk[data-bi]"); if (!sec) return;
+  ev.preventDefault(); ev.dataTransfer.dropEffect = "move";
+  const pos = dropPos(sec, ev.clientY);
+  document.querySelectorAll(".blk.drop-before,.blk.drop-after").forEach(x => { if (x !== sec) x.classList.remove("drop-before", "drop-after"); });
+  sec.classList.toggle("drop-before", pos === "before"); sec.classList.toggle("drop-after", pos === "after");
+});
+document.addEventListener("drop", ev => {
+  if (dragB < 0 || !st.draft) return; const sec = ev.target.closest && ev.target.closest(".blk[data-bi]");
+  if (sec) {
+    ev.preventDefault();
+    let to = Number(sec.dataset.bi) + (dropPos(sec, ev.clientY) === "after" ? 1 : 0);
+    if (to > dragB) to--;
+    if (to !== dragB) { const [x] = st.draft.bloques.splice(dragB, 1); st.draft.bloques.splice(to, 0, x); }
+  }
+  dragB = -1; clearDrop(); render();
+});
+document.addEventListener("dragend", () => { if (dragB >= 0) { dragB = -1; clearDrop(); } if (dragM >= 0) { dragM = -1; clearMDrop(); } });
+/* Arrastrar mesociclos en el calendario */
+let dragM = -1;
+function clearMDrop() { document.querySelectorAll(".mrow.drop-before,.mrow.drop-after,.mrow.dragging").forEach(x => x.classList.remove("drop-before", "drop-after", "dragging")); }
+document.addEventListener("dragstart", ev => {
+  const g = ev.target.closest && ev.target.closest("[data-mgrip]"); if (!g) return;
+  dragM = Number(g.dataset.mgrip); const row = g.closest(".mrow");
+  ev.dataTransfer.effectAllowed = "move"; ev.dataTransfer.setData("text/plain", String(dragM));
+  if (row) { ev.dataTransfer.setDragImage(row, 20, 20); setTimeout(() => row.classList.add("dragging"), 0); }
+});
+document.addEventListener("dragover", ev => {
+  if (dragM < 0) return; const row = ev.target.closest && ev.target.closest(".mrow[data-mi]"); if (!row) return;
+  ev.preventDefault(); ev.dataTransfer.dropEffect = "move";
+  const pos = dropPos(row, ev.clientY);
+  document.querySelectorAll(".mrow.drop-before,.mrow.drop-after").forEach(x => { if (x !== row) x.classList.remove("drop-before", "drop-after"); });
+  row.classList.toggle("drop-before", pos === "before"); row.classList.toggle("drop-after", pos === "after");
+});
+document.addEventListener("drop", ev => {
+  if (dragM < 0) return; const row = ev.target.closest && ev.target.closest(".mrow[data-mi]");
+  const from = dragM; dragM = -1; clearMDrop();
+  if (!row) return; ev.preventDefault();
+  let to = Number(row.dataset.mi) + (dropPos(row, ev.clientY) === "after" ? 1 : 0);
+  if (to > from) to--;
+  if (to !== from) setBloques(moverBloque(bloquesDe(st.plan.semanas), from, to));
+});
+window.addEventListener("hashchange", route);
+route();
+init();
+</script>
+</body>
+</html>
