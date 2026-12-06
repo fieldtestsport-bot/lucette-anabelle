@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lucette &amp; Anabelle · Preparación física</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#0c234d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="L&amp;A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -603,7 +611,11 @@ if (typeof module !== "undefined" && module.exports) module.exports = { esRutina
   const URL_SB = "https://oajlqhmixwzdgqbdwlps.supabase.co";
   const KEY_SB = "sb_publishable_Ep_A6CKwZKUAkQcTkBXfHg_YN6OV2Ko";
   const params = new URLSearchParams(location.search);
-  const tok = params.get("j") || "";
+  /* El enlace de la jugadora se recuerda en el móvil, para que la app instalada abra siempre su perfil. ?coach lo olvida */
+  let tok = params.get("j") || "";
+  try { if (tok) localStorage.setItem("la-tok", tok); else if (params.has("coach")) localStorage.removeItem("la-tok"); else tok = localStorage.getItem("la-tok") || ""; } catch (e) { }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });
+  window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); window.__instalar = e; if (window.render) try { render(); } catch (x) { } });
   const B = window.LA_BACKEND = { player: !!tok, jugador: "", email: "", error: "" };
   if (!window.supabase) { B.error = "sin conexión"; return; }
   const sb = window.supabase.createClient(URL_SB, KEY_SB, { auth: { persistSession: !tok, autoRefreshToken: !tok } });
@@ -997,6 +1009,9 @@ const EN = {
   "Primer día": "First day", "Último día": "Last day", "Nombre (opcional)": "Name (optional)", "Secundario": "Secondary", "Principal": "Main",
   "Añadir torneo": "Add tournament", "Quitar": "Remove", "Lo ha apuntado tu preparador": "Added by your coach", "No tienes torneos apuntados.": "You have no tournaments down.",
   "No se ha podido guardar el torneo. Revisa las fechas.": "The tournament could not be saved. Check the dates.",
+  "Instalar la app": "Install the app", "Ten la app en tu móvil": "Get the app on your phone", "Instálala y ábrela desde su icono, como cualquier app.": "Install it and open it from its icon, like any other app.",
+  "En Safari, pulsa Compartir (el cuadrado con la flecha) y después «Añadir a pantalla de inicio».": "In Safari, tap Share (the square with the arrow) and then “Add to Home Screen”.",
+  "En Chrome, abre el menú ⋮ y pulsa «Añadir a pantalla de inicio» o «Instalar app».": "In Chrome, open the ⋮ menu and tap “Add to Home screen” or “Install app”.", "Ahora no": "Not now",
   "Así lo ven tus jugadoras.": "Así lo ven tus jugadoras.", "Volver a la web": "Volver a la web", "kg": "kg"
 };
 const tx = s => (LANG === "en" && EN[s] !== undefined ? EN[s] : s);
@@ -1186,6 +1201,17 @@ function torneosJugador(j) {
     ${st.ptErr ? `<p class="err" style="margin:0">${esc(tx(st.ptErr))}</p>` : ""}
     <div><button class="btn primary" data-act="ptadd">${tx("Añadir torneo")}</button></div></section>`;
 }
+/* Aviso para instalar la app en el móvil (pantalla de inicio) */
+function enApp() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }
+function instalarCard() {
+  let off = false; try { off = localStorage.getItem("la-inst") === "1"; } catch (e) { }
+  if (enApp() || off) return "";
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const how = window.__instalar ? `<button class="btn primary" data-act="instalar">${tx("Instalar la app")}</button>`
+    : ios ? `<p class="small" style="margin:0">${tx("En Safari, pulsa Compartir (el cuadrado con la flecha) y después «Añadir a pantalla de inicio».")}</p>`
+    : `<p class="small" style="margin:0">${tx("En Chrome, abre el menú ⋮ y pulsa «Añadir a pantalla de inicio» o «Instalar app».")}</p>`;
+  return `<section class="card blk"><div class="eyebrow">${tx("Ten la app en tu móvil")}</div><p class="muted small" style="margin:0">${tx("Instálala y ábrela desde su icono, como cualquier app.")}</p>${how}<div><button class="btn sm" data-act="instno">${tx("Ahora no")}</button></div></section>`;
+}
 function vJugador() {
   const B = window.LA_BACKEND, esJug = !!(B && B.player);
   const cb = st.coach ? `<div class="coachbar"><span class="muted">Así lo ven tus jugadoras.</span><a class="btn sm" href="#jugadores">Volver a la web</a></div>` : "";
@@ -1239,7 +1265,7 @@ function vJugador() {
     if (otras.length) body += `<section class="card blk"><div class="eyebrow">${tx("Otras sesiones de físico de hoy")}</div><p class="muted small" style="margin:0">${tx("Si hoy has hecho otra sesión de físico con el grupo, puntúala aquí.")}</p>
       ${otras.map(it => `<div><strong>${tx(all.length > 1 ? (it.turno === "T" ? "Sesión de la tarde" : "Sesión de la mañana") : "Sesión de físico")}</strong>${rpeBlock(r, it.turno)}</div>`).join("")}</section>`;
   }
-  body += microCard(j, date, r);
+  body += microCard(j, date, r) + instalarCard();
   return `<div class="pj">${head}${body}</div>`;
 }
 /* ---------- Cargas de fuerza (entrenador) ---------- */
@@ -1813,6 +1839,8 @@ document.addEventListener("click", async ev => {
       catch (e) { st.seedMsg = "No se ha podido copiar. Inténtalo otra vez."; }
       render(); break;
     }
+    case "instalar": if (window.__instalar) { window.__instalar.prompt(); try { await window.__instalar.userChoice; } catch (e) { } window.__instalar = null; render(); } break;
+    case "instno": try { localStorage.setItem("la-inst", "1"); } catch (e) { } render(); break;
     case "pjlang": { const j = st.jugadores.find(x => x.id === el.dataset.id); if (j) { if (el.dataset.v === "en") j.idioma = "en"; else delete j.idioma; savePlayer(j); render(); } break; }
     case "stipo": { const v = el.dataset.v; delete d.rutinaRojo; delete d.rutinaArchivo; delete d.rutinaEstiramientos; if (v === "rut") d.rutinaArchivo = true; if (v === "rojo") d.rutinaRojo = true; render(); break; }
     case "wdesb": { const t = todayISO(), r = clone(regOf(el.dataset.id, t)); if (r.desbloq) delete r.desbloq; else r.desbloq = true; saveReg(r); render(); break; }
