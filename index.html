@@ -641,7 +641,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = { esRutina
   async function loadCoach() {
     let rows = [], from = 0;
     for (;;) {
-      const { data, error } = await sb.from("docs").select("path,data").order("path").range(from, from + 999);
+      const { data, error } = await sb.from("docs").select("path,data").not("path", "like", "audios/%").order("path").range(from, from + 999);
       if (error) throw error;
       rows = rows.concat(data); if (data.length < 1000) break; from += 1000;
     }
@@ -671,7 +671,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = { esRutina
     pending++;
     try {
       if (B.player) {
-        if (!p.startsWith("registros/")) throw new Error("solo lectura");
+        if (!p.startsWith("registros/") && !p.startsWith("audios/")) throw new Error("solo lectura");
         const { error } = await sb.rpc("player_save", { tok, p, d: body }); if (error) throw error;
       } else {
         const { error } = await sb.from("docs").upsert({ path: p, data: body, updated_at: new Date().toISOString() }); if (error) throw error;
@@ -682,6 +682,9 @@ if (typeof module !== "undefined" && module.exports) module.exports = { esRutina
     pending++;
     try { const { error } = await sb.from("docs").delete().eq("path", p); if (error) throw error; } finally { pending--; }
   }
+  /* Audios de wellness: se guardan aparte (audios/<jugadora>_<fecha>) y el preparador los baja solo al pulsar Escuchar */
+  B.saveAudio = (p, body) => write(p, body);
+  B.getAudio = async p => { const { data, error } = await sb.from("docs").select("data").eq("path", p).maybeSingle(); if (error) throw error; return data && data.data; };
   const db = {
     doc: p => ({
       set: async body => { cache[p] = cl(body); await write(p, body); },
@@ -989,7 +992,7 @@ const EN = {
   "Wellness · al levantarte": "Wellness · when you wake up", "Editar": "Edit", "· hoy vas justo": "· you're running low today", "· hecho": "· done",
   "Contesta nada más levantarte, antes de entrenar. 1 = lo peor, 5 = lo mejor.": "Answer as soon as you wake up, before training. 1 = worst, 5 = best.",
   "Horas de sueño": "Hours of sleep", "¿Tienes alguna molestia o dolor?": "Any pain or discomfort?", "No": "No", "Sí": "Yes",
-  "¿Dónde? (ej. hombro derecho)": "Where? (e.g. right shoulder)", "Guardar wellness": "Save wellness", "Cancelar": "Cancel", "Contesta las cuatro preguntas.": "Answer all four questions.",
+  "¿Dónde? (ej. hombro derecho)": "Where? (e.g. right shoulder)", "Guardar wellness": "Save wellness", "Comentarios (opcional)": "Comments (optional)", "Algo que quieras contar a tu preparador": "Anything you want to tell your coach", "Audio (opcional, máximo 1 minuto)": "Voice note (optional, 1 minute max)", "Grabar audio": "Record voice note", "Grabando": "Recording", "Parar": "Stop", "se envía al guardar": "sent when you save", "Borrar audio": "Delete voice note", "Audio enviado": "Voice note sent", "Grabar otro": "Record again", "Este móvil no permite grabar audio desde la app.": "This phone can't record audio from the app.", "No hay permiso para usar el micrófono.": "Microphone permission was denied.", "Para la grabación antes de guardar.": "Stop the recording before saving.", "Cancelar": "Cancel", "Contesta las cuatro preguntas.": "Answer all four questions.",
   "No hay físico planificado este día.": "No training planned for this day.", "Hoy no hay físico.": "No training today.",
   "¿Cuál es tu situación hoy?": "How are you today?", "Hoy no tienes sesión de fuerza en el gimnasio.": "No gym strength session for you today.",
   "Mañana": "Morning", "Tarde": "Afternoon", "Hoy no haces esta sesión.": "You don't do this session today.", "Céntrate en el partido.": "Focus on your match.",
@@ -1052,13 +1055,61 @@ function sugSit(j, date) {
   if (r.n === "descanso") return { id: "md0", why: "Tu preparador ha marcado descanso para hoy." };
   return { id: "verde", why: "" };
 }
+/* ---------- Audio del wellness (máx. 1 minuto) ---------- */
+const AUD_MAX = 60;
+const mmss = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+const audOk = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+function audioRec(f) {
+  const R = st.rec;
+  let inner;
+  if (R) inner = `<div class="row"><span class="warn" aria-live="polite">● ${tx("Grabando")} <span id="rec-t">${mmss(R.t || 0)}</span> / ${mmss(AUD_MAX)}</span><button class="btn primary sm" data-act="recstop">${tx("Parar")}</button></div>`;
+  else if (f.audioData) inner = `<audio controls src="${f.audioData}" style="width:100%"></audio><div class="row"><span class="muted small">${mmss(f.audioDur || 0)} · ${tx("se envía al guardar")}</span><button class="btn sm" data-act="recdel">${tx("Borrar audio")}</button></div>`;
+  else if (f.audio) inner = `<div class="row"><span class="ok">🎤 ${tx("Audio enviado")} (${mmss(f.audio.dur || 0)})</span><button class="btn sm" data-act="recdel">${tx("Borrar audio")}</button><button class="btn sm" data-act="recgo">${tx("Grabar otro")}</button></div>`;
+  else inner = audOk() ? `<div class="row"><button class="btn sm" data-act="recgo">🎤 ${tx("Grabar audio")}</button></div>` : `<p class="muted small" style="margin:0">${tx("Este móvil no permite grabar audio desde la app.")}</p>`;
+  return `<div class="wq"><strong>${tx("Audio (opcional, máximo 1 minuto)")}</strong>${inner}${st.recErr ? `<p class="err small" style="margin:0">${esc(tx(st.recErr))}</p>` : ""}</div>`;
+}
+async function recStart() {
+  keepW(); st.recErr = "";
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { st.recErr = "No hay permiso para usar el micrófono."; render(); return; }
+  const tipos = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"];
+  const mime = tipos.find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
+  let mr;
+  try { mr = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : { audioBitsPerSecond: 32000 }); }
+  catch (e) { mr = new MediaRecorder(stream); }
+  const chunks = [], t0 = Date.now();
+  const R = st.rec = { mr, t: 0 };
+  mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  mr.onstop = () => {
+    clearInterval(R.iv); stream.getTracks().forEach(x => x.stop());
+    const dur = Math.min(AUD_MAX, Math.round((Date.now() - t0) / 1000));
+    const blob = new Blob(chunks, { type: mr.mimeType || mime || "audio/webm" });
+    const fr = new FileReader();
+    fr.onload = () => { st.wf = st.wf || {}; st.wf.audioData = fr.result; st.wf.audioDur = dur; delete st.wf.audioDel; st.rec = null; render(); };
+    fr.readAsDataURL(blob);
+  };
+  R.iv = setInterval(() => { R.t = (Date.now() - t0) / 1000; const el = document.getElementById("rec-t"); if (el) el.textContent = mmss(R.t); if (R.t >= AUD_MAX && mr.state === "recording") mr.stop(); }, 250);
+  mr.start(1000); render();
+}
+function recStop() { keepW(); const R = st.rec; if (R && R.mr.state === "recording") R.mr.stop(); }
+function audioLine(r, coach) {
+  const w = r.wellness || {}, p = "audios/" + r.id;
+  const com = w.com ? `<div class="small" style="margin-top:6px">💬 ${esc(w.com)}</div>` : "";
+  if (!w.audio) return com;
+  const src = (st.audios || {})[p];
+  const play = src ? `<audio controls autoplay src="${src}" style="width:100%;margin-top:6px"></audio>`
+    : coach ? `<button class="btn sm" data-act="audplay" data-p="${esc(p)}" style="margin-top:6px">🎤 Escuchar audio (${mmss(w.audio.dur || 0)})</button>${st.audErr === p ? ` <span class="err small">No se ha podido cargar el audio.</span>` : ""}`
+    : `<div class="small ok" style="margin-top:6px">🎤 ${tx("Audio enviado")} (${mmss(w.audio.dur || 0)})</div>`;
+  return com + play;
+}
 function wellnessCard(j, date) {
   const r = regOf(j.id, date), w = r.wellness;
   if (w && !st.wEdit) {
     const t = wTotal(w), low = wBajo(w);
     return `<section class="card blk"><div class="row" style="justify-content:space-between"><div class="eyebrow">${tx("Wellness · al levantarte")}</div><button class="btn sm" data-act="wedit">${tx("Editar")}</button></div>
       <div><span class="${low ? "warn" : "ok"}" style="font-size:22px">${t} / ${WITEMS.length * 5}</span> <span class="muted">${tx(low ? "· hoy vas justo" : "· hecho")}</span></div>
-      <div class="small muted">${WITEMS.map(([k, l]) => esc(tx(l)) + " " + w[k]).join(" · ")}${w.horas ? " · " + esc(w.horas) + (LANG === "en" ? " h of sleep" : " h de sueño") : ""}${w.molestia ? (LANG === "en" ? " · Pain: " : " · Molestia: ") + esc(w.zona || tx("Sí")) : ""}</div></section>`;
+      <div class="small muted">${WITEMS.map(([k, l]) => esc(tx(l)) + " " + w[k]).join(" · ")}${w.horas ? " · " + esc(w.horas) + (LANG === "en" ? " h of sleep" : " h de sueño") : ""}${w.molestia ? (LANG === "en" ? " · Pain: " : " · Molestia: ") + esc(w.zona || tx("Sí")) : ""}</div>${audioLine(r, false)}</section>`;
   }
   const f = st.wf || (st.wf = w ? clone(w) : {});
   return `<section class="card blk"><div class="eyebrow">${tx("Wellness · al levantarte")}</div>
@@ -1067,6 +1118,8 @@ function wellnessCard(j, date) {
     <div class="row"><div class="field" style="max-width:160px"><label for="w-horas">${tx("Horas de sueño")}</label><input type="number" id="w-horas" inputmode="decimal" min="0" max="14" step="0.5" value="${esc(f.horas || "")}"></div></div>
     <div class="wq"><strong>${tx("¿Tienes alguna molestia o dolor?")}</strong><div class="row"><button class="chip${f.molestia ? "" : " on"}" data-act="wmol" data-v="0">${tx("No")}</button><button class="chip${f.molestia ? " on" : ""}" data-act="wmol" data-v="1">${tx("Sí")}</button></div>
       ${f.molestia ? `<input type="text" id="w-zona" placeholder="${esc(tx("¿Dónde? (ej. hombro derecho)"))}" value="${esc(f.zona || "")}">` : ""}</div>
+    <div class="field fwide"><label for="w-com">${tx("Comentarios (opcional)")}</label><textarea id="w-com" rows="2" placeholder="${esc(tx("Algo que quieras contar a tu preparador"))}">${esc(f.com || "")}</textarea></div>
+    ${audioRec(f)}
     ${st.wErr ? `<p class="err" style="margin:0">${esc(tx(st.wErr))}</p>` : ""}
     <div class="row"><button class="btn primary" data-act="wsave">${tx("Guardar wellness")}</button>${w ? `<button class="btn" data-act="wcancel">${tx("Cancelar")}</button>` : ""}</div></section>`;
 }
@@ -1375,7 +1428,7 @@ function regLine(j) {
   if (lw) { const w = lw.wellness; parts.push(`Wellness ${lw.fecha === t ? "hoy" : fd(lw.fecha)}: <span class="${wBajo(w) ? "warn" : "ok"}">${wTotal(w)}/${WITEMS.length * 5}</span>${w.horas ? " · " + esc(w.horas) + " h de sueño" : ""}${w.molestia ? ` · <strong>molestia: ${esc(w.zona || "sí")}</strong>` : ""}`); }
   else parts.push("Sin wellness todavía");
   parts.push(n ? `Carga últimos 7 días: ${ua} UA en ${n} sesión${n > 1 ? "es" : ""}` : "Sin RPE en los últimos 7 días");
-  return parts.join(" · ");
+  return parts.join(" · ") + (lw ? audioLine(lw, true) : "");
 }
 function mbEditor(j) {
   const ms = j.microbloques || [];
@@ -1815,11 +1868,20 @@ document.addEventListener("click", async ev => {
     case "wv": st.wf = st.wf || {}; st.wf[el.dataset.k] = Number(el.dataset.v); keepW(); render(); break;
     case "wmol": st.wf = st.wf || {}; keepW(); st.wf.molestia = el.dataset.v === "1"; if (!st.wf.molestia) delete st.wf.zona; render(); break;
     case "wedit": { const r = regOf(st.yo, st.pday || todayISO()); st.wf = clone(r.wellness || {}); st.wEdit = true; render(); break; }
-    case "wcancel": st.wf = null; st.wEdit = false; st.wErr = ""; render(); break;
+    case "wcancel": if (st.rec) { st.rec.mr.onstop = null; try { st.rec.mr.stop(); st.rec.mr.stream.getTracks().forEach(x => x.stop()); } catch (e) { } clearInterval(st.rec.iv); st.rec = null; } st.wf = null; st.wEdit = false; st.wErr = ""; render(); break;
+    case "recgo": recStart(); break;
+    case "recstop": recStop(); break;
+    case "recdel": keepW(); st.wf = st.wf || {}; delete st.wf.audioData; delete st.wf.audioDur; if (st.wf.audio) { delete st.wf.audio; st.wf.audioDel = true; } st.recErr = ""; render(); break;
+    case "audplay": { const p = el.dataset.p; st.audErr = ""; try { const d = await window.LA_BACKEND.getAudio(p); if (!d || !d.data) throw new Error("vacío"); st.audios = st.audios || {}; st.audios[p] = d.data; } catch (e) { st.audErr = p; } render(); break; }
     case "wsave": {
       keepW(); const f = st.wf || {};
       if (WITEMS.some(([k]) => !f[k])) { st.wErr = "Contesta las cuatro preguntas."; render(); break; }
-      const r = clone(regOf(st.yo, st.pday || todayISO())); const w = { ...f }; if (!w.molestia) { delete w.molestia; delete w.zona; } if (!w.horas) delete w.horas;
+      if (st.rec) { st.wErr = "Para la grabación antes de guardar."; render(); break; }
+      const r = clone(regOf(st.yo, st.pday || todayISO())); const w = { ...f }; if (!w.molestia) { delete w.molestia; delete w.zona; } if (!w.horas) delete w.horas; if (!w.com) delete w.com;
+      const ap = "audios/" + r.id;
+      delete w.audioData; delete w.audioDur; delete w.audioDel;
+      if (f.audioData) { w.audio = { dur: f.audioDur || 0 }; st.audios = st.audios || {}; st.audios[ap] = f.audioData; const body = { data: f.audioData, dur: f.audioDur || 0, fecha: r.fecha }; enqueue(() => window.LA_BACKEND.saveAudio(ap, body)); }
+      else if (f.audioDel) { delete w.audio; if (st.audios) delete st.audios[ap]; enqueue(() => window.LA_BACKEND.saveAudio(ap, { borrado: true, fecha: r.fecha })); }
       r.wellness = w; saveReg(r); st.wf = null; st.wEdit = false; st.wErr = ""; render(); break;
     }
     case "splash": st.splashOff = todayISO(); st.splashAt = Date.now(); render(); window.scrollTo({ top: 0 }); break;
@@ -1985,7 +2047,7 @@ document.addEventListener("change", ev => {
   if ((c === "chg" || c === "chgT") && st.modal) { const k = c === "chgT" ? st.modal.date + "|T" : st.modal.date; if (el.value === "auto") delete st.cambios[k]; else st.cambios[k] = el.value; saveCambios(); }
 });
 $("#dlg").addEventListener("close", () => { st.modal = null; });
-function keepW() { st.wf = st.wf || {}; const h = $("#w-horas"), z = $("#w-zona"); if (h) st.wf.horas = h.value.trim(); if (z) st.wf.zona = z.value.trim(); }
+function keepW() { st.wf = st.wf || {}; const h = $("#w-horas"), z = $("#w-zona"), c = $("#w-com"); if (h) st.wf.horas = h.value.trim(); if (z) st.wf.zona = z.value.trim(); if (c) st.wf.com = c.value.trim(); }
 document.addEventListener("focusout", () => { setTimeout(() => { if (st.dirty && !typing()) { st.dirty = false; render(); } }, 0); });
 /* Arrastrar bloques en el editor */
 let dragB = -1;
