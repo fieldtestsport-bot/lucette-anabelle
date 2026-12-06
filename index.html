@@ -1145,6 +1145,13 @@ function heroHtml(nombre, extra) {
     <div class="hero-top">${ACAD()}${extra && extra.btns ? extra.btns : ""}</div>
     ${nombre ? `<h1>${esc(saludo(nombre))}</h1>` : ""}${extra && extra.nav ? extra.nav : ""}${extra && extra.quote ? extra.quote : ""}</div></header>`;
 }
+/* En el móvil la app instalada no se cierra de verdad: al volver tras un rato fuera, vuelve a salir la portada */
+let laHidden = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { laHidden = Date.now(); return; }
+  if (laHidden && Date.now() - laHidden > 30000 && st.splashOff && !st.coach) { st.splashOff = ""; try { render(); } catch (e) { } }
+});
+window.addEventListener("pageshow", e => { if (e.persisted && !st.coach) { st.splashOff = ""; try { render(); } catch (er) { } } });
 function splashHtml(j) {
   const t = todayISO(); let seen = st.splashOff === t;
   /* Sale cada vez que se abre la app, como en BSA */
@@ -1815,7 +1822,7 @@ document.addEventListener("click", async ev => {
       const r = clone(regOf(st.yo, st.pday || todayISO())); const w = { ...f }; if (!w.molestia) { delete w.molestia; delete w.zona; } if (!w.horas) delete w.horas;
       r.wellness = w; saveReg(r); st.wf = null; st.wEdit = false; st.wErr = ""; render(); break;
     }
-    case "splash": st.splashOff = todayISO(); render(); window.scrollTo({ top: 0 }); break;
+    case "splash": st.splashOff = todayISO(); st.splashAt = Date.now(); render(); window.scrollTo({ top: 0 }); break;
     case "ptab": st.pTab = el.dataset.v; st.pRut = ""; st.pWeek = 0; st.ptErr = ""; render(); window.scrollTo({ top: 0 }); break;
     case "prut": st.pRut = el.dataset.id; render(); window.scrollTo({ top: 0 }); break;
     case "pweek": st.pWeek = (st.pWeek || 0) + Number(el.dataset.v); render(); break;
