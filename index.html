@@ -159,6 +159,7 @@ textarea{font:inherit;resize:vertical;min-height:56px}
 .pn-t td,.pn-t th{white-space:nowrap;text-align:center}
 .pn-t td:first-child,.pn-t th:first-child,.pn-t td:last-child{text-align:left}
 .pn-t td:last-child{white-space:normal;min-width:180px}
+.pn-h td:last-child{text-align:center;min-width:0}
 /* Biblioteca */
 .libform{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,2fr);gap:10px}
 .llist{display:flex;flex-direction:column;gap:6px}
@@ -1011,7 +1012,7 @@ const EN = {
   "Wellness · al levantarte": "Wellness · when you wake up", "Editar": "Edit", "· hoy vas justo": "· you're running low today", "· hecho": "· done",
   "Contesta nada más levantarte, antes de entrenar. 1 = lo peor, 5 = lo mejor.": "Answer as soon as you wake up, before training. 1 = worst, 5 = best.",
   "Horas de sueño": "Hours of sleep", "¿Tienes alguna molestia o dolor?": "Any pain or discomfort?", "No": "No", "Sí": "Yes",
-  "¿Dónde? (ej. hombro derecho)": "Where? (e.g. right shoulder)", "Guardar wellness": "Save wellness", "Comentarios (opcional)": "Comments (optional)", "Algo que quieras contar a tu preparador": "Anything you want to tell your coach", "Audio (opcional, máximo 1 minuto)": "Voice note (optional, 1 minute max)", "Grabar audio": "Record voice note", "Grabando": "Recording", "Parar": "Stop", "se envía al guardar": "sent when you save", "Borrar audio": "Delete voice note", "Audio enviado": "Voice note sent", "Grabar otro": "Record again", "Este móvil no permite grabar audio desde la app.": "This phone can't record audio from the app.", "No hay permiso para usar el micrófono.": "Microphone permission was denied.", "Para la grabación antes de guardar.": "Stop the recording before saving.", "Cancelar": "Cancel", "Contesta las cuatro preguntas.": "Answer all four questions.",
+  "¿Dónde? (ej. hombro derecho)": "Where? (e.g. right shoulder)", "Guardar wellness": "Save wellness", "Horas de hoy": "Today's hours", "Apunta cuántas horas has entrenado hoy. Por ejemplo 1,5 = hora y media.": "Log how many hours you trained today. For example 1.5 = an hour and a half.", "Tenis (pista)": "Tennis (court)", "Físico": "Fitness", "Partido": "Match", "Total": "Total", "Comentarios (opcional)": "Comments (optional)", "Algo que quieras contar a tu preparador": "Anything you want to tell your coach", "Audio (opcional, máximo 1 minuto)": "Voice note (optional, 1 minute max)", "Grabar audio": "Record voice note", "Grabando": "Recording", "Parar": "Stop", "se envía al guardar": "sent when you save", "Borrar audio": "Delete voice note", "Audio enviado": "Voice note sent", "Grabar otro": "Record again", "Este móvil no permite grabar audio desde la app.": "This phone can't record audio from the app.", "No hay permiso para usar el micrófono.": "Microphone permission was denied.", "Para la grabación antes de guardar.": "Stop the recording before saving.", "Cancelar": "Cancel", "Contesta las cuatro preguntas.": "Answer all four questions.",
   "No hay físico planificado este día.": "No training planned for this day.", "Hoy no hay físico.": "No training today.",
   "¿Cuál es tu situación hoy?": "How are you today?", "Hoy no tienes sesión de fuerza en el gimnasio.": "No gym strength session for you today.",
   "Mañana": "Morning", "Tarde": "Afternoon", "Hoy no haces esta sesión.": "You don't do this session today.", "Céntrate en el partido.": "Focus on your match.",
@@ -1121,6 +1122,17 @@ function audioLine(r, coach) {
     : coach ? `<button class="btn sm" data-act="audplay" data-p="${esc(p)}" style="margin-top:6px">🎤 Escuchar audio (${mmss(w.audio.dur || 0)})</button>${st.audErr === p ? ` <span class="err small">No se ha podido cargar el audio.</span>` : ""}`
     : `<div class="small ok" style="margin-top:6px">🎤 ${tx("Audio enviado")} (${mmss(w.audio.dur || 0)})</div>`;
   return com + play;
+}
+/* ---------- Horas del día ---------- */
+const HORAS = [["pista", "Tenis (pista)"], ["fisico", "Físico"], ["partido", "Partido"]];
+function horasTot(r) { const h = (r && r.horas) || {}; return HORAS.reduce((a, [k]) => a + (+h[k] || 0), 0); }
+const fh = x => { x = Math.round(x * 100) / 100; return String(x).replace(".", ","); };
+function horasCard(j, date) {
+  const r = regOf(j.id, date), h = r.horas || {}, t = horasTot(r);
+  return `<section class="card blk"><div class="eyebrow">${tx("Horas de hoy")}</div>
+    <p class="muted small" style="margin:0">${tx("Apunta cuántas horas has entrenado hoy. Por ejemplo 1,5 = hora y media.")}</p>
+    <div class="row">${HORAS.map(([k, l]) => `<div class="field" style="max-width:120px"><label for="h-${k}">${tx(l)}</label><input type="text" id="h-${k}" data-chg="hrs" data-k2="${k}" inputmode="decimal" min="0" max="12" step="0.25" value="${esc(h[k] ?? "")}"></div>`).join("")}</div>
+    ${t ? `<div class="small"><strong>${tx("Total")}: ${fh(t)} h</strong></div>` : ""}</section>`;
 }
 function wellnessCard(j, date) {
   const r = regOf(j.id, date), w = r.wellness;
@@ -1344,7 +1356,7 @@ function vJugador() {
     if (otras.length) body += `<section class="card blk"><div class="eyebrow">${tx("Otras sesiones de físico de hoy")}</div><p class="muted small" style="margin:0">${tx("Si hoy has hecho otra sesión de físico con el grupo, puntúala aquí.")}</p>
       ${otras.map(it => `<div><strong>${tx(it.turno === "T" ? "Sesión de la tarde" : "Sesión de la mañana")}</strong>${rpeBlock(r, it.turno)}</div>`).join("")}</section>`;
   }
-  body += microCard(j, date, r) + instalarCard();
+  body += horasCard(j, date) + microCard(j, date, r) + instalarCard();
   return `<div class="pj">${head}${body}</div>`;
 }
 /* ---------- Cargas de fuerza (entrenador) ---------- */
@@ -1428,12 +1440,12 @@ function pnCargaChart(j, dias) {
 function pnTabla(j, dias) {
   const filas = dias.slice().reverse().map(d => {
     const r = regOf(j.id, d), w = r.wellness || {}, tot = wTotal(r.wellness), ua = uaDe(r);
-    if (tot === null && !ua && !w.com && !w.audio) return "";
+    if (tot === null && !ua && !w.com && !w.audio && !horasTot(r)) return "";
     return `<tr><td>${pnLabelDia(d)} ${MES[D(d).getUTCMonth()]}</td>${WITEMS.map(([k]) => `<td>${w[k] || "—"}</td>`).join("")}
       <td>${tot === null ? "—" : `<span class="${wBajo(w) ? "warn" : "ok"}">${tot}</span>`}</td><td>${w.horas || "—"}</td><td>${w.molestia ? `<strong class="warn">${esc(w.zona || "sí")}</strong>` : "—"}</td>
-      <td>${rpeTxt(r)}</td><td>${ua || "—"}</td><td>${audioLine(r, true) || ""}</td></tr>`;
+      <td>${rpeTxt(r)}</td><td>${ua || "—"}</td><td>${horasTot(r) ? fh(horasTot(r)) : "—"}</td><td>${audioLine(r, true) || ""}</td></tr>`;
   }).join("");
-  return filas ? `<details><summary class="small">Ver tabla día a día</summary><div class="tw"><table class="pn-t"><thead><tr><th>Día</th>${WITEMS.map(([, l]) => `<th>${esc(l)}</th>`).join("")}<th>Total</th><th>Horas</th><th>Molestia</th><th>RPE·min</th><th>UA</th><th>Comentario / audio</th></tr></thead><tbody>${filas}</tbody></table></div></details>` : "";
+  return filas ? `<details><summary class="small">Ver tabla día a día</summary><div class="tw"><table class="pn-t"><thead><tr><th>Día</th>${WITEMS.map(([, l]) => `<th>${esc(l)}</th>`).join("")}<th>Total</th><th>Horas</th><th>Molestia</th><th>RPE·min</th><th>UA</th><th>Horas</th><th>Comentario / audio</th></tr></thead><tbody>${filas}</tbody></table></div></details>` : "";
 }
 function pnHoy(j) {
   const t = todayISO(), r = regOf(j.id, t), w = r.wellness, tot = wTotal(w), wn = wNivel(st.registros, j.id, t);
@@ -1445,10 +1457,23 @@ function pnHoy(j) {
       <div><div class="small muted">Wellness hoy</div><div class="pn-big ${tot === null ? "" : wBajo(w) ? "warn" : "ok"}">${tot === null ? "—" : tot}<span class="small muted"> / ${WITEMS.length * 5}</span></div></div>
       <div><div class="small muted">Carga 7 días</div><div class="pn-big">${ua7}<span class="small muted"> UA</span></div></div>
       <div><div class="small muted">Aguda:crónica</div><div class="pn-big">${acwr}</div></div>
+      <div><div class="small muted">Horas 7 días</div><div class="pn-big">${fh(pnDias(7).reduce((a, d) => a + horasTot(regOf(j.id, d)), 0))}<span class="small muted"> h</span></div></div>
     </div>
     ${tot === null ? `<div class="small muted">Todavía no ha hecho el wellness de hoy.</div>` : `<div class="small muted">${WITEMS.map(([k, l]) => esc(l) + " " + w[k]).join(" · ")}${w.horas ? " · " + esc(w.horas) + " h de sueño" : ""}</div>`}
     ${w && w.molestia ? `<div class="small"><strong class="warn">Molestia: ${esc(w.zona || "sí")}</strong></div>` : ""}
+    ${horasTot(r) ? `<div class="small muted">Horas hoy: ${HORAS.filter(([k]) => +(r.horas || {})[k]).map(([k, l]) => l + " " + fh(+r.horas[k]) + " h").join(" · ")}</div>` : ""}
     ${audioLine(r, true)}</section>`;
+}
+function pnHoras(j, n) {
+  const semanas = Math.max(1, Math.ceil(n / 7)), t = todayISO(), dow = (D(t).getUTCDay() + 6) % 7, lunes = addDays(t, -dow);
+  const filas = [];
+  for (let w = 0; w < semanas; w++) {
+    const ini = addDays(lunes, -7 * w), dias = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(ini, i)).filter(d => d <= t);
+    const s = {}; HORAS.forEach(([k]) => { s[k] = dias.reduce((a, d) => a + (+((regOf(j.id, d).horas || {})[k]) || 0), 0); });
+    const tot = HORAS.reduce((a, [k]) => a + s[k], 0);
+    filas.push(`<tr><td>${w === 0 ? "Esta semana" : fd(ini) + " – " + fd(addDays(ini, 6))}</td>${HORAS.map(([k]) => `<td>${s[k] ? fh(s[k]) : "—"}</td>`).join("")}<td><strong>${tot ? fh(tot) : "—"}</strong></td></tr>`);
+  }
+  return `<div><div class="small muted">Horas por semana (de lunes a domingo)</div><div class="tw"><table class="pn-t pn-h"><thead><tr><th>Semana</th>${HORAS.map(([, l]) => `<th>${l}</th>`).join("")}<th>Total</th></tr></thead><tbody>${filas.join("")}</tbody></table></div></div>`;
 }
 function vPanel() {
   const js = st.jugadores.slice().sort((a, b) => (a.orden || 0) - (b.orden || 0));
@@ -1466,7 +1491,7 @@ function vPanel() {
     <div class="pn-grid" style="margin:8px 0 18px">${sel.map(pnHoy).join("")}</div>
     <section class="card blk" style="margin-bottom:18px"><div class="eyebrow">Comentarios y audios · últimos ${n} días</div>
       ${feed.length ? `<div class="pn-feed">${feed.map(r => { const j = js.find(x => x.id === r.jugador); return `<div><div class="small"><strong>${esc(j ? j.nombre : r.jugador)}</strong> · ${pnLabelDia(r.fecha)} ${MES[D(r.fecha).getUTCMonth()]} · wellness ${wTotal(r.wellness) ?? "—"}/${WITEMS.length * 5}</div>${audioLine(r, true)}</div>`; }).join("")}</div>` : `<p class="muted small" style="margin:0">Ningún comentario ni audio en estos días.</p>`}</section>
-    ${sel.map(j => `<section class="card blk" style="margin-bottom:18px"><div class="eyebrow">Evolución · ${esc(j.nombre)}</div>${pnWellChart(j, dias)}${pnCargaChart(j, dias)}${pnTabla(j, dias)}</section>`).join("")}`;
+    ${sel.map(j => `<section class="card blk" style="margin-bottom:18px"><div class="eyebrow">Evolución · ${esc(j.nombre)}</div>${pnWellChart(j, dias)}${pnCargaChart(j, dias)}${pnHoras(j, n)}${pnTabla(j, dias)}</section>`).join("")}`;
 }
 function vCargas() {
   const who = st.jugadores.find(x => x.id === st.cgWho) || null, gen = cargasCfg(st.cargas), cfg = who ? cargasCfg(st.cargas, who.cargas) : gen;
@@ -2112,6 +2137,7 @@ document.addEventListener("change", ev => {
   if (c === "mf") { const bl = bloquesDe(st.plan.semanas), b = bl[Number(el.dataset.mi)]; if (b) { const old = b.f; b.f = el.value; if (b.f !== old) b.semanas = b.semanas.map((w, i) => ({ t: tipoNuevo(b.f, i) })); setBloques(bl); } return; }
   if (c === "pinicio") { if (el.value) { st.plan.inicio = mondayOf(el.value); savePlan(); } return; }
   if (c === "kg") { const r = clone(regOf(st.yo, st.pday || todayISO())); r.kg = r.kg || {}; const v = el.value.trim().replace(",", "."); if (v) r.kg[el.dataset.key] = v; else delete r.kg[el.dataset.key]; saveReg(r); return; }
+  if (c === "hrs") { const r = clone(regOf(st.yo, st.pday || todayISO())); r.horas = { ...(r.horas || {}) }; const v = String(el.value).replace(",", "."); if (v === "" || isNaN(+v)) delete r.horas[el.dataset.k2]; else r.horas[el.dataset.k2] = Math.max(0, Math.min(24, +v)); if (!Object.keys(r.horas).length) delete r.horas; if ($("#w-horas")) keepW(); saveReg(r); render(); return; }
   if (c === "rmin") { const r = clone(regOf(st.yo, st.pday || todayISO())); r.rpe = r.rpe || {}; const t = el.dataset.t; r.rpe[t] = { ...(r.rpe[t] || {}), min: Number(el.value) || 60 }; saveReg(r); if (r.rpe[t].rpe !== undefined) render(); return; }
   if (c === "mdone") { const r = clone(regOf(st.yo, st.pday || todayISO())); r.micro = r.micro || {}; if (el.checked) r.micro[el.dataset.mi] = true; else delete r.micro[el.dataset.mi]; saveReg(r); return; }
   if (c === "cge" && st.cgWho) {
