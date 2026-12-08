@@ -426,7 +426,14 @@ function applyProg(s, ctx) {
 }
 
 /* Turno de una sesión: "T" (tarde) o "M" (mañana, por defecto). `mesos` opcional: solo se usa en esos bloques (A1, T2…) */
-function sesTurno(x) { return x.turno === "T" ? "T" : "M"; }
+function sesTurno(x) { return "M"; }
+/* Semanas alternas: alt "1" = semanas impares de la temporada (1, 3, 5…), "2" = pares (2, 4, 6…) */
+function aplicaAlt(x, date) {
+  if (!x.alt) return true;
+  const ini = typeof st !== "undefined" && st.plan ? st.plan.inicio : null; if (!ini) return true;
+  const n = Math.floor((Date.parse(date) - Date.parse(ini)) / 6048e5) + 1;
+  return (n % 2 === 1 ? "1" : "2") === String(x.alt);
+}
 function aplicaMeso(x, label) { return !(x.mesos && x.mesos.length) || !label || x.mesos.includes(label); }
 /* Sesión de un día y turno: cambio manual si lo hay; si no, la que coincide en día, turno, fase y bloque (la específica de un bloque gana a la general) */
 /* Rutinas fijas (Rojo, estiramientos): no salen en el calendario */
@@ -438,7 +445,7 @@ function pickSession(sesiones, cambios, date, dow, fase, label, turno) {
   if (c === "none") return { s: null, manual: true };
   if (c) { const s = sesiones.find(x => x.id === c); if (s) return { s, manual: true }; }
   const spec = x => (x.mesos && x.mesos.length ? 0 : 1);
-  const auto = sesiones.filter(x => !esRutina(x) && x.dia === dow && sesTurno(x) === turno && (x.fases || []).includes(fase) && aplicaMeso(x, label))
+  const auto = sesiones.filter(x => !esRutina(x) && x.dia === dow && sesTurno(x) === turno && (x.fases || []).includes(fase) && aplicaMeso(x, label) && aplicaAlt(x, date))
     .sort((a, b) => spec(a) - spec(b) || String(a.nombre).localeCompare(String(b.nombre), "es"));
   return { s: auto[0] || null, manual: false };
 }
@@ -1235,7 +1242,7 @@ document.addEventListener("visibilitychange", () => {
   if (laHidden && Date.now() - laHidden > 30000 && st.splashOff && !st.coach) { st.splashOff = ""; try { render(); } catch (e) { } }
 });
 window.addEventListener("pageshow", e => { if (e.persisted && !st.coach) { st.splashOff = ""; try { render(); } catch (er) { } } });
-const APP_VER = "1796738980";
+const APP_VER = "1796739206";
 async function checkVer() {
   try {
     const h = await fetch(location.pathname + "?nv=" + Date.now(), { cache: "no-store" }).then(r => r.text());
@@ -1820,7 +1827,7 @@ function vSesiones() {
     if (!ss.length) continue;
     body += `<h3 class="dayhead">${d === 0 ? "Rutinas (no salen en el calendario)" : DIAS_FIS.includes(d) ? DIA[d] : DIA[d] + " · no sale en el calendario: edítala y pásala a otro día"}</h3><div class="grid">` + ss.map(s => `<article class="card ses">
       <h3>${esc(s.nombre)}</h3>
-      <div class="row">${(s.fases || []).map(f => `<span class="tag f-${f}">${FASES[f] || f}</span>`).join("")}${s.ejemplo ? `<span class="tag plain">Ejemplo</span>` : ""}${s.borrador ? `<span class="tag plain">Borrador</span>` : ""}<span class="tag plain">${s.individual === false ? "Conjunta" : "Individual"}</span>${sesTurno(s) === "T" ? `<span class="tag plain">Tarde</span>` : ""}${(s.mesos || []).length ? `<span class="tag plain">Solo ${esc(s.mesos.join(", "))}</span>` : ""}</div>
+      <div class="row">${(s.fases || []).map(f => `<span class="tag f-${f}">${FASES[f] || f}</span>`).join("")}${s.ejemplo ? `<span class="tag plain">Ejemplo</span>` : ""}${s.borrador ? `<span class="tag plain">Borrador</span>` : ""}<span class="tag plain">${s.individual === false ? "Conjunta" : "Individual"}</span>${s.alt ? `<span class="tag plain">Semanas ${s.alt === "1" ? "impares" : "pares"}</span>` : ""}${(s.mesos || []).length ? `<span class="tag plain">Solo ${esc(s.mesos.join(", "))}</span>` : ""}</div>
       <div class="muted small">${nEx(s)} ejercicios</div>
       <div class="row"><button class="btn sm" data-act="lib" data-id="${s.id}">Ver</button><button class="btn sm" data-act="edit" data-id="${s.id}">Editar</button><button class="btn sm" data-act="dup" data-id="${s.id}">Duplicar</button>
       ${st.confirmDel === s.id ? `<button class="btn sm danger" data-act="del" data-id="${s.id}">Sí, borrar</button><button class="btn sm" data-act="nodel">No</button>` : `<button class="btn sm" data-act="askdel" data-id="${s.id}">Borrar</button>`}</div>
@@ -1902,6 +1909,7 @@ function vCrear() {
       ${esRutina(d) ? `<p class="hint" style="margin:0">${d.rutinaRojo ? "Rutina que ve la jugadora cuando su semáforo está en Rojo, en lugar de su sesión de fuerza." : "Rutina que la jugadora consulta cuando quiera en «Rutinas» de su app, con el vídeo de cada ejercicio (warm up, movilidad, estiramientos…)."} No sale en el calendario. Aquí puedes cambiar ejercicios, series, repeticiones o tiempo y descanso.</p>` : `
       <div><div class="eyebrow" style="margin-bottom:5px">Día de la semana</div><div class="row">${(DIAS_FIS.includes(d.dia) ? DIAS_FIS : [d.dia, ...DIAS_FIS]).map(n => `<button class="chip${d.dia === n ? " on" : ""}" data-act="sdia" data-v="${n}">${DIA[n]}</button>`).join("")}</div></div>
       <div><div class="eyebrow" style="margin-bottom:5px">Fases en las que se usa</div><div class="row">${Object.keys(FASES).map(k => `<button class="chip${d.fases.includes(k) ? " on" : ""}" data-act="sfase" data-v="${k}">${FASES[k]}</button>`).join("")}</div></div>
+      <div><div class="eyebrow" style="margin-bottom:5px">Semanas</div><div class="row">${[["", "Todas"], ["1", "Impares (1, 3, 5…)"], ["2", "Pares (2, 4, 6…)"]].map(([v, l]) => `<button class="chip${(d.alt || "") === v ? " on" : ""}" data-act="salt" data-v="${v}">${l}</button>`).join("")}</div><p class="muted small" style="margin:4px 0 0">Para alternar dos sesiones del mismo día: una en semanas impares y la otra en pares. La semana actual es la ${st.plan ? weekIndex(st.plan.inicio, todayISO()) + 1 : "—"} de la temporada.</p></div>
       ${labs.length ? `<div><div class="eyebrow" style="margin-bottom:5px">Solo en estos bloques (opcional)</div><div class="row">${labs.map(l => `<button class="chip${(d.mesos || []).includes(l) ? " on" : ""}" data-act="smeso" data-v="${l}">${l}</button>`).join("")}</div><p class="muted small" style="margin:5px 0 0">Sin marcar, se usa en todos los bloques de las fases elegidas. Sirve, por ejemplo, para las dobles sesiones de la pretemporada (A1).</p></div>` : ""}
       <label class="check"><input type="checkbox" id="s-ind" data-k="individual"${d.individual !== false ? " checked" : ""}>Individualizable: cada jugador hace su nivel (verde, amarillo o rojo). Desmárcala en las sesiones conjuntas.</label>
       <p class="muted small" style="margin:0">El calendario pondrá esta sesión todos los ${DIA[d.dia].toLowerCase()} de las fases marcadas. En «Sube cada semana» eliges qué aumenta en cada semana de carga del bloque y cuánto (por ejemplo, Carga y 2,5).</p>`}
@@ -2150,6 +2158,7 @@ document.addEventListener("click", async ev => {
     case "edit": { const s = st.sesiones.find(x => x.id === el.dataset.id); if (s) { st.draft = clone(s); st.draft.bloques = st.draft.bloques || []; st.draft.fases = st.draft.fases || []; st.err = ""; closeModal(); go("crear"); } break; }
     case "sdia": d.dia = Number(el.dataset.v); render(); break;
     case "sturno": if (el.dataset.v === "T") d.turno = "T"; else delete d.turno; render(); break;
+    case "salt": if (el.dataset.v) d.alt = el.dataset.v; else delete d.alt; render(); break;
     case "smeso": { const v = el.dataset.v, cur = d.mesos || []; d.mesos = cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v]; render(); break; }
     case "addT": st.modal.addT = true; renderModal(); break;
     case "rmses": case "autoses": {
@@ -2178,7 +2187,7 @@ document.addEventListener("click", async ev => {
       if (!s.bloques.length) { st.err = "Añade al menos un ejercicio con nombre."; render(); break; }
       if (!s.id) s.id = newId();
       delete s.ejemplo; delete s.borrador;
-      if (s.turno !== "T") delete s.turno;
+      delete s.turno; if (!s.alt) delete s.alt;
       if (!s.mesos || !s.mesos.length) delete s.mesos;
       const seen = new Set();
       s.bloques.forEach(b => b.ejercicios.forEach(e => { e.nombre = e.nombre.trim(); const n = norm(e.nombre); if (!findEj(e.nombre) && !seen.has(n)) { seen.add(n); let id = slug(e.nombre); while (st.ejercicios.some(x => x.id === id)) id += "-2"; saveEjercicio({ id, nombre: e.nombre, cat: "Otros", video: "" }); } }));
