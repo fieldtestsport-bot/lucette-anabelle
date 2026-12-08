@@ -1272,7 +1272,7 @@ function semanaJugador(j) {
     if (nv.n === "torneo") inner = `<div class="small"><strong>${tx("Torneo")}</strong>${nv.why && nv.why !== "torneo" ? " · " + esc(nv.why) : ""}</div>`;
     else if (cd) {
       const its = daySessions(st.sesiones, st.cambios, date, d, cd.w.f, cd.label).filter(x => x.s);
-      inner = its.length ? its.map(it => `<div class="wsx"><div class="eyebrow">${tx(it.turno === "T" ? "Tarde" : "Mañana")} · ${tx(esFuerzaGym(it.s) ? "Tuya" : "Grupo")}</div><strong>${esc(it.s.nombre)}</strong>${(it.s.bloques || []).length > 1 ? `<div class="small muted">${esc(it.s.bloques.map(b => b.nombre).filter(Boolean).join(" · "))}</div>` : ""}</div>`).join("") : `<div class="small muted">${tx("Sin sesión")}</div>`;
+      inner = its.length ? its.map(it => `<div class="wsx"><strong>${esc(it.s.nombre)}</strong>${(it.s.bloques || []).length > 1 ? `<div class="small muted">${esc(it.s.bloques.map(b => b.nombre).filter(Boolean).join(" · "))}</div>` : ""}</div>`).join("") : `<div class="small muted">${tx("Sin sesión")}</div>`;
     } else inner = `<div class="small muted">${tx("Fuera de la temporada")}</div>`;
     days += `<div class="wday${date === today ? " today" : ""}"><div class="wdh"><strong>${diaL(d)}</strong><span class="muted small">${fdL(date)}</span></div>${inner}</div>`;
   }
@@ -1345,15 +1345,15 @@ function vJugador() {
     (rutinaRojo ? its.slice(0, 1) : its).forEach(it => {
       const pres = rutinaRojo ? { bloques: prescribe(rutinaRojo, c, st.cargas, "verde", j.cargas, null).bloques, nota: NOTA_ROJO } : prescribe(it.s, c, st.cargas, sit, j.cargas, (j.cargasEj || {})[c.label]);
       if (rutinaRojo) it = { ...it, s: rutinaRojo };
-      const title = tx(it.turno === "T" ? "Tarde" : "Mañana") + " · " + it.s.nombre;
-      if (!pres) { body += `<section class="card blk"><div class="eyebrow">${tx(it.turno === "T" ? "Tarde" : "Mañana")}</div><h2>${esc(it.s.nombre)}</h2><p style="margin:0"><strong>${tx("Hoy no haces esta sesión.")}</strong> ${tx("Céntrate en el partido.")}</p></section>`; return; }
+      const title = it.s.nombre;
+      if (!pres) { body += `<section class="card blk"><h2>${esc(it.s.nombre)}</h2><p style="margin:0"><strong>${tx("Hoy no haces esta sesión.")}</strong> ${tx("Céntrate en el partido.")}</p></section>`; return; }
       body += `<section class="card blk"><div class="eyebrow">${tx(it.s.individual === false ? "Sesión de grupo" : "Tu sesión")}</div><h2>${esc(title)}</h2>
         ${pres.nota ? `<div class="hint">${esc(tx(pres.nota))}</div>` : ""}
         ${pres.bloques.some(b => (b.ejercicios || []).some(e => /\d/.test(e.rir || ""))) ? `<p class="muted small" style="margin:0">${tx("RIR = repeticiones que te quedarían en la recámara al acabar la serie. RIR 2 = podrías hacer 2 más.")}</p>` : ""}${pres.bloques.some(b => b.kind === "fuerza") ? `<p class="muted small" style="margin:0">${tx("Apunta los kilos que uses.")}</p>` : ""}
         ${presBlocks(pres, j, date, r)}${rpeBlock(r, it.turno)}</section>`;
     });
     if (otras.length) body += `<section class="card blk"><div class="eyebrow">${tx("Otras sesiones de físico de hoy")}</div><p class="muted small" style="margin:0">${tx("Si hoy has hecho otra sesión de físico con el grupo, puntúala aquí.")}</p>
-      ${otras.map(it => `<div><strong>${tx(it.turno === "T" ? "Sesión de la tarde" : "Sesión de la mañana")}</strong>${rpeBlock(r, it.turno)}</div>`).join("")}</section>`;
+      ${otras.map(it => `<div><strong>${tx("Sesión de físico")}</strong>${rpeBlock(r, it.turno)}</div>`).join("")}</section>`;
   }
   body += microCard(j, date, r) + instalarCard();
   return `<div class="pj">${head}${body}</div>`;
@@ -1391,7 +1391,7 @@ function cargasEjCard(who) {
       }).join("");
       return rows ? `<tr><td colspan="6" class="small muted" style="padding-top:8px;font-weight:600">${esc(b.nombre)}</td></tr>${rows}` : "";
     }).join("");
-    return blocks ? `<tr><td colspan="6" class="bname" style="padding-top:14px">${DIAC[x.dia]} ${sesTurno(x) === "T" ? "tarde" : "mañana"} · ${esc(x.nombre)}</td></tr>${blocks}` : "";
+    return blocks ? `<tr><td colspan="6" class="bname" style="padding-top:14px">${DIAC[x.dia]} · ${esc(x.nombre)}</td></tr>${blocks}` : "";
   }).join("");
   return `<section class="card blk"><div class="eyebrow">Su rutina de fuerza · ${esc(who.nombre)}</div>
     <div class="row">${labs.map(l => `<button class="chip${l === m ? " on" : ""}" data-act="cgmeso" data-v="${esc(l)}">${esc(l)}${Object.keys(((who.cargasEj || {})[l]) || {}).length ? " ●" : ""}</button>`).join("")}</div>
@@ -1753,7 +1753,7 @@ function vCalendario() {
       const its = daySessions(st.sesiones, st.cambios, today, dow, c.w.f, c.label), dbl = its.length > 1;
       const ref = its.find(x => x.s && x.s.individual !== false) || its.find(x => x.s) || its[0];
       const dobles = its.map(x => (x.turno === "T" ? "Tarde: " : "Mañana: ") + (x.s ? x.s.nombre : "sin sesión")).join(" · ");
-      hoy = `<div><div class="eyebrow">Hoy · ${DIA[dow]} ${fd(today)} · semana ${ti + 1}</div><h2>${dbl ? "Mañana y tarde" : (its[0].s ? esc(its[0].s.nombre) : "Sin sesión preparada")}</h2><div>${esc(dobles)}</div><div class="muted">${esc(ctxLine(c))}</div>${levelsSummary(today, ref.s)}</div>
+      hoy = `<div><div class="eyebrow">Hoy · ${DIA[dow]} ${fd(today)} · semana ${ti + 1}</div><h2>${esc(its.filter(x => x.s).map(x => x.s.nombre).join(" · ")) || "Sin sesión preparada"}</h2><div class="muted">${esc(ctxLine(c))}</div>${levelsSummary(today, ref.s)}</div>
         <button class="btn primary" data-act="day" data-date="${today}">Ver sesión de hoy</button>`;
     }
   }
@@ -1766,7 +1766,7 @@ function vCalendario() {
     let days = "";
     for (const d of DIAS_FIS) {
       const date = addDays(mon, d - 1), its = daySessions(st.sesiones, st.cambios, date, d, w.f, info[i].label), dbl = its.length > 1;
-      const nom = its.some(x => x.s) || dbl ? its.map(x => `<span class="dn"><b class="tn" title="${x.turno === "T" ? "Tarde" : "Mañana"}">${x.turno === "T" ? "T" : "M"}</b>${x.s ? esc(x.s.nombre) : "Sin sesión"}</span>`).join("")
+      const nom = its.some(x => x.s) ? its.filter(x => x.s).map(x => `<span class="dn">${esc(x.s.nombre)}</span>`).join("")
         : `<span class="dn">${its[0].manual ? "Sin sesión" : "—"}</span>`;
       days += `<button class="day ${its.some(x => x.s) ? "has" : "empty"}${its.some(x => x.manual) ? " manual" : ""}${date === today ? " today" : ""}" data-act="day" data-date="${date}">
         <span class="dl">${DIAC[d]} ${D(date).getUTCDate()}</span>${nom}</button>`;
@@ -1888,7 +1888,6 @@ function vCrear() {
       <div><div class="eyebrow" style="margin-bottom:5px">Tipo</div><div class="row"><button class="chip${esRutina(d) ? "" : " on"}" data-act="stipo" data-v="">Sesión del calendario</button><button class="chip${d.rutinaArchivo || d.rutinaEstiramientos ? " on" : ""}" data-act="stipo" data-v="rut">Rutina (apartado Rutinas de la app)</button><button class="chip${d.rutinaRojo ? " on" : ""}" data-act="stipo" data-v="rojo">Rutina de Rojo</button></div></div>
       ${esRutina(d) ? `<p class="hint" style="margin:0">${d.rutinaRojo ? "Rutina que ve la jugadora cuando su semáforo está en Rojo, en lugar de su sesión de fuerza." : "Rutina que la jugadora consulta cuando quiera en «Rutinas» de su app, con el vídeo de cada ejercicio (warm up, movilidad, estiramientos…)."} No sale en el calendario. Aquí puedes cambiar ejercicios, series, repeticiones o tiempo y descanso.</p>` : `
       <div><div class="eyebrow" style="margin-bottom:5px">Día de la semana</div><div class="row">${(DIAS_FIS.includes(d.dia) ? DIAS_FIS : [d.dia, ...DIAS_FIS]).map(n => `<button class="chip${d.dia === n ? " on" : ""}" data-act="sdia" data-v="${n}">${DIA[n]}</button>`).join("")}</div></div>
-      <div><div class="eyebrow" style="margin-bottom:5px">Turno</div><div class="row"><button class="chip${d.turno !== "T" ? " on" : ""}" data-act="sturno" data-v="M">Mañana</button><button class="chip${d.turno === "T" ? " on" : ""}" data-act="sturno" data-v="T">Tarde (doble sesión)</button></div></div>
       <div><div class="eyebrow" style="margin-bottom:5px">Fases en las que se usa</div><div class="row">${Object.keys(FASES).map(k => `<button class="chip${d.fases.includes(k) ? " on" : ""}" data-act="sfase" data-v="${k}">${FASES[k]}</button>`).join("")}</div></div>
       ${labs.length ? `<div><div class="eyebrow" style="margin-bottom:5px">Solo en estos bloques (opcional)</div><div class="row">${labs.map(l => `<button class="chip${(d.mesos || []).includes(l) ? " on" : ""}" data-act="smeso" data-v="${l}">${l}</button>`).join("")}</div><p class="muted small" style="margin:5px 0 0">Sin marcar, se usa en todos los bloques de las fases elegidas. Sirve, por ejemplo, para las dobles sesiones de la pretemporada (A1).</p></div>` : ""}
       <label class="check"><input type="checkbox" id="s-ind" data-k="individual"${d.individual !== false ? " checked" : ""}>Individualizable: cada jugador hace su nivel (verde, amarillo o rojo). Desmárcala en las sesiones conjuntas.</label>
@@ -1924,22 +1923,22 @@ function renderModal() {
       const key = turno === "T" ? m.date + "|T" : m.date, cur = st.cambios[key] || "auto";
       const auto = pickSession(st.sesiones, {}, m.date, dow, c.w.f, c.label, turno).s;
       const opts = `<option value="auto"${cur === "auto" ? " selected" : ""}>Automática${auto ? " (" + esc(auto.nombre) + ")" : " (ninguna" + (turno === "T" ? "" : " preparada") + ")"}</option>` +
-        sorted.map(s => `<option value="${s.id}"${cur === s.id ? " selected" : ""}>${DIAC[s.dia]} ${sesTurno(s) === "T" ? "tarde" : "mañana"} · ${esc(s.nombre)}</option>`).join("") +
-        `<option value="none"${cur === "none" ? " selected" : ""}>Sin sesión ${turno === "T" ? "por la tarde" : "por la mañana"}</option>`;
-      return `<div class="field"><label for="chg${turno === "T" ? "T" : ""}">${turno === "T" ? "Sesión de la tarde" : "Sesión de la mañana"}</label><select id="chg${turno === "T" ? "T" : ""}" data-chg="chg${turno === "T" ? "T" : ""}">${opts}</select></div>`;
+        sorted.map(s => `<option value="${s.id}"${cur === s.id ? " selected" : ""}>${DIAC[s.dia]} · ${esc(s.nombre)}</option>`).join("") +
+        `<option value="none"${cur === "none" ? " selected" : ""}>Sin sesión este día</option>`;
+      return `<div class="field"><label for="chg${turno === "T" ? "T" : ""}">Sesión de este día</label><select id="chg${turno === "T" ? "T" : ""}" data-chg="chg${turno === "T" ? "T" : ""}">${opts}</select></div>`;
     };
     let shownI = false, shownJ = false;
     const secs = its.map(it => {
-      if (!it.s) return it.turno === "T" ? `<p class="muted">Has dejado la tarde sin sesión.</p><div class="row"><button class="btn sm" data-act="autoses" data-t="T">Deshacer</button></div>` : (it.manual ? `<p class="muted">Has dejado la mañana sin sesión.</p><div class="row"><button class="btn sm" data-act="autoses" data-t="M">Deshacer</button></div>` : `<p class="muted">No hay ninguna sesión de ${DIA[dow].toLowerCase()} para ${FASES[c.w.f]}. Créala una vez y aparecerá en todas las semanas de esta fase.</p>`);
+      if (!it.s) return it.turno === "T" ? (it.manual ? `<div class="row"><button class="btn sm" data-act="autoses" data-t="T">Deshacer</button></div>` : "") : (it.manual ? `<p class="muted">Has dejado este día sin sesión.</p><div class="row"><button class="btn sm" data-act="autoses" data-t="M">Deshacer</button></div>` : `<p class="muted">No hay ninguna sesión de ${DIA[dow].toLowerCase()} para ${FASES[c.w.f]}. Créala una vez y aparecerá en todas las semanas de esta fase.</p>`);
       let lv = "";
       if (it.s.individual === false) { if (!shownJ) { lv = levelsBlock(m, it.s); shownJ = true; } } else if (!shownI) { lv = levelsBlock(m, it.s); shownI = true; }
-      const tq = it.turno === "T" ? "de la tarde" : "de la mañana";
-      return `<h3 class="turno">${it.turno === "T" ? "Tarde" : "Mañana"} · ${esc(it.s.nombre)}</h3>` + lv + sesionHTML(it.s, c, viewLevel(m, it.s)) + `<div class="row"><button class="btn" data-act="edit" data-id="${it.s.id}">Editar esta sesión</button><button class="btn danger" data-act="rmses" data-t="${it.turno}">Quitar la sesión ${tq}</button>${it.manual ? `<button class="btn" data-act="autoses" data-t="${it.turno}">Volver a la automática</button>` : ""}</div><p class="muted small" style="margin:0">Quitar solo afecta a este día. La sesión sigue en Mis sesiones.</p>`;
+      const tq = "de este día";
+      return (dbl ? `<h3 class="turno">${esc(it.s.nombre)}</h3>` : "") + lv + sesionHTML(it.s, c, viewLevel(m, it.s)) + `<div class="row"><button class="btn" data-act="edit" data-id="${it.s.id}">Editar esta sesión</button><button class="btn danger" data-act="rmses" data-t="${it.turno}">Quitar la sesión ${tq}</button>${it.manual ? `<button class="btn" data-act="autoses" data-t="${it.turno}">Volver a la automática</button>` : ""}</div><p class="muted small" style="margin:0">Quitar solo afecta a este día. La sesión sigue en Mis sesiones.</p>`;
     }).join("");
-    html = `<div class="dlg-top"><div><div class="eyebrow">${DIA[dow]} ${fd(m.date)} · semana ${i + 1}</div><h2>${dbl ? "Mañana y tarde" : (its[0].s ? esc(its[0].s.nombre) : "Sin sesión")}</h2><div class="muted small">${esc(ctxLine(c))}</div></div>${close}</div>
+    html = `<div class="dlg-top"><div><div class="eyebrow">${DIA[dow]} ${fd(m.date)} · semana ${i + 1}</div><h2>${esc(its.filter(x => x.s).map(x => x.s.nombre).join(" · ")) || "Sin sesión"}</h2><div class="muted small">${esc(ctxLine(c))}</div></div>${close}</div>
       ${secs}
       ${selFor("M")}
-      ${dbl || m.addT ? selFor("T") : `<div><button class="btn sm" data-act="addT">+ Sesión de tarde</button></div>`}
+      ${dbl ? selFor("T") : ""}
       ${its[0].s ? "" : `<div class="row"><button class="btn primary" data-act="newfor" data-dia="${dow}" data-fase="${c.w.f}">Crear sesión para este día</button></div>`}`;
   } else if (m.kind === "lib") {
     const s = st.sesiones.find(x => x.id === m.id);
