@@ -652,6 +652,16 @@ if (typeof module !== "undefined" && module.exports) module.exports = { esRutina
   let tok = params.get("j") || "";
   try { if (tok) localStorage.setItem("la-tok", tok); else if (params.has("coach")) localStorage.removeItem("la-tok"); else tok = localStorage.getItem("la-tok") || ""; } catch (e) { }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });
+  if (tok) {
+    try {
+      const base = location.origin + location.pathname;
+      if (!params.get("j")) history.replaceState(null, "", location.pathname + "?j=" + encodeURIComponent(tok) + location.hash);
+      const m = { name: "Lucette & Anabelle · Strength & Conditioning", short_name: "L&A", start_url: base + "?j=" + encodeURIComponent(tok), scope: base, display: "standalone", background_color: "#a84a25", theme_color: "#a84a25",
+        icons: [{ src: base + "icon-192.png?v=2", sizes: "192x192", type: "image/png" }, { src: base + "icon-512.png?v=2", sizes: "512x512", type: "image/png" }, { src: base + "icon-maskable-512.png?v=2", sizes: "512x512", type: "image/png", purpose: "maskable" }] };
+      const ln = document.querySelector('link[rel="manifest"]');
+      if (ln) ln.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(m));
+    } catch (e) { }
+  }
   window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); window.__instalar = e; if (window.render) try { render(); } catch (x) { } });
   const B = window.LA_BACKEND = { player: !!tok, jugador: "", email: "", error: "" };
   if (!window.supabase) { B.error = "sin conexión"; return; }
@@ -739,8 +749,10 @@ if (typeof module !== "undefined" && module.exports) module.exports = { esRutina
       box.className = "login";
       box.innerHTML = `<form class="card blk" style="max-width:380px;margin:12vh auto 0">
         <div class="brand" style="font-size:24px">Lucette &amp; Anabelle <span>Preparación física</span></div>
-        <p class="muted small" style="margin:0">Acceso solo para el preparador.</p>
-        <div class="note small" style="margin:0"><strong>¿Eres jugadora? / Are you a player?</strong><br>Abre el enlace personal que te ha enviado tu preparador. / Open the personal link your coach sent you.</div>
+        <div class="note small blk" style="margin:0;gap:8px"><div><strong>¿Eres jugadora? / Are you a player?</strong><br>Pega aquí el enlace personal que te ha enviado tu preparador. / Paste here the personal link your coach sent you.</div>
+          <input type="text" id="lg-tok" placeholder="https://…?j=…" aria-label="Tu enlace / Your link" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <div><button class="btn primary sm" type="button" id="lg-go">Abrir mi app / Open my app</button></div><span class="err small" id="lg-tm"></span></div>
+        <p class="muted small" style="margin:6px 0 0"><strong>Preparador:</strong></p>
         <div class="field"><label for="lg-e">Correo</label><input type="email" id="lg-e" autocomplete="username" required></div>
         <div class="field"><label for="lg-p">Contraseña</label><input type="password" id="lg-p" autocomplete="current-password" minlength="8" required></div>
         <p class="err small" id="lg-m" role="status" style="margin:0"></p>
@@ -748,6 +760,13 @@ if (typeof module !== "undefined" && module.exports) module.exports = { esRutina
       document.body.appendChild(box);
       const m = box.querySelector("#lg-m"), e = box.querySelector("#lg-e"), pw = box.querySelector("#lg-p");
       const say = (t, ok) => { m.textContent = t; m.className = (ok ? "ok" : "err") + " small"; };
+      box.querySelector("#lg-go").addEventListener("click", () => {
+        const v = box.querySelector("#lg-tok").value.trim(); let t = "";
+        try { t = new URL(v).searchParams.get("j") || ""; } catch (e) { const mm = v.match(/[?&]j=([a-z0-9]+)/i); t = mm ? mm[1] : (/^[a-z0-9]{10,}$/i.test(v) ? v : ""); }
+        if (!t) { box.querySelector("#lg-tm").textContent = "Ese enlace no es válido. / That link isn't valid."; return; }
+        try { localStorage.setItem("la-tok", t); } catch (e) { }
+        location.replace(location.pathname + "?j=" + encodeURIComponent(t));
+      });
       box.querySelector("form").addEventListener("submit", async ev => {
         ev.preventDefault(); say("Entrando…", true);
         const { data, error } = await sb.auth.signInWithPassword({ email: e.value.trim(), password: pw.value });
@@ -776,6 +795,13 @@ if (typeof module !== "undefined" && module.exports) module.exports = { esRutina
         <div class="field"><label for="np-p">Contraseña (mínimo 8 caracteres)</label><input type="password" id="np-p" autocomplete="new-password" minlength="8" required></div>
         <p class="err small" id="np-m" style="margin:0"></p><div><button class="btn primary" type="submit">Guardar</button></div></form>`;
       document.body.appendChild(box);
+      box.querySelector("#lg-go").addEventListener("click", () => {
+        const v = box.querySelector("#lg-tok").value.trim(); let t = "";
+        try { t = new URL(v).searchParams.get("j") || ""; } catch (e) { const mm = v.match(/[?&]j=([a-z0-9]+)/i); t = mm ? mm[1] : (/^[a-z0-9]{10,}$/i.test(v) ? v : ""); }
+        if (!t) { box.querySelector("#lg-tm").textContent = "Ese enlace no es válido. / That link isn't valid."; return; }
+        try { localStorage.setItem("la-tok", t); } catch (e) { }
+        location.replace(location.pathname + "?j=" + encodeURIComponent(t));
+      });
       box.querySelector("form").addEventListener("submit", async ev => {
         ev.preventDefault();
         const { error } = await sb.auth.updateUser({ password: box.querySelector("#np-p").value });
@@ -1261,7 +1287,7 @@ document.addEventListener("visibilitychange", () => {
   if (laHidden && Date.now() - laHidden > 30000 && st.splashOff && !st.coach) { st.splashOff = ""; try { render(); } catch (e) { } }
 });
 window.addEventListener("pageshow", e => { if (e.persisted && !st.coach) { st.splashOff = ""; try { render(); } catch (er) { } } });
-const APP_VER = "1797152686";
+const APP_VER = "1797164708";
 async function checkVer() {
   try {
     const h = await fetch(location.pathname + "?nv=" + Date.now(), { cache: "no-store" }).then(r => r.text());

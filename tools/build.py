@@ -74,6 +74,7 @@ rep('    case "pjlang":', """    case "seedbsa": {
     case "pjlang":""")
 exec(open('/home/user/tools/patch_dias.py').read())
 exec(open('/home/user/tools/patch_pwa.py').read())
+exec(open('/home/user/tools/patch_tok.py').read())
 exec(open('/home/user/tools/patch_foto.py').read())
 exec(open('/home/user/tools/patch_splash.py').read())
 exec(open('/home/user/tools/patch_splash2.py').read())
