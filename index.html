@@ -739,11 +739,12 @@ if (typeof module !== "undefined" && module.exports) module.exports = { esRutina
       box.className = "login";
       box.innerHTML = `<form class="card blk" style="max-width:380px;margin:12vh auto 0">
         <div class="brand" style="font-size:24px">Lucette &amp; Anabelle <span>Preparación física</span></div>
-        <p class="muted small" style="margin:0">Entra con tu correo y tu contraseña. La primera vez pulsa «Crear mi cuenta».</p>
+        <p class="muted small" style="margin:0">Acceso solo para el preparador.</p>
+        <div class="note small" style="margin:0"><strong>¿Eres jugadora? / Are you a player?</strong><br>Abre el enlace personal que te ha enviado tu preparador. / Open the personal link your coach sent you.</div>
         <div class="field"><label for="lg-e">Correo</label><input type="email" id="lg-e" autocomplete="username" required></div>
         <div class="field"><label for="lg-p">Contraseña</label><input type="password" id="lg-p" autocomplete="current-password" minlength="8" required></div>
         <p class="err small" id="lg-m" role="status" style="margin:0"></p>
-        <div class="row"><button class="btn primary" type="submit">Entrar</button><button class="btn" type="button" id="lg-new">Crear mi cuenta</button><button class="btn sm" type="button" id="lg-fg" style="margin-left:auto">He olvidado la contraseña</button></div></form>`;
+        <div class="row"><button class="btn primary" type="submit">Entrar</button><button class="btn sm" type="button" id="lg-fg" style="margin-left:auto">He olvidado la contraseña</button></div></form>`;
       document.body.appendChild(box);
       const m = box.querySelector("#lg-m"), e = box.querySelector("#lg-e"), pw = box.querySelector("#lg-p");
       const say = (t, ok) => { m.textContent = t; m.className = (ok ? "ok" : "err") + " small"; };
@@ -753,7 +754,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = { esRutina
         if (error) { say(/confirm/i.test(error.message) ? "Confirma primero tu correo con el enlace que te hemos enviado." : "Correo o contraseña incorrectos."); return; }
         box.remove(); resolve(data.session);
       });
-      box.querySelector("#lg-new").addEventListener("click", async () => {
+      if (box.querySelector("#lg-new")) box.querySelector("#lg-new").addEventListener("click", async () => {
         if (!e.value.trim() || pw.value.length < 8) { say("Escribe tu correo y una contraseña de al menos 8 caracteres."); return; }
         const { data, error } = await sb.auth.signUp({ email: e.value.trim(), password: pw.value, options: { emailRedirectTo: location.origin + location.pathname } });
         if (error) { say(/registered/i.test(error.message) ? "Esa cuenta ya existe: pulsa Entrar." : "No se ha podido crear la cuenta: " + error.message); return; }
@@ -783,6 +784,20 @@ if (typeof module !== "undefined" && module.exports) module.exports = { esRutina
       });
     });
   }
+  function noCoach() {
+    return new Promise(() => {
+      const box = document.createElement("div");
+      box.className = "login";
+      box.innerHTML = `<div class="card blk" style="max-width:420px;margin:12vh auto 0">
+        <h2 style="margin:0">Esta cuenta no tiene acceso</h2>
+        <p style="margin:0">Esta parte es solo para el preparador. Si eres jugadora, abre el enlace personal que te ha enviado tu preparador.</p>
+        <p class="muted" style="margin:0">This area is only for the coach. If you are a player, open the personal link your coach sent you.</p>
+        <div><button class="btn" type="button" id="nc-out">Salir / Sign out</button></div></div>`;
+      document.body.appendChild(box);
+      const main = document.getElementById("main"); if (main) main.innerHTML = "";
+      box.querySelector("#nc-out").addEventListener("click", async () => { await sb.auth.signOut(); location.replace(location.pathname + "?coach"); });
+    });
+  }
   let ready;
   if (B.player) {
     ready = (async () => { await refresh(); setInterval(refresh, 60000); document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); }); })();
@@ -793,6 +808,10 @@ if (typeof module !== "undefined" && module.exports) module.exports = { esRutina
       let { data: { session } } = await sb.auth.getSession();
       if (session && recovery) { await newPassword(); history.replaceState(null, "", location.pathname); }
       if (!session) session = await loginScreen();
+      /* Solo la cuenta del preparador entra en el panel */
+      let ok = false;
+      try { const { data, error } = await sb.rpc("is_coach"); ok = !error && data === true; } catch (e) { ok = false; }
+      if (!ok) { await noCoach(); return; }
       B.email = session.user.email || "";
       await refresh();
       setInterval(refresh, 30000);
@@ -1242,7 +1261,7 @@ document.addEventListener("visibilitychange", () => {
   if (laHidden && Date.now() - laHidden > 30000 && st.splashOff && !st.coach) { st.splashOff = ""; try { render(); } catch (e) { } }
 });
 window.addEventListener("pageshow", e => { if (e.persisted && !st.coach) { st.splashOff = ""; try { render(); } catch (er) { } } });
-const APP_VER = "1796739206";
+const APP_VER = "1797152686";
 async function checkVer() {
   try {
     const h = await fetch(location.pathname + "?nv=" + Date.now(), { cache: "no-store" }).then(r => r.text());
